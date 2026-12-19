@@ -1,0 +1,16 @@
+{
+  "name": "Reparaciones · Administración Defrancesco",
+  "short_name": "Reparaciones",
+  "description": "Seguimiento de reparaciones, mejoras y reclamos exprés de los consorcios.",
+  "lang": "es-AR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1e224d",
+  "theme_color": "#1e224d",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
