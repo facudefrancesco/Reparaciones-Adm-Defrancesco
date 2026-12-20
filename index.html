@@ -325,7 +325,7 @@ h2{font-size:18px;margin:0 0 12px}
 .st b{display:inline;font-size:15px}.st .bar{display:none}
 .lst{padding:10px 0 40px}
 .lsthead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 8px}
-.lsthead h2{margin:0}
+.lsthead h2{margin:0;margin-inline-end:auto}.lsthead{flex-wrap:wrap}
 .vista{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
 .vista button{min-height:32px;padding:0 12px;border:0;background:var(--card);color:var(--ink);font-size:13px;font-weight:600}
 .vista button[aria-pressed=true]{background:var(--sel)}
@@ -367,7 +367,7 @@ textarea{min-height:70px}
 .pick b{color:var(--ink)}
 .pick .pk{background:none;border:0;padding:0;color:var(--acc);font-weight:700;text-decoration:underline;font-size:13px;cursor:pointer}
 .pick select{width:auto;min-height:34px;padding:2px 8px;font-size:14px}
-.fotobtn{min-height:36px;padding:0 14px;border-radius:999px;border:1px dashed var(--line);background:var(--card);color:var(--ink);font-size:13px;font-weight:600}
+.fotos{display:inline-flex;gap:6px;flex-wrap:wrap}.fotobtn{min-height:36px;padding:0 14px;border-radius:999px;border:1px dashed var(--line);background:var(--card);color:var(--ink);font-size:13px;font-weight:600}
 #frm.over{outline:3px dashed var(--navy);outline-offset:-6px}
 .agenda .grid2{padding-top:4px}
 .agenda .fld .pick{margin-top:2px}
@@ -409,7 +409,7 @@ textarea{min-height:70px}
 <section class="flow" id="flow"><div class="wrap"><h2>Dónde está cada trabajo</h2><div class="pipe" id="pipe"></div></div></section>
 
 <section class="lst" id="lst"><div class="wrap">
-  <div class="lsthead"><h2 id="lsttit">Reparaciones</h2><div class="vista" id="vista" role="group" aria-label="Cómo ver la lista"><button type="button" data-v="c">Compacta</button><button type="button" data-v="d">Detallada</button></div></div>
+  <div class="lsthead"><h2 id="lsttit">Reparaciones</h2><div class="vista" id="hoyq" role="group" aria-label="De quién" hidden><button type="button" data-q="todos">De todos</button><button type="button" data-q="mio">Lo mío</button></div><div class="vista" id="vista" role="group" aria-label="Cómo ver la lista"><button type="button" data-v="c">Compacta</button><button type="button" data-v="d">Detallada</button></div></div>
   <div class="filters">
     <input id="q" type="search" placeholder="Buscar por consorcio, código, UF, gremio, novedades…" aria-label="Buscar">
     <select id="fc" aria-label="Consorcio"><option value="">Todos los consorcios</option></select>
@@ -445,7 +445,7 @@ textarea{min-height:70px}
      <div class="seg" id="prichips" role="group" aria-label="Prioridad"></div><select id="f_pri" hidden aria-label="Prioridad"></select>
      <label class="estlab" id="estlab">Estado<select id="f_est"></select></label>
      <span class="pick" data-sel="f_resp">A cargo: <b class="pv"></b> <button type="button" class="pk">cambiar</button><select id="f_resp" hidden aria-label="A cargo"></select></span>
-     <button type="button" class="fotobtn" id="elegir">📷 Fotos o videos</button><input type="file" id="archivos" accept="image/*,video/*" multiple hidden>
+     <span class="fotos"><button type="button" class="fotobtn" id="sacarfoto">📷 Sacar foto</button><button type="button" class="fotobtn" id="grabarvid">🎥 Grabar video</button><button type="button" class="fotobtn" id="elegir">🖼️ Galería</button></span><input type="file" id="archivos" accept="image/*,video/*" multiple hidden><input type="file" id="camfoto" accept="image/*" capture="environment" hidden><input type="file" id="camvid" accept="video/*" capture="environment" hidden>
    </div>
    <div class="gal solo-rm" id="gal"></div>
    <label class="solo-e">Rubro<select id="f_rub_e"></select></label>
@@ -690,17 +690,19 @@ const etapaTxt=r=>{const E=etapasDe(r.id);if(!E.length)return "";const c=E.find(
   if(E.every(e=>e.estado==="Terminada"))return `${n} etapa${n>1?"s":""} terminada${n>1?"s":""}`;return `${n} etapa${n>1?"s":""}`};
 const tareasDe=id=>(D.tareas||[]).filter(t=>t.rep===id);
 const pend=id=>tareasDe(id).filter(t=>t.estado!=="Hecha").sort((a,b)=>(a.fecha+(a.hora||"99")).localeCompare(b.fecha+(b.hora||"99")));
-const tareaHoy=r=>pend(r.id).some(t=>t.para===me&&t.fecha<=today());
+let hoyQ="todos";try{hoyQ=localStorage.getItem("rep_hoyq")||"todos"}catch(e){}
+const mio=x=>hoyQ==="todos"||x===me;
+const tareaHoy=r=>pend(r.id).some(t=>mio(t.para)&&t.fecha<=today());
 const esHoy=r=>tipoDe(r)!=="Exprés"&&!anul(r)&&(tareaHoy(r)||isOpen(r)&&(esNueva(r)||
-  (String(r.mivis||"").slice(0,10)===today()&&(r.mivisq||r.resp)===me)||
-  (r.resp===me&&(String(r.visita||"").slice(0,10)===today()||isLate(r)||r.pri==="Urgente"||isStale(r)||faltaG(r)))));
+  (String(r.mivis||"").slice(0,10)===today()&&mio(r.mivisq||r.resp))||
+  (mio(r.resp)&&(String(r.visita||"").slice(0,10)===today()||isLate(r)||r.pri==="Urgente"||isStale(r)||faltaG(r)))));
 const vivos=()=>$("veranul")&&$("veranul").checked?D.items:D.items.filter(r=>!anul(r));
 const delTipo=()=>tipoF==="hoy"?D.items.filter(esHoy):tipoF&&tipoF!=="stats"?vivos().filter(r=>tipoDe(r)===tipoF):vivos();
 function kpis(){
   if(tipoF==="hoy"){
-    const H=D.items.filter(esHoy),m=D.items.filter(r=>r.resp===me);
-    const tHoy=(D.tareas||[]).filter(t=>t.estado!=="Hecha"&&t.para===me&&t.fecha<=today()).length;
-    const K=[["Tareas para hoy",tHoy,"alert"],["Nuevas para vos",H.filter(esNueva).length,"alert"],["Visitas hoy",H.filter(r=>String(r.mivis||"").slice(0,10)===today()).length,""],["Recordatorios",m.filter(isLate).length,"alert"],["Urgentes",m.filter(r=>isOpen(r)&&tipoDe(r)!=="Exprés"&&r.pri==="Urgente").length,"alert"],["Sin novedad +7 días",m.filter(r=>tipoDe(r)!=="Exprés"&&isStale(r)).length,""],["A tu cargo abiertas",m.filter(r=>isOpen(r)&&tipoDe(r)!=="Exprés").length,""]];
+    const H=D.items.filter(esHoy),m=D.items.filter(r=>mio(r.resp));
+    const tHoy=(D.tareas||[]).filter(t=>t.estado!=="Hecha"&&mio(t.para)&&t.fecha<=today()).length;
+    const K=[["Tareas para hoy",tHoy,"alert"],["Nuevas para vos",H.filter(esNueva).length,"alert"],["Visitas hoy",H.filter(r=>String(r.mivis||"").slice(0,10)===today()).length,""],["Recordatorios",m.filter(isLate).length,"alert"],["Urgentes",m.filter(r=>isOpen(r)&&tipoDe(r)!=="Exprés"&&r.pri==="Urgente").length,"alert"],["Sin novedad +7 días",m.filter(r=>tipoDe(r)!=="Exprés"&&isStale(r)).length,""],[hoyQ==="todos"?"Abiertas en total":"A tu cargo abiertas",m.filter(r=>isOpen(r)&&tipoDe(r)!=="Exprés").length,""]];
     $("kpis").innerHTML=K.map(k=>`<div class="k ${k[2]}"><b>${esc(k[1])}</b><span>${esc(k[0])}</span></div>`).join("");return;
   }
   if(tipoF==="Exprés"){
@@ -735,10 +737,10 @@ function list(){
   if(exp)L.sort((a,b)=>String(b.creado).localeCompare(String(a.creado)));
   showHoyTar();
   if(tipoF==="hoy"){
-    if(!me){$("list").innerHTML=`<div class="empty">Elegí quién sos arriba (👤) para ver lo tuyo de hoy.</div>`;return}
-    const peso=r=>tareaHoy(r)?"."+pend(r.id).filter(t=>t.para===me)[0].fecha+(pend(r.id).filter(t=>t.para===me)[0].hora||"99"):esNueva(r)?"/"+r.creado:String(r.mivis||"").slice(0,10)===today()?"0"+r.mivis:isLate(r)?"1"+r.comp:r.pri==="Urgente"?"2":String(r.visita||"").slice(0,10)===today()?"3":"4"+r.mod;
+    if(!me&&hoyQ!=="todos"){$("list").innerHTML=`<div class="empty">Elegí quién sos arriba (👤) para ver lo tuyo de hoy.</div>`;return}
+    const peso=r=>tareaHoy(r)?"."+pend(r.id).filter(t=>mio(t.para))[0].fecha+(pend(r.id).filter(t=>mio(t.para))[0].hora||"99"):esNueva(r)?"/"+r.creado:String(r.mivis||"").slice(0,10)===today()?"0"+r.mivis:isLate(r)?"1"+r.comp:r.pri==="Urgente"?"2":String(r.visita||"").slice(0,10)===today()?"3":"4"+r.mod;
     L.sort((a,b)=>peso(a).localeCompare(peso(b)));
-    if(!L.length){$("list").innerHTML=`<div class="empty">Nada pendiente para hoy, ${esc(me)}.</div>`;return}
+    if(!L.length){$("list").innerHTML=`<div class="empty">${hoyQ==="todos"?"No hay nada pendiente para hoy.":"No tenés nada pendiente para hoy."} Todas las reparaciones están en la pestaña <b>Reparaciones</b>.</div>`;return}
   }
   if(!delTipo().length){$("list").innerHTML=`<div class="empty">${tipoF==="Mejora"?"Todavía no hay mejoras cargadas. Tocá <b>+ Mejora</b> para empezar.":tipoF==="Exprés"?"Todavía no hay reclamos exprés. Tocá <b>Reclamo exprés</b> cuando llames a un service.":"Todavía no hay reparaciones cargadas. Tocá <b>+ Nueva reparación</b> para empezar."}</div>`;return}
   if(!L.length){$("list").innerHTML=`<div class="empty">Ninguna reparación coincide con los filtros.</div>`;return}
@@ -787,6 +789,7 @@ function stats(){
 function render(){
   const st=tipoF==="stats";$("stats").hidden=!st;$("lst").hidden=st;$("kpis").hidden=st;
   $("lsttit").textContent=tipoF==="hoy"?"Para hoy":tipoF==="Mejora"?"Mejoras":tipoF==="Exprés"?"Reclamos exprés":tipoF===""?"Todo":"Reparaciones";
+  $("hoyq").hidden=tipoF!=="hoy";$("hoyq").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.q===hoyQ));
   kpis();pipe();if(st)stats();else list()}
 
 const F=["aviso","mivis","mivisq","origen","tit","cons","ubic","uf","rub","pri","est","resp","desc","prov","provtel","deriv","alta","visita","comp","gar","presu","final","paga","diag","hecho","nota"];
@@ -821,12 +824,12 @@ function tarDo(now,c){const tid=now.dataset.t;
   else tarRun("moverTarea",[tid,me,c],"Tarea pasada al "+diaTxt(fechaCtrl(c))+".")}
 function tarChange(e){const i=e.target.closest("[data-cf]"),now=e.target.closest(".ctrlnow");if(i&&now&&now.dataset.t&&i.value)tarDo(now,{fecha:i.value})}
 function showHoyTar(){const box=$("hoytar");
-  if(tipoF!=="hoy"||!me){box.hidden=true;box.innerHTML="";return}
-  const T=(D.tareas||[]).filter(t=>t.estado!=="Hecha"&&t.para===me&&t.fecha<=today()).filter(t=>{const r=D.items.find(x=>x.id===t.rep);return r&&!anul(r)})
+  if(tipoF!=="hoy"||(!me&&hoyQ!=="todos")){box.hidden=true;box.innerHTML="";return}
+  const T=(D.tareas||[]).filter(t=>t.estado!=="Hecha"&&mio(t.para)&&t.fecha<=today()).filter(t=>{const r=D.items.find(x=>x.id===t.rep);return r&&!anul(r)})
     .sort((a,b)=>(a.fecha+(a.hora||"99")).localeCompare(b.fecha+(b.hora||"99")));
   box.hidden=!T.length;
   box.innerHTML=T.length?`<h3>Controles y tareas de hoy (${T.length})</h3>`+T.map(t=>{const r=D.items.find(x=>x.id===t.rep),late=t.fecha<today();
-    return `<div class="tarh"><div class="q" data-open="${esc(r.id)}"><b>${esc(t.texto)}</b><small>${esc(r.uf?r.uf+" · ":"")}${esc(String(r.cons).split(" - ").slice(-1)[0])} · ${esc(r.tit)} · Nº ${esc(r.id)} · <span class="${late?"late":""}">${late?"atrasada "+esc(dmy(t.fecha)):"hoy"}${t.hora?" "+esc(t.hora):""}</span></small></div>${tarAcc(t,true)}</div>`}).join(""):"";
+    return `<div class="tarh"><div class="q" data-open="${esc(r.id)}"><b>${esc(t.texto)}${t.para!==me?` <span class="ttag">${esc(t.para)}</span>`:""}</b><small>${esc(r.uf?r.uf+" · ":"")}${esc(String(r.cons).split(" - ").slice(-1)[0])} · ${esc(r.tit)} · Nº ${esc(r.id)} · <span class="${late?"late":""}">${late?"atrasada "+esc(dmy(t.fecha)):"hoy"}${t.hora?" "+esc(t.hora):""}</span></small></div>${tarAcc(t,true)}</div>`}).join(""):"";
 }
 function showLog(){
   showTareas();showEtapas();
@@ -1052,7 +1055,7 @@ async function refrescar(){
   }catch(err){$("list").innerHTML=`<div class="empty">No se pudo leer la planilla: ${esc(err&&err.message||err)}</div>`}
 }
 
-if(me){tipoF="hoy";$("tabs").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.t==="hoy"))}
+{let t="Reclamo";try{t=localStorage.getItem("rep_tab")??"Reclamo"}catch(x){}if(!["hoy","Reclamo","Mejora","Exprés",""].includes(t))t="Reclamo";tipoF=t;$("tabs").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.t===t))}
 selects(DEF);render();
 const setMe=v=>{me=v;$("me").value=v;$("f_me").value=v;$("comoname").textContent=v;$("f_me").parentElement.classList.toggle("falta",!v);try{localStorage.setItem("rep_me",me)}catch(x){}pickSync();render()};
 $("me").addEventListener("change",e=>setMe(e.target.value));
@@ -1061,7 +1064,7 @@ $("nuevo").addEventListener("click",()=>openF(null));
 $("nuevomej").addEventListener("click",()=>openF(null,{tipo:"Mejora",est:"Aprobada en asamblea",paga:"Fondo de reserva",rub:"Otros"}));
 $("nuevoexp").addEventListener("click",()=>openF(null,{tipo:"Exprés",rub:"Ascensor"}));
 $("tabs").addEventListener("click",e=>{const b=e.target.closest("button[data-t]");if(!b)return;tipoF=b.dataset.t;estF="";
-  $("tabs").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));if(tipoF==="stats"&&!$("st").dataset.set){$("st").value="Exprés";$("st").dataset.set=1}render()});
+  $("tabs").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));try{if(tipoF!=="stats")localStorage.setItem("rep_tab",tipoF)}catch(x){}if(tipoF==="stats"&&!$("st").dataset.set){$("st").value="Exprés";$("st").dataset.set=1}render()});
 ["sp","st","sc","sr"].forEach(i=>$(i).addEventListener("input",stats));
 $("chips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=new Date();if(b.dataset.d)d.setDate(d.getDate()+ +b.dataset.d);else d.setMonth(d.getMonth()+ +b.dataset.m);
   $("f_comp").value=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");agSync()});
@@ -1144,6 +1147,7 @@ $("refrescar").addEventListener("click",refrescar);
 const vistaBtns=()=>$("vista").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===vistaPref));vistaBtns();
 $("vista").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;vistaPref=b.dataset.v;try{localStorage.setItem("rep_vista",vistaPref)}catch(x){}vistaBtns();list()});
 $("mias").addEventListener("input",list);
+$("hoyq").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;hoyQ=b.dataset.q;try{localStorage.setItem("rep_hoyq",hoyQ)}catch(x){}render()});
 $("filtbtn").addEventListener("click",()=>{const f=document.querySelector(".lst .filters"),o=!f.classList.contains("open");f.classList.toggle("open",o);$("filtbtn").setAttribute("aria-expanded",o)});
 $("prichips").addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(!b)return;$("f_pri").value=b.dataset.p;priSync()});
 document.addEventListener("click",e=>{const k=e.target.closest(".pick .pk");if(!k)return;const s=$(k.closest(".pick").dataset.sel);k.hidden=true;s.hidden=false;s.focus()});
@@ -1151,6 +1155,8 @@ document.querySelectorAll(".pick select").forEach(s=>{const fin=()=>{s.hidden=tr
 ["f_mivis","f_comp","f_visita"].forEach(i=>$(i).addEventListener("change",agSync));
 $("elegir").addEventListener("click",()=>$("archivos").click());
 $("archivos").addEventListener("change",e=>{agregarArchivos(e.target.files);e.target.value=""});
+$("sacarfoto").addEventListener("click",()=>$("camfoto").click());$("grabarvid").addEventListener("click",()=>$("camvid").click());
+["camfoto","camvid"].forEach(i=>$(i).addEventListener("change",e=>{agregarArchivos(e.target.files);e.target.value=""}));
 const drop=$("frm");
 ["dragenter","dragover"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add("over")}));
 ["dragleave","drop"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove("over")}));
