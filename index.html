@@ -401,6 +401,18 @@ textarea{min-height:70px}
 #comotxt,#comosel{display:none!important}
 /* ficha de reparación */
 .resumen{display:grid;gap:8px;padding:12px 14px;border-radius:14px;background:var(--soft)}
+.probl{border-bottom:1px solid var(--line);padding-bottom:8px;display:grid;gap:3px}.probl .pq{font-size:12px;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+.probl .pm{font-size:13px;color:var(--mut)}.probl .pm b{color:var(--ink)}.probl .old{color:var(--hot);font-weight:700}
+.probl .pd{margin:0;white-space:pre-wrap;font-size:15px}.probl .pd.cl{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.vmas{background:none;border:0;padding:0;color:var(--navy);font-weight:700;font-size:13px;text-decoration:underline;cursor:pointer;justify-self:start}:root[data-theme=dark] .vmas{color:var(--sky)}
+.recor{list-style:none;margin:0;padding:0 0 0 14px;border-left:2px solid var(--line);display:grid;gap:3px;font-size:13px}
+.recor li{position:relative}.recor li::before{content:"";position:absolute;left:-19px;top:6px;width:8px;height:8px;border-radius:50%;background:var(--navy)}
+.recor li b{font-variant-numeric:tabular-nums;margin-inline-end:6px}
+.recor.big{font-size:14px;gap:6px}.recor.big .tipo{font-size:10px;padding:0 6px;vertical-align:1px}.recor.big .tx{white-space:pre-wrap}
+.recor .minis{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}.recor .minis .nth{width:56px;height:42px}.recor .mas6{display:grid;place-items:center;width:56px;height:42px;border-radius:8px;background:var(--soft);font-weight:700;font-size:13px}
+#log .recor{padding-inline-start:16px;margin-inline-start:4px}#log .recor li{background:none!important;padding:3px 0!important;border:0!important;border-radius:0!important;box-shadow:none!important;margin:0}#log .recor li::before{left:-21px;top:9px}#log .recor li+li{border-top:1px dashed var(--line)!important}
+.recmas{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-weight:700;font-size:14px;color:var(--ink);text-align:start;width:100%;margin:6px 0;cursor:pointer}
+#recf{margin-inline-start:auto}.novhead{flex-wrap:wrap;gap:6px}.recor .gap{color:var(--mut);font-style:italic}.recor .gap::before{background:var(--line)}
 .resumen .r1{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:13px;color:var(--mut)}
 .resumen .ahora{font-size:17px;font-weight:700;line-height:1.3}
 .resumen .ahora small{display:block;font-size:13px;font-weight:500;color:var(--mut)}
@@ -466,6 +478,8 @@ textarea{min-height:70px}
  .ov{padding:0}.dlg{border-radius:0;min-height:100%}.dlg header{border-radius:0;position:sticky;top:0;z-index:3;padding:10px 12px}
  .dlg header h2{font-size:17px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
  .hm{display:none}.mesel select{max-width:none}
+ #novbox .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}#novbox .row .hint:empty{display:none}#novbox .row .hint{flex-basis:100%}#novbox .row #addnota{flex:1;min-width:0;white-space:nowrap;padding:0 10px;font-size:15px}#novbox .fotobtn{padding:0 10px}
+ #tarchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#tarchips button{flex:none}
  .nrobar{flex-wrap:nowrap!important;gap:6px!important}.nrobar .mini{font-size:12px;padding:2px 8px;white-space:nowrap}.nrobar .nro.grande{white-space:nowrap;font-size:14px}
  .toast{bottom:calc(86px + env(safe-area-inset-bottom))}
  .lst{padding-bottom:80px}
@@ -606,7 +620,7 @@ textarea{min-height:70px}
      <div class="row"><small class="hint" id="h_nota"></small><span class="fotos"><button type="button" class="fotobtn" id="nfoto">📷 Foto</button><button type="button" class="fotobtn" id="ngal">🖼️ Galería</button></span><button type="button" class="btn pri" id="addnota">Agregar novedad</button></div><input type="file" id="nfotoin" accept="image/*,video/*" capture="environment" hidden><input type="file" id="ngalin" accept="image/*,video/*" multiple hidden>
    </div>
    <div class="full nov solo-rm" id="histbox">
-     <div class="novhead"><h3 class="sec" style="margin:0">Historial <small class="mut" style="font-weight:500">(todo lo que se hizo)</small></h3><button type="button" class="orden" id="orden" aria-label="Cambiar el orden del historial"></button></div>
+     <div class="novhead"><h3 class="sec" style="margin:0">Recorrido <small class="mut" style="font-weight:500">(todo lo que se hizo)</small></h3><span class="vista" id="recf" role="group" aria-label="Qué mostrar"><button type="button" data-rf="todo">Todo</button><button type="button" data-rf="hitos">Solo hitos</button></span><button type="button" class="orden" id="orden" aria-label="Cambiar el orden del historial"></button></div>
      <div class="log" id="log"></div>
    </div>
 
@@ -952,11 +966,26 @@ function showHoyTar(){const box=$("hoytar");
   box.innerHTML=T.length?`<h3>Controles y tareas de hoy (${T.length})</h3>`+T.map(t=>{const r=D.items.find(x=>x.id===t.rep),late=t.fecha<today();
     return `<div class="tarh"><div class="q" data-open="${esc(r.id)}"><b>${esc(t.texto)}${t.para!==me?` <span class="ttag">${esc(t.para)}</span>`:""}</b><small>${esc(r.uf?r.uf+" · ":"")}${esc(String(r.cons).split(" - ").slice(-1)[0])} · ${esc(r.tit)} · Nº ${esc(r.id)} · <span class="${late?"late":""}">${late?"atrasada "+esc(dmy(t.fecha)):"hoy"}${t.hora?" "+esc(t.hora):""}</span></small></div>${tarAcc(t,true)}</div>`}).join(""):"";
 }
+let recF="todo",recAb="";
+const HITOS=["Alta","Derivación","Etapa","Visita","Estado","Reclamo","Vínculo","Pago","Responsable"];
+function recorrido(L){
+  const esFoto=e=>{const a=adjDe(e);return a&&a.cat!=="Presupuesto"?a:null};
+  let X=L.filter(e=>recF==="todo"||HITOS.includes(e.tipo)||(e.tipo==="Adjunto"&&!esFoto(e)));
+  const G=[];X.forEach(e=>{const a=esFoto(e),g=G[G.length-1];
+    if(a&&g&&g.fotos&&g.t.slice(0,10)===e.t.slice(0,10))g.fotos.push(a);else G.push(a?{t:e.t,op:e.op,fotos:[a]}:e)});
+  const fila=e=>{const d=esc(dmy(e.t).slice(0,5)+(e.t.slice(0,4)!==today().slice(0,4)?"/"+e.t.slice(2,4):""));
+    if(e.fotos){const n=e.fotos.length,v=e.fotos.slice(0,6);return `<li class="fo"><b>${d}</b><span class="tipo Adjunto">${n} foto${n>1?"s":""}</span><span class="mut">${esc(e.op||"")}</span><div class="minis">${v.map(thumb).join("")}${n>6?`<span class="mas6">+${n-6}</span>`:""}</div></li>`}
+    const a=adjDe(e);
+    return `<li class="tx"><b>${d}</b><span class="tipo ${esc(e.tipo)}">${esc(a?(a.cat||"Archivo"):e.tipo)}</span><span class="tt">${esc(e.x)}</span>${verBtns(e.x,e.id)} <span class="mut">· ${esc(e.op||"—")}</span></li>`};
+  if(!G.length)return '<p class="mut" style="margin:0">No hay hitos todavía.</p>';
+  const ult=G[G.length-1],ant=G.slice(0,-1),ab=recAb===(cur&&cur.id);
+  return `<ol class="recor big">${fila(ult)}</ol>${ant.length?`<button type="button" class="recmas" id="recmas" aria-expanded="${ab}">${ab?"▾ Ocultar":"▸ Ver"} los ${ant.length} registro${ant.length>1?"s":""} anteriores</button>${ab?`<ol class="recor big">${ordenar(ant).map(fila).join("")}</ol>`:""}`:""}`}
 function showLog(){showPagos();
   showTareas();showEtapas();showResumen();
   const L=cur?novs(cur.id):[];
-  $("orden").textContent=nuevasPrimero()?"Más nuevas primero ⇅":"Orden cronológico ⇅";$("orden").hidden=L.length<2;
-  $("log").innerHTML=L.length?`<ol>${ordenar(L).map(li).join("")}</ol>`:`<p style="color:var(--mut);font-size:14px;margin:0">${cur?"Sin novedades todavía.":"Las novedades quedan listadas acá, de la más nueva a la más vieja."}</p>`;
+  $("orden").textContent=nuevasPrimero()?"Más nuevas primero ⇅":"Orden cronológico ⇅";$("orden").hidden=L.length<3||recAb!==(cur&&cur.id);
+  $("recf").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.rf===recF));
+  $("log").innerHTML=L.length?recorrido(L):`<p style="color:var(--mut);font-size:14px;margin:0">${cur?"Sin novedades todavía.":"Las novedades quedan listadas acá, de la más nueva a la más vieja."}</p>`;
   const Dv=L.filter(e=>e.tipo==="Derivación"||e.tipo==="Reclamo");
   $("derivs").innerHTML=Dv.length?`<small style="color:var(--mut);font-weight:600;font-size:13px">Historial con el gremio</small><ol>${ordenar(Dv).map(li).join("")}</ol>`:"";
   const Rc=L.filter(e=>e.tipo==="Reclamo");
@@ -1035,6 +1064,7 @@ function setTab(t){ftab=t;const ed=!!cur&&tipoForm!=="Exprés";$("frm").classLis
   $("ftabs").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.ft===t));
   [...$("frm").children].forEach(el=>{if(["resumen","ftabs","anulbanner","anubox"].includes(el.id)||el.classList.contains("acts")){el.classList.remove("offtab");return}
     const seg=SEG.includes(el.id);el.classList.toggle("offtab",ed&&(t==="seg"?!seg:seg))})}
+const resAbierto={desc:"",rec:""};
 function showResumen(){$("cerrar2").hidden=!(cur&&isOpen(cur)&&!anul(cur)&&tipoForm!=="Exprés");if(!cur)return;const r=cur,E=etapasDe(r.id),c=E.find(e=>e.estado==="En curso");
   const N=novs(r.id).filter(e=>["Nota","Reclamo","Derivación","Etapa"].includes(e.tipo)),u=N[N.length-1],t=pend(r.id)[0];
   let ahora,sub="";
@@ -1047,7 +1077,17 @@ function showResumen(){$("cerrar2").hidden=!(cur&&isOpen(cur)&&!anul(cur)&&tipoF
     if(r.comp&&isOpen(r))x.push((r.comp>today()?"Programada para ":"Programada desde ")+"<b>"+esc(ymTxt(r.comp.slice(0,7)))+"</b>");
     P.forEach(p=>x.push(planEstado(p,true)));
     if(x.length)mej=`<div class="r1">${x.join(" · ")}</div>`}
-  $("resumen").innerHTML=`<div class="r1"><label class="restl">Estado <select id="r_est">${estadosDe(tipoForm).map(e=>`<option${e===r.est?" selected":""}>${esc(e)}</option>`).join("")}</select></label>${isOpen(r)&&!anul(r)?`<button type="button" class="cerrarbtn" id="r_cerrar">✓ Cerrar ${tipoForm==="Mejora"?"mejora":"reparación"}</button>`:""}<span>Prioridad <b>${esc(r.pri)}</b></span><span>A cargo: <b>${esc(quien(r.resp)||"sin asignar")}</b></span>${r.mivis&&isOpen(r)?`<span>Visita ${esc(dmyh(r.mivis))}</span>`:""}</div>
+  const alta=r.alta||String(r.creado||"").slice(0,10),dd=alta?daysSince(alta):0;
+  const HT=["Alta","Derivación","Etapa","Visita","Estado","Reclamo","Vínculo","Pago"];
+  const H=novs(r.id).filter(e=>HT.includes(e.tipo)||(e.tipo==="Adjunto"&&(adjDe(e)||{}).cat==="Presupuesto"));
+  const hli=e=>`<li><b>${esc(dmy(e.t).slice(0,5)+(e.t.slice(0,4)!==today().slice(0,4)?"/"+e.t.slice(2,4):""))}</b>${esc(e.tipo==="Adjunto"?"Presupuesto: "+((adjDe(e)||{}).nombre||""):String(e.x).length>90?String(e.x).slice(0,88)+"…":e.x)}${e.op?` <span class="mut">· ${esc(e.op)}</span>`:""}</li>`;
+  const recAb=resAbierto.rec===r.id,descAb=resAbierto.desc===r.id;
+  const Hv=recAb||H.length<=6?H:[H[0],null,...H.slice(-4)];
+  const probl=`<div class="probl"><span class="pq">El problema</span>
+   <div class="pm"><b>${esc(corto(r.cons))}${r.uf?" · "+esc(r.uf):""}</b> · entró el ${esc(dmy(alta))} <span class="${dd>30&&isOpen(r)?"old":""}">(hace ${dd} día${dd===1?"":"s"})</span>${r.aviso?" · avisó "+esc(r.aviso):""}${r.por?" · cargó "+esc(r.por):""}</div>
+   ${r.desc?`<p class="pd${descAb?"":" cl"}" id="r_desc">${esc(r.desc)}</p>${r.desc.length>140||r.desc.split("\n").length>2?`<button type="button" class="vmas" data-rs="desc">${descAb?"ver menos":"ver más"}</button>`:""}`:`<p class="pd mut">Sin descripción.</p>`}
+</div>`;
+  $("resumen").innerHTML=probl+`<div class="r1"><label class="restl">Estado <select id="r_est">${estadosDe(tipoForm).map(e=>`<option${e===r.est?" selected":""}>${esc(e)}</option>`).join("")}</select></label>${isOpen(r)&&!anul(r)?`<button type="button" class="cerrarbtn" id="r_cerrar">✓ Cerrar ${tipoForm==="Mejora"?"mejora":"reparación"}</button>`:""}<span>Prioridad <b>${esc(r.pri)}</b></span><span>A cargo: <b>${esc(quien(r.resp)||"sin asignar")}</b></span>${r.mivis&&isOpen(r)?`<span>Visita ${esc(dmyh(r.mivis))}</span>`:""}</div>
    <div class="ahora">${ahora}${sub?`<small>${esc(sub)}</small>`:""}</div>${mej}${(()=>{const o=r.origen&&D.items.find(x=>x.id===r.origen),H=D.items.filter(x=>x.origen===r.id&&!anul(x));if(!o&&!H.length)return "";
      return `<div class="r1 vincs">${o?`<span>↳ La causó <b>${esc(o.id)}</b> (${esc(o.uf||corto(o.cons))}, ${esc(o.est)})</span><button type="button" class="verrep" data-ver="${esc(o.id)}">Ver</button>`:""}${H.length?`<span>Daños vinculados:</span>${H.map(x=>`<button type="button" class="verrep" data-ver="${esc(x.id)}">${esc(x.id)}${x.uf?" · "+esc(x.uf):""} · ${esc(x.est)}</button>`).join("")}`:""}</div>`})()}
    ${E.length>1?`<div class="pasos">${E.map((e,i)=>`<span class="${e.estado==="Terminada"?"t":e.estado==="En curso"?"c":""}">${e.estado==="Terminada"?"✓ ":""}${esc(e.gremio||e.rub||"Etapa "+(i+1))}</span>`).join("<i>→</i>")}</div>`:""}
@@ -1186,6 +1226,9 @@ $("toast").addEventListener("click",e=>{const o=e.target.closest("[data-open]");
     cola=f.files||[];showGal();priSync();pickSync();agSync();aviso("No se había guardado. Revisá y tocá Guardar de nuevo.")}});
 $("fab").addEventListener("click",()=>{const m=$("fabm");m.hidden=!m.hidden;$("fab").setAttribute("aria-expanded",!m.hidden);$("fab").textContent=m.hidden?"+":"×"});
 $("fabm").addEventListener("click",e=>{const b=e.target.closest("[data-fab]");if(!b)return;$("fabm").hidden=true;$("fab").textContent="+";$(b.dataset.fab).click()});
+$("resumen").addEventListener("click",e=>{const b=e.target.closest("[data-rs]");if(!b||!cur)return;const k=b.dataset.rs;resAbierto[k]=resAbierto[k]===cur.id?"":cur.id;showResumen()});
+$("log").addEventListener("click",e=>{if(e.target.closest("#recmas")&&cur){recAb=recAb===cur.id?"":cur.id;showLog()}});
+$("recf").addEventListener("click",e=>{const b=e.target.closest("[data-rf]");if(!b)return;recF=b.dataset.rf;showLog()});
 /* Ficha emergente de una reparación vinculada */
 function verRep(id){const o=D.items.find(r=>r.id===id);if(!o)return;
   const N=novs(o.id).filter(e=>["Nota","Derivación","Reclamo","Etapa","Visita","Vínculo"].includes(e.tipo)).slice(-6).reverse();
