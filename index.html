@@ -397,6 +397,11 @@ textarea{min-height:70px}
 .fotos{display:inline-flex;gap:6px;flex-wrap:wrap}.fotobtn{min-height:36px;padding:0 14px;border-radius:999px;border:1px dashed var(--line);background:var(--card);color:var(--ink);font-size:13px;font-weight:600}
 #frm.over{outline:3px dashed var(--navy);outline-offset:-6px}
 .agenda .grid2{padding-top:4px}
+.vis{display:grid;gap:8px;padding-top:6px}.vrow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:4px 10px;align-items:center;border-radius:12px;padding:8px 12px;border-inline-start:5px solid}
+.vrow.g{border-color:#e07b00;background:light-dark(#fff4e5,#3a2a10)}.vrow.y{border-color:#1a5fd0;background:light-dark(#eaf1ff,#142a55)}.vrow.r{border-color:#8a8fa8;background:var(--soft)}
+.vq{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:center;font-size:14px}.vq .vi{font-size:18px}.vq small{color:var(--mut)}.vrow .vh{grid-column:1/-1;color:var(--mut);font-size:12px}.vrow .chips{grid-column:1/-1}
+@media(max-width:600px){.vrow{grid-template-columns:1fr}}
+.rvis{display:flex;flex-wrap:wrap;gap:6px;font-size:13px}.rvis span{border-radius:999px;padding:2px 10px;font-weight:700}.rvis .g{background:#ffe7c7;color:#7a4300}.rvis .y{background:#dbe7ff;color:#123d8a}.rvis .r{background:#e6e8f0;color:#3b3f55}.rvis .late{outline:2px solid var(--hot)}
 .agenda .fld .pick{margin-top:2px}
 #comotxt,#comosel{display:none!important}
 /* ficha de reparación */
@@ -438,7 +443,7 @@ textarea{min-height:70px}
 .nth{display:inline-grid;place-items:center;width:96px;height:72px;border-radius:8px;overflow:hidden;background:var(--soft);color:var(--ink);font-size:12px;text-decoration:none;vertical-align:top}
 .nth img{width:100%;height:100%;object-fit:cover}
 .nov .row{align-items:center}
-#frm.ed #novbox{order:1}#frm.ed #tarbox{order:2}#frm.ed #l_gremsec{order:3}#frm.ed #etabox{order:4}#frm.ed #recbox{order:5}#frm.ed #pagbox{order:6}#frm.ed #histbox{order:7}#frm.ed #mas{order:8}#frm.ed #anubox{order:98}#frm .acts{order:99}
+#frm.ed #novbox{order:1}#frm.ed #tarbox{order:2}#frm.ed #agenda{order:3}#frm.ed #l_gremsec{order:4}#frm.ed #etabox{order:4}#frm.ed #recbox{order:5}#frm.ed #pagbox{order:6}#frm.ed #histbox{order:7}#frm.ed #mas{order:8}#frm.ed #anubox{order:98}#frm .acts{order:99}
 #frm.ed #derivs,#frm.ed .gviejo,#frm.ed #ctrl_main{display:none!important}
 #frm.ed #histbox .log ol li:first-child{box-shadow:inset 3px 0 0 var(--sky)}
 .eta.viejo{background:var(--card);box-shadow:inset 0 0 0 2px #378add}
@@ -566,7 +571,7 @@ textarea{min-height:70px}
        <div class="fld"><div class="cb"><input id="e_gremio" autocomplete="off" placeholder="Gremio (buscá o escribí uno nuevo)" role="combobox" aria-autocomplete="list"><ul hidden role="listbox"></ul></div><small class="hint" id="h_egremio"></small></div>
        <input id="e_tel" placeholder="Teléfono / contacto"></div>
        <input id="e_que" placeholder="Qué tiene que hacer (ej.: reparar la columna, cerrar la pared, pintar)">
-       <div class="ctrlsel" id="ctrl_eta" hidden><span class="ctl">Recordarme controlar si pasó:</span><span class="ctrlc"></span><small class="hint" id="h_ctrl_eta"></small></div>
+       <div class="ctrlsel" id="ctrl_eta" hidden><span class="ctl">Recordarme preguntar si coordinó la visita:</span><span class="ctrlc"></span><small class="hint" id="h_ctrl_eta"></small></div>
        <div class="tarrow3"><input id="e_monto" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Monto $ (opcional)"><button type="button" class="btn" id="e_cancel">Cancelar</button><button type="button" class="btn pri" id="e_save">Agregar etapa</button></div>
        <small class="hint" id="h_eta"></small>
      </div>
@@ -574,13 +579,13 @@ textarea{min-height:70px}
    </div>
    <div class="fld gviejo"><label for="f_prov" id="l_prov">Gremio / a quién se derivó</label><div class="cb"><input id="f_prov" autocomplete="off" placeholder="Buscá o escribí uno nuevo" role="combobox" aria-autocomplete="list"><ul hidden role="listbox"></ul></div><small class="hint" id="h_prov"></small></div>
    <label class="gviejo">Contacto del gremio<input id="f_provtel" placeholder="Teléfono, mail"></label>
-   <div class="full ctrlsel solo-rm" id="ctrl_main" hidden><span class="ctl">Recordarme controlar si pasó:</span><span class="ctrlc"></span><small class="hint" id="h_ctrl_main"></small></div>
+   <div class="full ctrlsel solo-rm" id="ctrl_main" hidden><span class="ctl">Recordarme preguntar si coordinó la visita:</span><span class="ctrlc"></span><small class="hint" id="h_ctrl_main"></small></div>
    <details class="full mas agenda solo-rm" id="agenda">
-    <summary>Agendar <small id="agsum">visita, recordatorio, visita del gremio</small></summary>
-    <div class="grid2">
-     <div class="fld solo-r"><label for="f_mivis">Visita de la administración <small>(va al calendario)</small></label><input id="f_mivis" type="datetime-local"><span class="pick" data-sel="f_mivisq">Va: <b class="pv"></b> <button type="button" class="pk">cambiar</button><select id="f_mivisq" hidden aria-label="Quién va"></select></span></div>
-     <div class="fld"><label for="f_comp">Recordatorio <small>(9 h)</small></label><input id="f_comp" type="date"><div class="chips" id="chips"><button type="button" data-d="7">+1 semana</button><button type="button" data-m="1">+1 mes</button><button type="button" data-m="3">+3 meses</button><button type="button" data-m="6">+6 meses</button></div></div>
-     <label>Visita del gremio <small>(la coordina el gremio, no se agenda)</small><input id="f_visita" type="datetime-local"></label>
+    <summary>Visitas y recordatorio <small id="agsum">quién va, cuándo</small></summary>
+    <div class="vis">
+     <div class="vrow g solo-r"><div class="vq"><span class="vi">🔧</span><b>Visita del gremio</b><small id="vgrem">—</small></div><input id="f_visita" type="datetime-local" aria-label="Cuándo va el gremio"><small class="vh">Opcional: anotalo solo si te enteraste, por si alguien pregunta. No va al calendario.</small></div>
+     <div class="vrow y solo-r"><div class="vq"><span class="vi">🚶</span><b>Va la administración</b><span class="pick" data-sel="f_mivisq">Va: <b class="pv"></b> <button type="button" class="pk">cambiar</button><select id="f_mivisq" hidden aria-label="Quién va"></select></span></div><input id="f_mivis" type="datetime-local" aria-label="Cuándo va la administración"><small class="vh">Le queda en el calendario a quien va.</small></div>
+     <div class="vrow r"><div class="vq"><span class="vi">🔔</span><b id="l_comp">Recordatorio</b><small>a las 9 h</small></div><input id="f_comp" type="date" aria-label="Fecha del recordatorio"><div class="chips" id="chips"><button type="button" data-d="7">+1 semana</button><button type="button" data-m="1">+1 mes</button><button type="button" data-m="3">+3 meses</button><button type="button" data-m="6">+6 meses</button></div></div>
      <label class="gviejo">Fecha de aviso al gremio <small>(se pone sola)</small><input id="f_deriv" type="date"></label>
     </div>
    </details>
@@ -740,8 +745,8 @@ const quien=v=>v?(v===me?"vos":v):"";
 function pickSync(){document.querySelectorAll(".pick").forEach(p=>{const s=$(p.dataset.sel);
   let t=s.value?quien(s.value):(p.dataset.sel==="f_mivisq"?(quien($("f_resp").value)||"—"):"sin asignar");p.querySelector(".pv").textContent=t})}
 function priSync(){const v=$("f_pri").value;$("prichips").querySelectorAll("button").forEach(b=>{const on=b.dataset.p===v;b.setAttribute("aria-pressed",on);b.style.background=on?(PRI_COL[b.dataset.p]||"#1a3376"):"";b.style.color=on&&b.dataset.p==="Baja"?"#141a33":""})}
-const agSync=()=>{const f=[["f_mivis","visita adm."],["f_comp","recordatorio"],["f_visita","visita gremio"]].filter(([i])=>$(i).value);
-  $("agsum").textContent=f.length?f.map(([i,l])=>l+" "+dmyh($(i).value)).join(" · "):"visita, recordatorio, visita del gremio"};
+const agSync=()=>{const f=[["f_visita","🔧"],["f_mivis","🚶"],["f_comp","🔔"]].filter(([i])=>$(i).value);
+  $("agsum").textContent=f.length?f.map(([i,l])=>l+" "+diaH($(i).value)).join("  "):"quién va y cuándo"};
 const L_=k=>(D.listas[k]&&D.listas[k].length?D.listas[k]:DEF[k]);
 const estadosDe=t=>t==="Mejora"?L_("estadosMejora"):L_("estados");
 let me="";try{me=localStorage.getItem("rep_me")||""}catch(e){}
@@ -802,14 +807,15 @@ function ctrlSet(box,c){box.querySelectorAll("[data-cd]").forEach(b=>b.setAttrib
   const lab=box.querySelector(".cfecha"),inp=box.querySelector("[data-cf]");lab.setAttribute("aria-pressed",String(!!c.fecha));inp.value=c.fecha||"";
   lab.firstChild.textContent=c.fecha?"📅 "+diaTxt(c.fecha):"📅 Elegir fecha";box._c=c;ctrlHint(box)}
 function ctrlHint(box){const h=box.querySelector(".hint");if(!h)return;const g=box._g||"el gremio";const f=fechaCtrl(box._c,box._vis);
-  h.textContent=f?`Te queda la tarea “Ver si ${g} pasó” para el ${diaTxt(f)}${["FACUNDO","DANIEL"].includes(box._para||me)?" (y en el calendario)":""}.`:"No se crea ningún control."}
+  h.textContent=f?`Te queda la tarea “Ver si ${g} coordinó visita” para el ${diaTxt(f)}${["FACUNDO","DANIEL"].includes(box._para||me)?" (y en el calendario)":""}.`:"No se crea ningún control."}
 function ctrlInit(box){box.querySelector(".ctrlc").innerHTML=chipsHtml("No recordar");
   box.addEventListener("click",e=>{const b=e.target.closest("[data-cd]");if(b)ctrlSet(box,{dias:+b.dataset.cd})});
   box.querySelector("[data-cf]").addEventListener("change",e=>{if(e.target.value)ctrlSet(box,{fecha:e.target.value})});
   ctrlSet(box,{dias:+(D.listas.controlDefecto||0)})}
 const ctrlVal=box=>box.hidden?{dias:0}:(box._c||{dias:0});
 const faltaG=r=>D.listas.avisarFaltaGremio!==false&&isOpen(r)&&etapasDe(r.id).some(e=>e.estado==="En curso"&&!String(e.gremio||"").trim());
-const esControl=t=>String(t.texto||"").startsWith("Ver si ");
+const esCoord=t=>{const x=String(t.texto||"");return x.startsWith("¿Coordinó visita ")||(x.startsWith("Ver si ")&&/coordinó visita$/.test(x))};
+const esControl=t=>String(t.texto||"").startsWith("Ver si ")||esCoord(t);
 const etapasDe=id=>(D.etapas||[]).filter(e=>e.rep===id).sort((a,b)=>a.orden-b.orden);
 const etapaTxt=r=>{const E=etapasDe(r.id);if(!E.length)return "";const c=E.find(e=>e.estado==="En curso");const n=E.length;
   if(c)return `Etapa ${E.indexOf(c)+1} de ${n} · ${c.rub?c.rub+" ":""}${c.gremio?"("+c.gremio+")":""}`.replace(" ()","");
@@ -939,9 +945,9 @@ function showTareas(){
   $("tarlist").innerHTML=T.map(t=>{const h=t.estado==="Hecha",late=!h&&t.fecha<today();
     return `<div class="tar${h?" hecha":""}" style="flex-wrap:wrap">${h?'<span class="chk2" style="display:grid;place-items:center">✓</span>':esControl(t)?"":`<button type="button" class="chk2" data-tid="${esc(t.tid)}" aria-label="Marcar como hecha"></button>`}<div class="txt">${esc(t.texto)}<small>Para ${esc(quien(t.para))}${h?" · hecha "+esc(dmyh(t.hecha)):""}</small></div><span class="cuando${late?" late":""}">${late?"Atrasada ":""}${t.fecha===today()?"Hoy":esc(dmy(t.fecha))}${t.hora?" "+esc(t.hora):""}</span>${h?"":tarAcc(t)}</div>`}).join("");
 }
-function tarAcc(t,conHecha){const c=esControl(t);
-  return `<span class="tacc">${c?`<button type="button" class="ok" data-ta="paso" data-t="${esc(t.tid)}">✓ Pasó</button><button type="button" class="no" data-ta="nopaso" data-t="${esc(t.tid)}">No pasó</button>`:conHecha?`<button type="button" class="ok" data-ta="hecha" data-t="${esc(t.tid)}">✓ Hecha</button>`:""}<button type="button" data-ta="pos" data-t="${esc(t.tid)}">Posponer</button></span>
-  <div class="ctrlnow" data-now="" data-t="${esc(t.tid)}" hidden><span class="ctl"></span><span class="ctrlc">${chipsHtml("")}<button type="button" data-cancel>Cancelar</button></span></div>`}
+function tarAcc(t,conHecha){const c=esControl(t),co=esCoord(t);
+  return `<span class="tacc">${co?`<button type="button" class="ok" data-ta="coord" data-t="${esc(t.tid)}">✓ Sí, coordinó</button><button type="button" class="no" data-ta="nopaso" data-t="${esc(t.tid)}">No, reclamar</button>`:c?`<button type="button" class="ok" data-ta="paso" data-t="${esc(t.tid)}">✓ Pasó</button><button type="button" class="no" data-ta="nopaso" data-t="${esc(t.tid)}">No pasó</button>`:conHecha?`<button type="button" class="ok" data-ta="hecha" data-t="${esc(t.tid)}">✓ Hecha</button>`:""}<button type="button" data-ta="pos" data-t="${esc(t.tid)}">Posponer</button></span>
+  <div class="ctrlnow" data-now="" data-t="${esc(t.tid)}" hidden><span class="ctl"></span><span class="ctrlc">${chipsHtml("")}<button type="button" data-cancel>Cancelar</button></span></div>${co?`<div class="ctrlnow coordnow" data-co="${esc(t.tid)}" hidden><span class="ctl">¿Para cuándo quedó? <small class="mut">(opcional: si no sabés, tocá “Sin fecha”)</small></span><span class="ctrlc"><input type="datetime-local" data-cv aria-label="Fecha y hora de la visita"><button type="button" class="ok" data-cok>Anotar</button><button type="button" data-cok="0">Sin fecha</button><button type="button" data-cancel>Cancelar</button></span></div>`:""}`}
 async function tarRun(fn,args,okMsg,hint){
   if(ocupado)return;if(!me){pedirMe();return}
   ocupado=true;try{const res=await run(fn,...args);D=res.datos;if(cur)cur=D.items.find(r=>r.id===cur.id)||cur;if(cur&&$("ov").classList.contains("on"))showLog();render();$("status").textContent=res.aviso||okMsg}
@@ -950,7 +956,12 @@ function tarClick(e){const b=e.target.closest("button");if(!b)return;
   if(b.dataset.ta){const tid=b.dataset.t,box=b.closest(".tar,.tarh").querySelector(`.ctrlnow[data-t="${tid}"]`);
     if(b.dataset.ta==="hecha"){tarRun("completarTarea",[tid,me],"Tarea hecha.");return}
     if(b.dataset.ta==="paso"){tarRun("resolverControl",[tid,me,"paso",{}],"Listo, anotado que pasó.");return}
-    box.dataset.now=b.dataset.ta;box.querySelector(".ctl").textContent=b.dataset.ta==="nopaso"?"Anoto que no pasó y le reclamamos. ¿Cuándo vuelvo a controlar?":"¿Para cuándo la paso?";box.hidden=false;return}
+    if(b.dataset.ta==="coord"){tarRun("resolverControl",[tid,me,"coordino",{}],"Anotado que coordinó. Queda la tarea para ver si pasó.");return}
+    const co=b.closest(".tar,.tarh").querySelector(`.coordnow[data-co="${tid}"]`);if(co)co.hidden=true;
+    box.dataset.now=b.dataset.ta;box.querySelector(".ctl").textContent=b.dataset.ta==="nopaso"?(co?"Anoto que no coordinó y le reclamamos. ¿Cuándo vuelvo a preguntar?":"Anoto que no pasó y le reclamamos. ¿Cuándo vuelvo a controlar?"):"¿Para cuándo la paso?";box.hidden=false;return}
+  const cn=b.closest(".coordnow");if(cn){if(b.hasAttribute("data-cancel")){cn.hidden=true;return}
+    if(b.hasAttribute("data-cok")){const v=b.dataset.cok==="0"?"":cn.querySelector("[data-cv]").value;if(b.dataset.cok!=="0"&&!v){cn.querySelector("[data-cv]").focus();return}
+      tarRun("resolverControl",[cn.dataset.co,me,"coordino",{visita:v}],v?"Anotado: va el "+diaH(v)+". Queda la tarea para ver si pasó.":"Anotado que coordinó. Queda la tarea para ver si pasó.")}return}
   const now=b.closest(".ctrlnow");if(!now)return;
   if(b.hasAttribute("data-cancel")){now.hidden=true;return}
   if(b.dataset.cd!=null)tarDo(now,{dias:+b.dataset.cd})}
@@ -980,7 +991,7 @@ function recorrido(L){
   if(!G.length)return '<p class="mut" style="margin:0">No hay hitos todavía.</p>';
   const ult=G[G.length-1],ant=G.slice(0,-1),ab=recAb===(cur&&cur.id);
   return `<ol class="recor big">${fila(ult)}</ol>${ant.length?`<button type="button" class="recmas" id="recmas" aria-expanded="${ab}">${ab?"▾ Ocultar":"▸ Ver"} los ${ant.length} registro${ant.length>1?"s":""} anteriores</button>${ab?`<ol class="recor big">${ordenar(ant).map(fila).join("")}</ol>`:""}`:""}`}
-function showLog(){showPagos();
+function showLog(){showPagos();visSync();
   showTareas();showEtapas();showResumen();
   const L=cur?novs(cur.id):[];
   $("orden").textContent=nuevasPrimero()?"Más nuevas primero ⇅":"Orden cronológico ⇅";$("orden").hidden=L.length<3||recAb!==(cur&&cur.id);
@@ -1042,7 +1053,7 @@ function showEtapas(){
       <div class="acc">${e.estado==="En curso"?`<button type="button" class="go" data-eterm="${esc(e.eid)}" data-sig="${esc(sig&&sig.gremio||"")}">${sig?"Terminar y pasar a "+esc(sig.gremio||"etapa "+(E.indexOf(sig)+1)):"Terminar etapa"}</button>`:""}${e.estado!=="Terminada"?`<button type="button" data-eedit="${esc(e.eid)}">${sinG?"Definir gremio":"Editar"}</button>`:""}${e.estado==="Pendiente"?`<button type="button" data-equit="${esc(e.eid)}">Quitar</button>`:""}</div>
       ${(()=>{const d=etaRango(e,i);if(!d||!(d.N.length||d.A.length))return "";const ab=etaAbiertas.has(e.eid);
         return `<button type="button" class="etaver" data-edet="${esc(e.eid)}" aria-expanded="${ab}">${ab?"▾":"▸"} Lo que pasó en esta etapa: ${d.N.filter(x=>x.tipo!=="Adjunto").length} novedad${d.N.filter(x=>x.tipo!=="Adjunto").length===1?"":"es"}${d.A.length?" · "+d.A.length+" foto"+(d.A.length>1?"s":""):""}</button>${ab?`<div class="etadet">${d.A.length?`<div class="nfotos">${d.A.map(thumb).join("")}</div>`:""}<ol>${d.N.filter(x=>x.tipo!=="Adjunto").slice().reverse().map(li).join("")}</ol></div>`:""}`})()}
-      ${e.estado==="En curso"&&sig&&sig.gremio?`<div class="ctrlnow" data-now="term" data-eid="${esc(e.eid)}" hidden><span class="ctl">Terminar y mandar a ${esc(sig.gremio)}. ¿Cuándo controlo si pasó?</span><span class="ctrlc">${chipsHtml("No controlar")}<button type="button" data-cancel>Cancelar</button></span></div>`:""}</div>`}).join("");
+      ${e.estado==="En curso"&&sig&&sig.gremio?`<div class="ctrlnow" data-now="term" data-eid="${esc(e.eid)}" hidden><span class="ctl">Terminar y mandar a ${esc(sig.gremio)}. ¿Cuándo le pregunto si coordinó la visita?</span><span class="ctrlc">${chipsHtml("No controlar")}<button type="button" data-cancel>Cancelar</button></span></div>`:""}</div>`}).join("");
 }
 function etaForm(e){
   $("etaform").hidden=false;$("e_nueva").hidden=true;$("h_eta").textContent="";$("h_egremio").textContent="";
@@ -1058,12 +1069,15 @@ function etaCtrlVis(){const box=$("ctrl_eta"),g=$("e_gremio").value.trim();if(!c
 function mainCtrlVis(){const box=$("ctrl_main"),g=$("f_prov").value.trim();
   box.hidden=!(g&&tipoForm!=="Exprés"&&(!cur||(g!==cur.prov&&!etapasDe(cur.id).length)));box._g=g;box._para=$("f_resp").value||D.listas.respDefecto||me;box._vis=$("f_visita").value;ctrlHint(box)}
 
-const SEG=["l_gremsec","etabox","recbox","novbox","tarbox","pagbox","histbox"];
+const SEG=["l_gremsec","etabox","recbox","novbox","tarbox","agenda","pagbox","histbox"];
 let ftab="seg";
 function setTab(t){ftab=t;const ed=!!cur&&tipoForm!=="Exprés";$("frm").classList.toggle("ed",ed);$("ftabs").hidden=!ed;$("resumen").hidden=!ed;
   $("ftabs").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.ft===t));
   [...$("frm").children].forEach(el=>{if(["resumen","ftabs","anulbanner","anubox"].includes(el.id)||el.classList.contains("acts")){el.classList.remove("offtab");return}
     const seg=SEG.includes(el.id);el.classList.toggle("offtab",ed&&(t==="seg"?!seg:seg))})}
+const gremioAct=r=>{if(!r)return $("f_prov").value||"";const E=etapasDe(r.id),c=E.find(e=>e.estado==="En curso")||E.find(e=>e.estado!=="Terminada");return c?c.gremio||"":r.prov||""};
+function visSync(){$("vgrem").textContent=gremioAct(cur)||"sin gremio todavía"}
+const diaH=v=>{if(!v)return "";const d=new Date(v.length>10?v:v+"T00:00");return ["dom","lun","mar","mié","jue","vie","sáb"][d.getDay()]+" "+dmy(v.slice(0,10)).slice(0,5)+(v.length>10?" "+v.slice(11,16):"")};
 const resAbierto={desc:"",rec:""};
 function showResumen(){$("cerrar2").hidden=!(cur&&isOpen(cur)&&!anul(cur)&&tipoForm!=="Exprés");if(!cur)return;const r=cur,E=etapasDe(r.id),c=E.find(e=>e.estado==="En curso");
   const N=novs(r.id).filter(e=>["Nota","Reclamo","Derivación","Etapa"].includes(e.tipo)),u=N[N.length-1],t=pend(r.id)[0];
@@ -1087,8 +1101,12 @@ function showResumen(){$("cerrar2").hidden=!(cur&&isOpen(cur)&&!anul(cur)&&tipoF
    <div class="pm"><b>${esc(corto(r.cons))}${r.uf?" · "+esc(r.uf):""}</b> · entró el ${esc(dmy(alta))} <span class="${dd>30&&isOpen(r)?"old":""}">(hace ${dd} día${dd===1?"":"s"})</span>${r.aviso?" · avisó "+esc(r.aviso):""}${r.por?" · cargó "+esc(r.por):""}</div>
    ${r.desc?`<p class="pd${descAb?"":" cl"}" id="r_desc">${esc(r.desc)}</p>${r.desc.length>140||r.desc.split("\n").length>2?`<button type="button" class="vmas" data-rs="desc">${descAb?"ver menos":"ver más"}</button>`:""}`:`<p class="pd mut">Sin descripción.</p>`}
 </div>`;
-  $("resumen").innerHTML=probl+`<div class="r1"><label class="restl">Estado <select id="r_est">${estadosDe(tipoForm).map(e=>`<option${e===r.est?" selected":""}>${esc(e)}</option>`).join("")}</select></label>${isOpen(r)&&!anul(r)?`<button type="button" class="cerrarbtn" id="r_cerrar">✓ Cerrar ${tipoForm==="Mejora"?"mejora":"reparación"}</button>`:""}<span>Prioridad <b>${esc(r.pri)}</b></span><span>A cargo: <b>${esc(quien(r.resp)||"sin asignar")}</b></span>${r.mivis&&isOpen(r)?`<span>Visita ${esc(dmyh(r.mivis))}</span>`:""}</div>
-   <div class="ahora">${ahora}${sub?`<small>${esc(sub)}</small>`:""}</div>${mej}${(()=>{const o=r.origen&&D.items.find(x=>x.id===r.origen),H=D.items.filter(x=>x.origen===r.id&&!anul(x));if(!o&&!H.length)return "";
+  $("resumen").innerHTML=probl+`<div class="r1"><label class="restl">Estado <select id="r_est">${estadosDe(tipoForm).map(e=>`<option${e===r.est?" selected":""}>${esc(e)}</option>`).join("")}</select></label>${isOpen(r)&&!anul(r)?`<button type="button" class="cerrarbtn" id="r_cerrar">✓ Cerrar ${tipoForm==="Mejora"?"mejora":"reparación"}</button>`:""}<span>Prioridad <b>${esc(r.pri)}</b></span><span>A cargo: <b>${esc(quien(r.resp)||"sin asignar")}</b></span></div>
+   <div class="ahora">${ahora}${sub?`<small>${esc(sub)}</small>`:""}</div>${mej}${(()=>{if(tipoForm==="Mejora"||!isOpen(r))return "";const x=[],hoy=today();
+     if(r.visita&&r.visita.slice(0,10)>=hoy)x.push(`<span class="g">🔧 Va ${esc(gremioAct(r)||"el gremio")}: ${esc(diaH(r.visita))}</span>`);
+     if(r.mivis&&r.mivis.slice(0,10)>=hoy)x.push(`<span class="y">🚶 ${esc(quien(r.mivisq||r.resp)==="vos"?"Vas vos":"Va "+(r.mivisq||r.resp))} · ${esc(diaH(r.mivis))}</span>`);
+     if(r.comp)x.push(`<span class="r${r.comp<=hoy?" late":""}">🔔 ${esc(diaH(r.comp))}</span>`);
+     return x.length?`<div class="rvis">${x.join("")}</div>`:""})()}${(()=>{const o=r.origen&&D.items.find(x=>x.id===r.origen),H=D.items.filter(x=>x.origen===r.id&&!anul(x));if(!o&&!H.length)return "";
      return `<div class="r1 vincs">${o?`<span>↳ La causó <b>${esc(o.id)}</b> (${esc(o.uf||corto(o.cons))}, ${esc(o.est)})</span><button type="button" class="verrep" data-ver="${esc(o.id)}">Ver</button>`:""}${H.length?`<span>Daños vinculados:</span>${H.map(x=>`<button type="button" class="verrep" data-ver="${esc(x.id)}">${esc(x.id)}${x.uf?" · "+esc(x.uf):""} · ${esc(x.est)}</button>`).join("")}`:""}</div>`})()}
    ${E.length>1?`<div class="pasos">${E.map((e,i)=>`<span class="${e.estado==="Terminada"?"t":e.estado==="En curso"?"c":""}">${e.estado==="Terminada"?"✓ ":""}${esc(e.gremio||e.rub||"Etapa "+(i+1))}</span>`).join("<i>→</i>")}</div>`:""}
    ${t?`<div class="r1">Próxima tarea: <b>${esc(t.texto)}</b> · ${t.fecha<today()?'<span class="late">atrasada '+esc(dmy(t.fecha))+"</span>":t.fecha===today()?"hoy":esc(dmy(t.fecha))}${t.para!==me?" · "+esc(t.para):""}</div>`:""}
@@ -1107,7 +1125,7 @@ function modoForm(t){
   $("l_prov").textContent=t==="Exprés"?"Empresa / service":"Gremio / a quién se derivó";
   $("l_nov").textContent=t==="Mejora"?"Anotar paso de la ruta":"Anotar novedad";
   $("l_alta").textContent=t==="Mejora"?"Fecha de asamblea":"Fecha de reclamo";
-  $("f_comp").previousElementSibling.innerHTML=t==="Mejora"?"Programada para <small>(cuándo encararla)</small>":"Recordatorio <small>(9 h)</small>";
+  $("l_comp").textContent=t==="Mejora"?"Programada para":"Recordatorio";
 }
 
 /* ───── Mejoras: planes de pago, compromisos y lectura de actas ───── */
@@ -1260,7 +1278,7 @@ function openF(id,preset){
   $("f_me").value=me;$("f_me").parentElement.classList.remove("falta");
   if(!$("f_mivisq").value)$("f_mivisq").value=cur?(cur.resp||me):($("f_resp").value||me);
   $("estlab").hidden=!cur;$("novbox").hidden=!cur;$("histbox").hidden=!cur;
-  $("agenda").open=!!($("f_mivis").value||$("f_comp").value||$("f_visita").value)&&!cur;agSync();priSync();pickSync();
+  $("agenda").open=!!cur||!!($("f_mivis").value||$("f_comp").value||$("f_visita").value);visSync();agSync();priSync();pickSync();
   document.querySelectorAll(".pick select").forEach(x=>{x.hidden=true;x.previousElementSibling.hidden=false});
   if(tipoForm==="Exprés")$("f_rub_e").value=$("f_rub").value;
   $("nrobar").hidden=!cur;
