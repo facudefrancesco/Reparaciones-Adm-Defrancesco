@@ -281,6 +281,7 @@ h2{font-size:18px;margin:0 0 12px}
 .tarhechas{background:none;border:0;padding:4px 0;color:var(--mut);font-size:13px;font-weight:700;text-decoration:underline;cursor:pointer}
 #t_nueva{min-height:34px;padding:0 12px;font-size:14px}
 #pendbox{display:grid;gap:6px;padding-bottom:10px;border-bottom:1px solid var(--line)}#pendbox[hidden]{display:none}
+.rubsel{display:grid;gap:6px}.rubsel .ctl{font-size:13px;font-weight:600;color:var(--mut)}.rubchips{display:flex;flex-wrap:wrap;gap:6px}.rubchips button{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:13.5px;font-weight:600;color:var(--ink)}.rubchips button[aria-pressed=true]{background:light-dark(#1a3376,#a7e7f4);color:light-dark(#fff,#1e224d);border-color:light-dark(#1a3376,#a7e7f4)}
 .calrow[hidden]{display:none}.calrow{display:grid;gap:4px;border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:light-dark(#f4f7fb,#1d2340)}.calrow .chips{margin-top:2px}
 #cdias button[aria-pressed=true]{background:light-dark(#1a3376,#a7e7f4);color:light-dark(#fff,#1e224d);border-color:light-dark(#1a3376,#a7e7f4)}
 .cfch input{min-height:34px;border-radius:999px;padding:0 10px;font-size:13px;width:auto}.cfch input.on{box-shadow:inset 0 0 0 2px light-dark(#1a3376,#a7e7f4)}
@@ -557,6 +558,7 @@ textarea{min-height:70px}
    <nav class="full ftabs" id="ftabs" hidden><button type="button" data-ft="seg">Seguimiento</button><button type="button" data-ft="dat">Datos y fotos</button></nav>
    <div class="fld"><label for="f_cons">Consorcio (código o nombre)</label><div class="cb"><input id="f_cons" autocomplete="off" placeholder="Ej.: 262 o Belmi" role="combobox" aria-autocomplete="list"><ul hidden role="listbox"></ul></div><small class="hint" id="h_cons"></small></div>
    <label>UF / sector<input id="f_uf" placeholder="Ej.: 4° B, terraza, palier 2° piso"></label>
+   <div class="full solo-rm rubsel"><span class="ctl">Tipo de trabajo</span><div class="rubchips" id="rubchips" role="group" aria-label="Tipo de trabajo"></div></div>
    <label class="solo-e">Quién avisó <small>(opcional)</small><input id="f_aviso" placeholder="Ej.: encargado, vecino del 5° C"></label>
    <label class="full"><span id="l_desc">Qué pasa</span><textarea id="f_desc" rows="3" placeholder="Contalo como quieras: qué pasa, desde cuándo, quién avisó, qué se ve…"></textarea></label>
    <div class="full solo-r vinc"><button type="button" class="linkbtn" id="origtoggle">¿Este daño lo causó una reparación anterior? <u>Vincular</u></button></div>
@@ -764,6 +766,7 @@ function pedirMe(){if($("mebox"))return;const ops=(D.listas.operadores||DEF.oper
 const quien=v=>v?(v===me?"vos":v):"";
 function pickSync(){document.querySelectorAll(".pick").forEach(p=>{const s=$(p.dataset.sel);
   let t=s.value?quien(s.value):(p.dataset.sel==="f_mivisq"?(quien($("f_resp").value)||"—"):"sin asignar");p.querySelector(".pv").textContent=t})}
+function rubSync(){const v=$("f_rub").value;$("rubchips").querySelectorAll("[data-rb]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.rb===v)))}
 function priSync(){const v=$("f_pri").value;$("prichips").querySelectorAll("button").forEach(b=>{const on=b.dataset.p===v;b.setAttribute("aria-pressed",on);b.style.background=on?(PRI_COL[b.dataset.p]||"#1a3376"):"";b.style.color=on&&b.dataset.p==="Baja"?"#141a33":""})}
 const agSync=()=>{const f=[["f_visita","🔧"],["f_mivis","🚶"],["f_comp","📅"]].filter(([i])=>$(i).value);
   $("agsum").textContent=f.length?f.map(([i,l])=>l+" "+diaH($(i).value)).join("  "):"quién va y cuándo"};
@@ -777,7 +780,7 @@ function selects(L){
   $("me").innerHTML=opt("","Elegí quién sos")+L.operadores.map(o=>opt(o)).join("");
   $("fo").innerHTML=opt("","Todos los responsables")+L.operadores.map(o=>opt(o)).join("");
   $("fp").innerHTML=opt("","Toda prioridad")+L.prioridades.map(o=>opt(o)).join("");
-  $("f_rub").innerHTML=L.rubros.map(o=>opt(o)).join("");
+  $("f_rub").innerHTML='<option value="">Sin definir</option>'+L.rubros.map(o=>opt(o)).join("");$("rubchips").innerHTML=(L.rubrosPrincipales||L.rubros).map(o=>`<button type="button" data-rb="${esc(o)}">${esc(o)}</button>`).join("");
   $("f_pri").innerHTML=L.prioridades.map(o=>opt(o)).join("");$("prichips").innerHTML=L.prioridades.map(o=>`<button type="button" data-p="${esc(o)}">${esc(o)}</button>`).join("");
   $("f_est").innerHTML=estadosDe(tipoForm).map(o=>opt(o)).join("");
   $("f_rub_e").innerHTML=L.rubros.map(o=>opt(o)).join("");
@@ -1129,7 +1132,7 @@ function showResumen(){$("cerrar2").hidden=!(cur&&isOpen(cur)&&!anul(cur)&&tipoF
    <div class="ahora">${ahora}${sub?`<small>${esc(sub)}</small>`:""}</div>${mej}${(()=>{if(tipoForm==="Mejora"||!isOpen(r))return "";const x=[],hoy=today();
      if(r.visita&&r.visita.slice(0,10)>=hoy)x.push(`<span class="g">🔧 Va ${esc(gremioAct(r)||"el gremio")}: ${esc(diaH(r.visita))}</span>`);
      if(r.mivis&&r.mivis.slice(0,10)>=hoy)x.push(`<span class="y">🚶 ${esc(quien(r.mivisq||r.resp)==="vos"?"Vas vos":"Va "+(r.mivisq||r.resp))} · ${esc(diaH(r.mivis))}</span>`);
-     if(r.comp)x.push(`<span class="r${r.comp<=hoy?" late":""}">🔔 ${esc(diaH(r.comp))}</span>`);
+     if(r.comp)x.push(`<span class="r${r.comp<=hoy?" late":""}">📅 ${esc(diaH(r.comp))}</span>`);
      return x.length?`<div class="rvis">${x.join("")}</div>`:""})()}${(()=>{const o=r.origen&&D.items.find(x=>x.id===r.origen),H=D.items.filter(x=>x.origen===r.id&&!anul(x));if(!o&&!H.length)return "";
      return `<div class="r1 vincs">${o?`<span>↳ La causó <b>${esc(o.id)}</b> (${esc(o.uf||corto(o.cons))}, ${esc(o.est)})</span><button type="button" class="verrep" data-ver="${esc(o.id)}">Ver</button>`:""}${H.length?`<span>Daños vinculados:</span>${H.map(x=>`<button type="button" class="verrep" data-ver="${esc(x.id)}">${esc(x.id)}${x.uf?" · "+esc(x.uf):""} · ${esc(x.est)}</button>`).join("")}`:""}</div>`})()}
    ${E.length>1?`<div class="pasos">${E.map((e,i)=>`<span class="${e.estado==="Terminada"?"t":e.estado==="En curso"?"c":""}">${e.estado==="Terminada"?"✓ ":""}${esc(e.gremio||e.rub||"Etapa "+(i+1))}</span>`).join("<i>→</i>")}</div>`:""}
@@ -1296,13 +1299,14 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-ver]");if(
 function openF(id,preset){
   cur=id?D.items.find(r=>r.id===id)||null:null;cola=[];
   modoForm(cur?tipoDe(cur):((preset&&preset.tipo)||"Reclamo"));
-  const r=cur||Object.assign({ubic:"Espacio común",rub:(D.listas.rubros||[])[0],pri:"Normal",est:"Reclamo recibido",resp:respInicial(),mivisq:me,alta:today(),paga:"Consorcio"},preset||{});
+  const r=cur||Object.assign({ubic:"Espacio común",rub:"",pri:"Normal",est:"Reclamo recibido",resp:respInicial(),mivisq:me,alta:today(),paga:"Consorcio"},preset||{});
   F.forEach(k=>$("f_"+k).value=r[k]??"");
+  if(r.rub&&$("f_rub").value!==r.rub){$("f_rub").insertAdjacentHTML("beforeend",opt(r.rub));$("f_rub").value=r.rub}
   $("f_provtel").dataset.auto="";
   $("f_me").value=me;$("f_me").parentElement.classList.remove("falta");
   if(!$("f_mivisq").value)$("f_mivisq").value=cur?(cur.resp||me):($("f_resp").value||me);
   $("estlab").hidden=!cur;$("novbox").hidden=!cur;$("histbox").hidden=!cur;
-  $("agenda").open=!!cur||!!($("f_mivis").value||$("f_comp").value||$("f_visita").value);visSync();agSync();priSync();pickSync();
+  $("agenda").open=!!cur||!!($("f_mivis").value||$("f_comp").value||$("f_visita").value);visSync();agSync();priSync();rubSync();pickSync();
   document.querySelectorAll(".pick select").forEach(x=>{x.hidden=true;x.previousElementSibling.hidden=false});
   if(tipoForm==="Exprés")$("f_rub_e").value=$("f_rub").value;
   $("nrobar").hidden=!cur;
@@ -1604,6 +1608,7 @@ $("resumen").addEventListener("click",e=>{if(e.target.id!=="r_cerrar")return;con
 $("ftabs").addEventListener("click",e=>{const b=e.target.closest("[data-ft]");if(b)setTab(b.dataset.ft)});
 $("hoyq").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;hoyQ=b.dataset.q;try{localStorage.setItem("rep_hoyq",hoyQ)}catch(x){}render()});
 $("filtbtn").addEventListener("click",()=>{const f=document.querySelector(".lst .filters"),o=!f.classList.contains("open");f.classList.toggle("open",o);$("filtbtn").setAttribute("aria-expanded",o)});
+$("rubchips").addEventListener("click",e=>{const b=e.target.closest("[data-rb]");if(!b)return;$("f_rub").value=$("f_rub").value===b.dataset.rb?"":b.dataset.rb;rubSync()});$("f_rub").addEventListener("change",rubSync);
 $("prichips").addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(!b)return;$("f_pri").value=b.dataset.p;priSync()});
 document.addEventListener("click",e=>{const k=e.target.closest(".pick .pk");if(!k)return;const s=$(k.closest(".pick").dataset.sel);k.hidden=true;s.hidden=false;s.focus()});
 document.querySelectorAll(".pick select").forEach(s=>{const fin=()=>{s.hidden=true;s.previousElementSibling.hidden=false;pickSync()};s.addEventListener("change",()=>{if(s.id==="f_resp")mainCtrlVis();fin()});s.addEventListener("blur",fin)});
