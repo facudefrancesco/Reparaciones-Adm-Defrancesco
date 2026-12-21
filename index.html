@@ -176,10 +176,18 @@ h2{font-size:18px;margin:0 0 12px}
 .ficha ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .ficha li{background:var(--soft);border-radius:10px;padding:8px 12px;white-space:pre-wrap;font-size:14px}
 .ficha li small{display:block;color:var(--mut)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));z-index:30;background:var(--deep);color:#fff;border-radius:12px;padding:10px 14px;font-size:14px;box-shadow:0 8px 30px rgba(0,0,0,.3);display:flex;gap:10px;align-items:center;max-width:min(560px,calc(100vw - 24px))}
+.toast[hidden]{display:none}.toast.ok{background:#1f6b3a}.toast.err{background:#a32d2d}.toast.warn{background:#8a5a00}
+.toast .mini{background:#fff;color:#1e224d;border:0;border-radius:8px;padding:4px 10px;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap}
+.spin{width:14px;height:14px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:gira .8s linear infinite;flex:none}@keyframes gira{to{transform:rotate(360deg)}}
+#repov{z-index:20}#repov .dlg{max-width:640px}#repov .ficha{padding:16px 20px}#repov .rh{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:14px}
+.verrep{border:1px solid var(--navy);color:var(--navy);background:transparent;border-radius:999px;padding:1px 10px;font-size:12px;font-weight:700;margin-inline-start:6px;cursor:pointer;min-height:26px}
+:root[data-theme=dark] .verrep{color:var(--sky);border-color:var(--sky)}
+.vincs{font-size:13px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .rel .box>small{color:var(--mut);font-weight:600;font-size:13px}
 .rel button.lk{display:flex;gap:10px;align-items:center;justify-content:space-between;width:100%;text-align:start;min-height:44px;padding:8px 12px;border-radius:10px;border:0;background:var(--soft);font-size:14px}
 .rel button.lk span{color:var(--mut);font-size:13px}
-.tipo.Vínculo{background:#185fa5}
+.tipo.Vínculo{background:#185fa5}.tipo.Pago{background:#2f7d32}
 .acts .msg{order:-1;flex-basis:100%;text-align:end}
 .acts .msg:empty{display:none}
 .btn.osc{background:transparent;color:#fff;border-color:#3a4f9a}
@@ -191,6 +199,25 @@ h2{font-size:18px;margin:0 0 12px}
 .t-E .solo-e{display:grid!important}.t-E .conv.solo-e{display:flex!important}
 .t-E .conv.solo-e[hidden]{display:none!important}
 .t-E .solo-rm,.t-E .solo-r,.t-M .solo-r{display:none!important}
+.solo-m{display:none!important}.t-M .solo-m{display:grid!important}.t-M .solo-m[hidden]{display:none!important}
+.pagos{gap:8px}.plan{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:14px}
+.plan .pm{font-weight:800;font-size:15px}.plan .pe{font-size:12px;font-weight:700;border-radius:999px;padding:1px 8px;background:#e6f2e6;color:#256029}.plan .pe.f{background:#eee;color:#666}.plan .pe.p{background:#fff1d6;color:#8a5a00}
+.plan .pb{margin-inline-start:auto;display:flex;gap:6px}.plan .pb button{border:1px solid var(--line);background:transparent;border-radius:8px;padding:2px 10px;font-size:13px;color:inherit;min-height:30px}
+.planadd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;align-items:end;border:1px dashed var(--line);border-radius:10px;padding:10px}.planadd .full{grid-column:1/-1}
+.planadd .row{display:flex;gap:8px;align-items:center;justify-content:flex-end}.planadd .row .hint{margin-inline-end:auto}
+.compro{border:1px solid #e3c98a;background:light-dark(#fff8e6,#3a3010);border-radius:10px;padding:8px 12px;font-size:13px;display:block}
+.compro ul{margin:4px 0 0;padding-inline-start:18px}.compro li{margin:2px 0}.compro .ff{color:var(--mut);margin-top:2px}
+.cmeses{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;align-items:end;height:74px;margin-top:8px}
+.cmeses div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:10px;height:100%;color:var(--mut);min-width:0}.cmeses b{font-size:9px;color:var(--ink);white-space:nowrap}
+.cmeses i{display:block;width:100%;background:#c9a227;border-radius:3px 3px 0 0;min-height:1px}
+.cpan{margin:0 0 12px;border:1px solid #e3c98a;border-radius:12px;background:light-dark(#fffbf0,#2a2410)}.cpan>summary{cursor:pointer;padding:8px 12px;font-weight:700;font-size:14px}.cpan .cpl{display:grid;gap:8px;padding:0 12px 12px}
+.actaq{display:flex!important;align-items:center;gap:10px;flex-wrap:wrap;border:1px dashed var(--navy);border-radius:10px;padding:8px 12px;font-size:14px}.t-R .actaq,.t-E .actaq,.actaq[hidden]{display:none!important}
+.acta{padding:16px 20px;display:grid;gap:12px}.acta .ob{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:8px;background:var(--card)}.acta .ob.off{opacity:.55}
+.acta .g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.acta label{font-size:13px;font-weight:600;color:var(--mut);display:grid;gap:4px}.acta .chk{display:flex;gap:8px;align-items:center;color:var(--ink);font-size:15px}
+.acta .obx{font-size:13px;color:var(--mut)}.acta details summary{cursor:pointer;font-size:13px;font-weight:700}.acta .pie{display:flex;gap:8px;align-items:center;justify-content:flex-end;position:sticky;bottom:0;background:var(--bg);padding:10px 0}.acta .pie small{margin-inline-end:auto}
+.acta .leyendo{padding:30px 10px;text-align:center;font-size:16px}
+.tg.p{background:#e6f2e6;color:#256029}
+@media (max-width:700px){.cmeses b{display:none}.cmeses{height:50px}.planadd,.acta .g4{grid-template-columns:repeat(2,minmax(0,1fr))}.acta{padding:12px}}
 .ofil{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 6px;align-items:center}
 .ofil button{min-height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:13px;font-weight:600}
 .ofil button[aria-pressed=true]{background:var(--sel);box-shadow:inset 0 0 0 1px var(--sky)}
@@ -399,13 +426,26 @@ textarea{min-height:70px}
 .nth{display:inline-grid;place-items:center;width:96px;height:72px;border-radius:8px;overflow:hidden;background:var(--soft);color:var(--ink);font-size:12px;text-decoration:none;vertical-align:top}
 .nth img{width:100%;height:100%;object-fit:cover}
 .nov .row{align-items:center}
-#frm.ed #novbox{order:1}#frm.ed #tarbox{order:2}#frm.ed #l_gremsec{order:3}#frm.ed #etabox{order:4}#frm.ed #recbox{order:5}#frm.ed #histbox{order:7}#frm.ed #mas{order:8}#frm.ed #anubox{order:98}#frm .acts{order:99}
+#frm.ed #novbox{order:1}#frm.ed #tarbox{order:2}#frm.ed #l_gremsec{order:3}#frm.ed #etabox{order:4}#frm.ed #recbox{order:5}#frm.ed #pagbox{order:6}#frm.ed #histbox{order:7}#frm.ed #mas{order:8}#frm.ed #anubox{order:98}#frm .acts{order:99}
 #frm.ed #derivs,#frm.ed .gviejo,#frm.ed #ctrl_main{display:none!important}
 #frm.ed #histbox .log ol li:first-child{box-shadow:inset 3px 0 0 var(--sky)}
 .eta.viejo{background:var(--card);box-shadow:inset 0 0 0 2px #378add}
 
 .tarh{padding:6px 12px}.hoytar{gap:6px}
 #filtbtn{display:none}
+#cerrar2{display:none}
+@media(max-width:700px){
+ .dlg header{padding:10px 14px}.dlg header h2{font-size:17px;line-height:1.25}
+ .nrobar .mini{min-height:28px;padding:0 10px;font-size:12px}.nro.grande{font-size:14px}
+ .dlg form{padding:10px 12px;gap:8px}
+ .resumen{padding:10px 12px;gap:6px}.resumen .ahora{font-size:15px}
+ #r_cerrar{display:none}
+ #frm.ed #cerrar2:not([hidden]){display:inline-flex;align-items:center;min-height:44px}
+ #frm.ed #cancel{display:none}
+ #frm.ed #anular{background:none;border:0;padding:0 4px;min-height:44px;font-size:13px;text-decoration:underline;margin-inline-end:auto}
+ .acts{gap:8px}
+ .tar{flex-wrap:wrap}.tar .txt{flex:1 1 60%}.tar .tacc{margin-left:0}
+}
 @media(max-width:700px){
  .top small{display:none}.top h1{font-size:17px}
  .who .btn{min-height:34px;padding:0 10px;font-size:13px}
@@ -417,6 +457,19 @@ textarea{min-height:70px}
 }
 .tarrow{grid-template-columns:150px 110px auto auto;align-items:center}
 @media(max-width:600px){.tarrow{grid-template-columns:1fr 1fr}}
+.fab,.fabm{display:none}
+@media(max-width:700px){
+ .who .btn{display:none}.top .wrap{flex-wrap:nowrap;gap:8px}.top h1{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.top .mark{min-width:0}.mesel select{max-width:140px}
+ .fab{display:grid;place-items:center;position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:9;width:58px;height:58px;border-radius:50%;border:0;background:var(--sky);color:#1e224d;font-size:32px;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+ .fabm{position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:9;display:grid;gap:8px;justify-items:end}.fabm[hidden]{display:none}
+ .fabm button{min-height:46px;padding:0 18px;border-radius:999px;border:0;background:var(--deep);color:#fff;font-weight:700;font-size:15px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+ .ov{padding:0}.dlg{border-radius:0;min-height:100%}.dlg header{border-radius:0;position:sticky;top:0;z-index:3;padding:10px 12px}
+ .dlg header h2{font-size:17px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ .hm{display:none}.mesel select{max-width:none}
+ .nrobar{flex-wrap:nowrap!important;gap:6px!important}.nrobar .mini{font-size:12px;padding:2px 8px;white-space:nowrap}.nrobar .nro.grande{white-space:nowrap;font-size:14px}
+ .toast{bottom:calc(86px + env(safe-area-inset-bottom))}
+ .lst{padding-bottom:80px}
+}
 #mebox{position:fixed;inset:0;z-index:60;background:rgba(10,12,35,.7);display:grid;place-items:center;padding:20px}
 #mebox div{background:var(--bg);border-radius:16px;padding:20px;max-width:420px;width:100%;display:grid;gap:12px;text-align:center}
 #mebox h2{margin:0}#mebox p{margin:0;color:var(--mut);font-size:14px}
@@ -427,7 +480,7 @@ textarea{min-height:70px}
 <body>
 
 <header class="top"><div class="wrap">
-  <div class="mark"><div class="logo">AD</div><div><h1>Seguimiento de reparaciones</h1><small>Administración Defrancesco · Mar del Plata</small></div></div>
+  <div class="mark"><div class="logo">AD</div><div><h1>Seguimiento<span class="hm"> de reparaciones</span></h1><small>Administración Defrancesco · Mar del Plata</small></div></div>
   <div class="who"><label class="mesel" title="Quién está usando la app en este equipo">👤<select id="me" aria-label="Quién sos"><option value="">Elegí quién sos</option></select></label><button class="btn pri" id="nuevo">+ Nueva reparación</button><button class="btn osc" id="nuevomej">+ Mejora</button><button class="btn osc" id="nuevoexp">Reclamo exprés</button></div>
 </div></header>
 
@@ -441,7 +494,7 @@ textarea{min-height:70px}
 <section class="flow" id="flow"><div class="wrap"><h2>Dónde está cada trabajo</h2><div class="pipe" id="pipe"></div></div></section>
 
 <section class="lst" id="lst"><div class="wrap">
-  <div class="lsthead"><h2 id="lsttit">Reparaciones</h2><div class="vista" id="hoyq" role="group" aria-label="De quién" hidden><button type="button" data-q="todos">De todos</button><button type="button" data-q="mio">Lo mío</button></div><div class="vista" id="vista" role="group" aria-label="Cómo ver la lista"><button type="button" data-v="c">Compacta</button><button type="button" data-v="d">Detallada</button></div></div>
+  <div class="lsthead"><h2 id="lsttit">Reparaciones</h2><button type="button" class="btn" id="actabtn" hidden>📄 Cargar desde acta</button><div class="vista" id="hoyq" role="group" aria-label="De quién" hidden><button type="button" data-q="todos">De todos</button><button type="button" data-q="mio">Lo mío</button></div><div class="vista" id="vista" role="group" aria-label="Cómo ver la lista"><button type="button" data-v="c">Compacta</button><button type="button" data-v="d">Detallada</button></div></div>
   <div class="filters">
     <input id="q" type="search" placeholder="Buscar por consorcio, código, UF, gremio, novedades…" aria-label="Buscar">
     <select id="fc" aria-label="Consorcio"><option value="">Todos los consorcios</option></select>
@@ -451,14 +504,21 @@ textarea{min-height:70px}
   </div>
   <div class="chks"><button type="button" id="filtbtn" aria-expanded="false">Filtros</button><label class="chk"><input type="checkbox" id="abiertas" checked> Solo abiertas</label><label class="chk"><input type="checkbox" id="mias"> Solo las mías</label><label class="chk"><input type="checkbox" id="veranul"> Ver anuladas</label></div>
   <div class="hoytar" id="hoytar" hidden></div>
+  <div id="compbox" hidden></div>
+  <input type="file" id="actain" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
   <div class="items" id="list"><div class="empty">Cargando la planilla…</div></div>
   <div class="foot"><span id="status">Los datos se guardan en la planilla de Google de la Administración.</span><button class="btn" id="refrescar">Actualizar</button></div>
 </div></section>
 
+<button type="button" class="fab" id="fab" aria-label="Cargar nueva" aria-expanded="false">+</button><div class="fabm" id="fabm" hidden><button type="button" data-fab="nuevoexp">Reclamo exprés</button><button type="button" data-fab="nuevomej">Mejora</button><button type="button" data-fab="nuevo">Reparación</button></div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<div class="ov" id="repov" role="dialog" aria-modal="true" aria-labelledby="repovt"><div class="dlg"><header><h2 id="repovt">Reparación</h2><button class="x" id="repovx" aria-label="Cerrar">×</button></header><div class="ficha" id="repovb"></div></div></div>
+<div class="ov" id="actaov" role="dialog" aria-modal="true" aria-labelledby="actat"><div class="dlg"><header><h2 id="actat">Mejoras del acta</h2><button class="x" id="actax" aria-label="Cerrar">×</button></header><div class="acta" id="actabody"></div></div></div>
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="dt">
  <div class="dlg">
-  <header><div class="dth"><h2 id="dt">Nueva reparación</h2><div class="nrobar" id="nrobar" hidden><span class="nro grande" id="nro"></span><button type="button" class="mini" id="copnro">Copiar Nº</button><a class="mini" id="wanro" target="_blank" rel="noopener">Enviar por WhatsApp</a></div></div><button class="x" id="cerrar" aria-label="Cerrar">×</button></header>
+  <header><div class="dth"><h2 id="dt">Nueva reparación</h2><div class="nrobar" id="nrobar" hidden><span class="nro grande" id="nro"></span><button type="button" class="mini" id="copnro">Copiar Nº</button><a class="mini" id="wanro" target="_blank" rel="noopener">WhatsApp</a></div></div><button class="x" id="cerrar" aria-label="Cerrar">×</button></header>
   <form id="frm" class="t-R">
+   <div class="full actaq solo-m" id="actaq"><span>¿Salió de una asamblea?</span><button type="button" class="btn" id="actabtn2">📄 Leer el acta (PDF o Word)</button><small class="mut">y se cargan solas todas las obras</small></div>
    <div class="full anulada" id="anulbanner" hidden><b>Reparación anulada.</b> <span id="anulmotivo"></span> <button type="button" class="btn" id="reactivar">Reactivar</button></div>
    <div class="full resumen" id="resumen" hidden></div>
    <nav class="full ftabs" id="ftabs" hidden><button type="button" data-ft="seg">Seguimiento</button><button type="button" data-ft="dat">Datos y fotos</button></nav>
@@ -525,6 +585,21 @@ textarea{min-height:70px}
      </div>
      <p class="mut" id="tarnew">Guardá la reparación para poder agregarle tareas.</p>
    </div>
+   <div class="full pagos solo-m" id="pagbox">
+     <h3 class="sec" style="margin:0">Plan de pagos <small>(cuotas comprometidas)</small></h3>
+     <div id="paglist" style="display:grid;gap:6px"></div>
+     <div class="planadd" id="pagadd">
+       <label>Se paga con<select id="p_fondo"></select></label>
+       <label>Total ($)<input id="p_total" type="number" min="0" step="0.01" inputmode="decimal"></label>
+       <label>Cuotas<input id="p_cuotas" type="number" min="1" step="1" value="1" inputmode="numeric"></label>
+       <label>Desde (mes)<input id="p_desde" type="month" placeholder="aaaa-mm"></label>
+       <label class="full">Concepto <small>(opcional)</small><input id="p_conc" placeholder="Ej.: anticipo, saldo en cuotas"></label>
+       <div class="full row"><small class="hint" id="h_pag"></small><button type="button" class="btn" id="p_cancel" hidden>Cancelar</button><button type="button" class="btn pri" id="p_add">Agregar plan</button></div>
+     </div>
+     <div><button type="button" class="btn" id="p_otro" hidden>+ Agregar plan de pagos</button></div>
+     <p class="mut" id="pagnew" style="margin:0">Guardá la mejora para cargarle el plan de pagos.</p>
+     <div id="pagcompro"></div>
+   </div>
    <div class="full nov solo-rm" id="novbox">
      <h3 class="sec" style="margin:0" id="l_nov">Anotar novedad</h3>
      <textarea id="f_nota" rows="2" placeholder="Qué pasó hoy (ej.: llamé a Víctor, confirma que va el lunes)"></textarea>
@@ -565,7 +640,7 @@ textarea{min-height:70px}
      <label>Motivo de la anulación<input id="f_motivo" placeholder="Ej.: cargada dos veces, no correspondía, era de otro consorcio"></label>
      <div class="row"><button type="button" class="btn" id="anucancel">No anular</button><button type="button" class="btn dang" id="anuok">Confirmar anulación</button></div>
    </div>
-   <div class="acts"><p class="msg" id="msg"></p><button type="button" class="btn dang" id="anular">Anular</button><span class="comotxt" id="comotxt">Guardando como <b id="comoname"></b> · <button type="button" id="comocambiar">cambiar</button></span><label class="como" id="comosel">Guardás como<select id="f_me" aria-label="Operador que guarda"></select></label><button type="button" class="btn" id="cancel">Cancelar</button><button type="submit" class="btn pri" id="guardar">Guardar</button></div>
+   <div class="acts"><p class="msg" id="msg"></p><button type="button" class="btn dang" id="anular">Anular</button><span class="comotxt" id="comotxt">Guardando como <b id="comoname"></b> · <button type="button" id="comocambiar">cambiar</button></span><label class="como" id="comosel">Guardás como<select id="f_me" aria-label="Operador que guarda"></select></label><button type="button" class="cerrarbtn" id="cerrar2" hidden>✓ Cerrar reparación</button><button type="button" class="btn" id="cancel">Cancelar</button><button type="submit" class="btn pri" id="guardar">Guardar</button></div>
   </form>
  </div>
 </div>
@@ -574,7 +649,7 @@ textarea{min-height:70px}
 {
 const PRI_COL={"Urgente":"#e4572e","Alta":"#f0a020","Normal":"#1a3376","Baja":"#8fa0c8"};
 const PRI_ORD=["Urgente","Alta","Normal","Baja"];
-const DEF={controlDefecto:1,avisarFaltaGremio:true,operadores:["MDEFRA","DANIEL","MARY","FACUNDO","ALEC","FALONSO","FLOR","FERNANDO"],estados:["Reclamo recibido","Inspección / visita","Pidiendo presupuesto","Esperando aprobación","En ejecución","Terminada, a controlar","Cerrada","Suspendida"],prioridades:PRI_ORD,rubros:["Plomería", "Gas", "Electricidad", "Ascensor", "Bombas / tanques", "Albañilería", "Pintura", "Herrería", "Carpintería", "Cerrajería", "Portero eléctrico", "Limpieza / plagas", "Otros"],paga:["Consorcio","Propietario UF","Seguro / siniestro","Garantía proveedor"],estadosMejora:["Aprobada en asamblea","Pidiendo presupuestos","Presupuestos enviados al consejo","Presupuesto aprobado","En ejecución","Terminada","Cerrada","Postergada","Rechazada"],pagaMejora:["Fondo de reserva","Cuota extraordinaria","Expensas ordinarias"],consorcios:[{"v": "101 - Messidor I", "cod": "101", "nom": "Messidor I", "dir": "Entre Ríos 2311"}, {"v": "104 - Gigante II", "cod": "104", "nom": "Gigante II", "dir": "Lamadrid 2271"}, {"v": "106 - Ladamar II", "cod": "106", "nom": "Ladamar II", "dir": "Gral. Paz 2465"}, {"v": "110 - Coga I", "cod": "110", "nom": "Coga I", "dir": "9 de Julio 4243"}, {"v": "112 - Belgrano 2770", "cod": "112", "nom": "Belgrano 2770", "dir": "Belgrano 2770"}, {"v": "113 - Córdoba 2951", "cod": "113", "nom": "Córdoba 2951", "dir": "Córdoba 2951"}, {"v": "115 - Buzios", "cod": "115", "nom": "Buzios", "dir": "Av. Tejedor 735"}, {"v": "116 - Alfer", "cod": "116", "nom": "Alfer", "dir": "Gascón 3446"}, {"v": "203 - Chinin", "cod": "203", "nom": "Chinin", "dir": "Maipú 3118"}, {"v": "205 - Manuel Belgrano", "cod": "205", "nom": "Manuel Belgrano", "dir": "Belgrano 2684"}, {"v": "208 - Tomás Guarino", "cod": "208", "nom": "Tomás Guarino", "dir": "Moreno 2689"}, {"v": "209 - Guelmar II", "cod": "209", "nom": "Guelmar II", "dir": "Falucho 2643"}, {"v": "211 - Atuel II", "cod": "211", "nom": "Atuel II", "dir": "Diagonal Pueyrredon 3113"}, {"v": "213 - Bahía V", "cod": "213", "nom": "Bahía V", "dir": "Brandsen 3345"}, {"v": "214 - Montpellier", "cod": "214", "nom": "Montpellier", "dir": "La Rioja 2071"}, {"v": "219 - Cooperativa de Electricidad", "cod": "219", "nom": "Cooperativa de Electricidad", "dir": "20 de Septiembre 2680"}, {"v": "221 - Pringles I", "cod": "221", "nom": "Pringles I", "dir": "Moreno 2770"}, {"v": "223 - Acqui", "cod": "223", "nom": "Acqui", "dir": "20 de Septiembre 725"}, {"v": "225 - Bahía 7", "cod": "225", "nom": "Bahía 7", "dir": "Gascón 3068"}, {"v": "226 - Jacarandá", "cod": "226", "nom": "Jacarandá", "dir": "Roca 1540"}, {"v": "228 - Independencia 1717", "cod": "228", "nom": "Independencia 1717", "dir": "Av. Independencia 1717"}, {"v": "229 - Bahía 8", "cod": "229", "nom": "Bahía 8", "dir": "Rodríguez Peña 4191"}, {"v": "232 - Santos Dumont", "cod": "232", "nom": "Santos Dumont", "dir": "Alberti 274"}, {"v": "234 - Roca 4049", "cod": "234", "nom": "Roca 4049", "dir": "Roca 4049"}, {"v": "237 - Sur VII", "cod": "237", "nom": "Sur VII", "dir": "Belgrano 2996"}, {"v": "238 - Tatomar III", "cod": "238", "nom": "Tatomar III", "dir": "Av. Independencia 1449"}, {"v": "240 - Sucavic VI", "cod": "240", "nom": "Sucavic VI", "dir": "11 de Septiembre 3141/51"}, {"v": "241 - San Andrés / Zenit", "cod": "241", "nom": "San Andrés / Zenit", "dir": "Av. Colón 3180"}, {"v": "243 - Bahía 11", "cod": "243", "nom": "Bahía 11", "dir": "Brandsen 4801"}, {"v": "244 - San Martín 3660", "cod": "244", "nom": "San Martín 3660", "dir": "San Martín 3660"}, {"v": "245 - Santiago del Estero 2355", "cod": "245", "nom": "Santiago del Estero 2355", "dir": "Santiago del Estero 2355"}, {"v": "246 - Topazio", "cod": "246", "nom": "Topazio", "dir": "Alsina 2946"}, {"v": "247 - Av. Colón 1174", "cod": "247", "nom": "Av. Colón 1174", "dir": "Av. Colón 1174"}, {"v": "248 - Arizona Fortaleza", "cod": "248", "nom": "Arizona Fortaleza", "dir": "H. Yrigoyen 1275"}, {"v": "249 - Bahía 12", "cod": "249", "nom": "Bahía 12", "dir": "Brandsen 3389"}, {"v": "250 - Cronos XVII", "cod": "250", "nom": "Cronos XVII", "dir": "Av. Independencia 650"}, {"v": "251 - Pampa IV", "cod": "251", "nom": "Pampa IV", "dir": "Alem 4695"}, {"v": "253 - Ruca Malen", "cod": "253", "nom": "Ruca Malen", "dir": "Bolívar 2812"}, {"v": "254 - Mitre 2154", "cod": "254", "nom": "Mitre 2154", "dir": "Mitre 2154"}, {"v": "255 - Quintana 258", "cod": "255", "nom": "Quintana 258", "dir": "Quintana 258"}, {"v": "256 - FOETRA", "cod": "256", "nom": "FOETRA", "dir": "San Martín 4330"}, {"v": "257 - Anmer", "cod": "257", "nom": "Anmer", "dir": "Av. Independencia 1059"}, {"v": "259 - Salmar", "cod": "259", "nom": "Salmar", "dir": "Corrientes 1616"}, {"v": "260 - Rivadavia 4340", "cod": "260", "nom": "Rivadavia 4340", "dir": "Rivadavia 4340"}, {"v": "261 - Cabral 85", "cod": "261", "nom": "Cabral 85", "dir": "Cabral 85"}, {"v": "262 - Belmi", "cod": "262", "nom": "Belmi", "dir": "Mitre 1907"}, {"v": "263 - Roca 2171", "cod": "263", "nom": "Roca 2171", "dir": "Roca 2171"}],gremios:[]};
+const DEF={controlDefecto:1,avisarFaltaGremio:true,operadores:["MDEFRA","DANIEL","MARY","FACUNDO","ALEC","FALONSO","FLOR","FERNANDO"],estados:["Reclamo recibido","Inspección / visita","Pidiendo presupuesto","Esperando aprobación","En ejecución","Terminada, a controlar","Cerrada","Suspendida"],prioridades:PRI_ORD,rubros:["Plomería", "Gas", "Electricidad", "Ascensor", "Bombas / tanques", "Albañilería", "Pintura", "Herrería", "Carpintería", "Cerrajería", "Portero eléctrico", "Limpieza / plagas", "Otros"],paga:["Consorcio","Propietario UF","Seguro / siniestro","Garantía proveedor"],estadosMejora:["Aprobada en asamblea","Pidiendo presupuestos","Presupuestos enviados al consejo","Presupuesto aprobado","En ejecución","Terminada","Cerrada","Postergada","Rechazada"],pagaMejora:["Fondo de mejoras","Fondo de reserva","Fondo especial (obra gas)","Cuota extraordinaria","Expensas ordinarias"],consorcios:[{"v": "101 - Messidor I", "cod": "101", "nom": "Messidor I", "dir": "Entre Ríos 2311"}, {"v": "104 - Gigante II", "cod": "104", "nom": "Gigante II", "dir": "Lamadrid 2271"}, {"v": "106 - Ladamar II", "cod": "106", "nom": "Ladamar II", "dir": "Gral. Paz 2465"}, {"v": "110 - Coga I", "cod": "110", "nom": "Coga I", "dir": "9 de Julio 4243"}, {"v": "112 - Belgrano 2770", "cod": "112", "nom": "Belgrano 2770", "dir": "Belgrano 2770"}, {"v": "113 - Córdoba 2951", "cod": "113", "nom": "Córdoba 2951", "dir": "Córdoba 2951"}, {"v": "115 - Buzios", "cod": "115", "nom": "Buzios", "dir": "Av. Tejedor 735"}, {"v": "116 - Alfer", "cod": "116", "nom": "Alfer", "dir": "Gascón 3446"}, {"v": "203 - Chinin", "cod": "203", "nom": "Chinin", "dir": "Maipú 3118"}, {"v": "205 - Manuel Belgrano", "cod": "205", "nom": "Manuel Belgrano", "dir": "Belgrano 2684"}, {"v": "208 - Tomás Guarino", "cod": "208", "nom": "Tomás Guarino", "dir": "Moreno 2689"}, {"v": "209 - Guelmar II", "cod": "209", "nom": "Guelmar II", "dir": "Falucho 2643"}, {"v": "211 - Atuel II", "cod": "211", "nom": "Atuel II", "dir": "Diagonal Pueyrredon 3113"}, {"v": "213 - Bahía V", "cod": "213", "nom": "Bahía V", "dir": "Brandsen 3345"}, {"v": "214 - Montpellier", "cod": "214", "nom": "Montpellier", "dir": "La Rioja 2071"}, {"v": "219 - Cooperativa de Electricidad", "cod": "219", "nom": "Cooperativa de Electricidad", "dir": "20 de Septiembre 2680"}, {"v": "221 - Pringles I", "cod": "221", "nom": "Pringles I", "dir": "Moreno 2770"}, {"v": "223 - Acqui", "cod": "223", "nom": "Acqui", "dir": "20 de Septiembre 725"}, {"v": "225 - Bahía 7", "cod": "225", "nom": "Bahía 7", "dir": "Gascón 3068"}, {"v": "226 - Jacarandá", "cod": "226", "nom": "Jacarandá", "dir": "Roca 1540"}, {"v": "228 - Independencia 1717", "cod": "228", "nom": "Independencia 1717", "dir": "Av. Independencia 1717"}, {"v": "229 - Bahía 8", "cod": "229", "nom": "Bahía 8", "dir": "Rodríguez Peña 4191"}, {"v": "232 - Santos Dumont", "cod": "232", "nom": "Santos Dumont", "dir": "Alberti 274"}, {"v": "234 - Roca 4049", "cod": "234", "nom": "Roca 4049", "dir": "Roca 4049"}, {"v": "237 - Sur VII", "cod": "237", "nom": "Sur VII", "dir": "Belgrano 2996"}, {"v": "238 - Tatomar III", "cod": "238", "nom": "Tatomar III", "dir": "Av. Independencia 1449"}, {"v": "240 - Sucavic VI", "cod": "240", "nom": "Sucavic VI", "dir": "11 de Septiembre 3141/51"}, {"v": "241 - San Andrés / Zenit", "cod": "241", "nom": "San Andrés / Zenit", "dir": "Av. Colón 3180"}, {"v": "243 - Bahía 11", "cod": "243", "nom": "Bahía 11", "dir": "Brandsen 4801"}, {"v": "244 - San Martín 3660", "cod": "244", "nom": "San Martín 3660", "dir": "San Martín 3660"}, {"v": "245 - Santiago del Estero 2355", "cod": "245", "nom": "Santiago del Estero 2355", "dir": "Santiago del Estero 2355"}, {"v": "246 - Topazio", "cod": "246", "nom": "Topazio", "dir": "Alsina 2946"}, {"v": "247 - Av. Colón 1174", "cod": "247", "nom": "Av. Colón 1174", "dir": "Av. Colón 1174"}, {"v": "248 - Arizona Fortaleza", "cod": "248", "nom": "Arizona Fortaleza", "dir": "H. Yrigoyen 1275"}, {"v": "249 - Bahía 12", "cod": "249", "nom": "Bahía 12", "dir": "Brandsen 3389"}, {"v": "250 - Cronos XVII", "cod": "250", "nom": "Cronos XVII", "dir": "Av. Independencia 650"}, {"v": "251 - Pampa IV", "cod": "251", "nom": "Pampa IV", "dir": "Alem 4695"}, {"v": "253 - Ruca Malen", "cod": "253", "nom": "Ruca Malen", "dir": "Bolívar 2812"}, {"v": "254 - Mitre 2154", "cod": "254", "nom": "Mitre 2154", "dir": "Mitre 2154"}, {"v": "255 - Quintana 258", "cod": "255", "nom": "Quintana 258", "dir": "Quintana 258"}, {"v": "256 - FOETRA", "cod": "256", "nom": "FOETRA", "dir": "San Martín 4330"}, {"v": "257 - Anmer", "cod": "257", "nom": "Anmer", "dir": "Av. Independencia 1059"}, {"v": "259 - Salmar", "cod": "259", "nom": "Salmar", "dir": "Corrientes 1616"}, {"v": "260 - Rivadavia 4340", "cod": "260", "nom": "Rivadavia 4340", "dir": "Rivadavia 4340"}, {"v": "261 - Cabral 85", "cod": "261", "nom": "Cabral 85", "dir": "Cabral 85"}, {"v": "262 - Belmi", "cod": "262", "nom": "Belmi", "dir": "Mitre 1907"}, {"v": "263 - Roca 2171", "cod": "263", "nom": "Roca 2171", "dir": "Roca 2171"}],gremios:[]};
 const MAX_MB=45;
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -682,7 +757,7 @@ function selects(L){
 }
 const consOpts=()=>((D.listas.consorcios||[]).length?D.listas.consorcios:DEF.consorcios).map(c=>({v:c.v,sub:c.dir,search:[c.v,c.dir].join(" ")}));
 const gremOpts=()=>(D.listas.gremios||[]).map(g=>({v:g.v,tel:g.tel,sub:[g.rub,g.tel].filter(Boolean).join(" · "),search:[g.v,g.rub].join(" ")}));
-const cCons=combo($("f_cons"),$("h_cons"),consOpts,{strict:true,required:true});
+const cCons=combo($("f_cons"),$("h_cons"),consOpts,{strict:true,required:true,onPick:()=>showPagos()});
 const cEGrem=combo($("e_gremio"),$("h_egremio"),gremOpts,{strict:false,onPick:x=>{setTimeout(etaCtrlVis,0);if(x.tel&&!$("e_tel").value)$("e_tel").value=x.tel}});
 const cProv=combo($("f_prov"),$("h_prov"),gremOpts,{strict:false,onPick:x=>{setTimeout(mainCtrlVis,0);if(x.tel&&(!$("f_provtel").value||$("f_provtel").dataset.auto==="1")){$("f_provtel").value=x.tel;$("f_provtel").dataset.auto="1"}}});
 $("f_provtel").addEventListener("input",e=>e.target.dataset.auto="");
@@ -775,7 +850,7 @@ function list(){
   else if(so==="vis")L=L.filter(r=>r.mivis||r.visita).sort((a,b)=>(a.mivis||a.visita).localeCompare(b.mivis||b.visita));
   else L.sort((a,b)=>String(a.mod).localeCompare(String(b.mod)));
   if(exp&&!["ca","cd","old"].includes(so))L.sort((a,b)=>String(b.creado).localeCompare(String(a.creado)));
-  showHoyTar();
+  showHoyTar();showCompPanel(fc);
   if(tipoF==="hoy"){
     if(!me&&hoyQ!=="todos"){$("list").innerHTML=`<div class="empty">Elegí quién sos arriba (👤) para ver lo tuyo de hoy.</div>`;return}
     const peso=r=>tareaHoy(r)?"."+pend(r.id).filter(t=>mio(t.para))[0].fecha+(pend(r.id).filter(t=>mio(t.para))[0].hora||"99"):esNueva(r)?"/"+r.creado:String(r.mivis||"").slice(0,10)===today()?"0"+r.mivis:isLate(r)?"1"+r.comp:r.pri==="Urgente"?"2":String(r.visita||"").slice(0,10)===today()?"3":"4"+r.mod;
@@ -802,10 +877,12 @@ function filaC(r){
   if(faltaG(r))tg.push(["a","Falta gremio"]);
   if(r.comp&&isOpen(r)&&isLate(r))tg.push(["r",r.comp===today()?"Recordatorio hoy":"Recordatorio "+dmy(r.comp).slice(0,5)]);
   if(isStale(r))tg.push(["a",daysSince(r.mod)+" d sin novedad"]);
+  if(tipoDe(r)==="Mejora"&&isOpen(r)){if(r.comp&&r.comp>today())tg.push(["t","Programada "+ymTxt(r.comp.slice(0,7))]);
+    const P=pagosDe(r.id).filter(p=>finPlan(p)>=ymHoy());if(P.length){const m=P.reduce((a,p)=>a+(enMes(p,ymHoy())?+p.cuota||0:0),0);tg.push(["p",(m?money(m)+"/mes":"Cuotas desde "+ymTxt(P.map(p=>p.desde).sort()[0]))+" hasta "+ymTxt(P.map(finPlan).sort().pop())])}}
   if(r.mivis&&isOpen(r)&&r.mivis.slice(0,10)>=today())tg.push(["t","Visita "+dmyh(r.mivis).slice(0,5)+(r.mivis.length>10?" "+r.mivis.slice(11,16):"")+(r.mivisq&&r.mivisq!==me?" ("+r.mivisq+")":"")]);
   const sub=ex?(r.prov?"Se llamó a "+r.prov:r.rub):etapaTxt(r)||(r.prov?r.prov:"");
   const quienR=ex?(r.por||""):(r.resp&&r.resp!==me?r.resp:(r.resp?"":"Sin asignar"));
-  return `<button class="rw${anul(r)?" anul":""}" data-id="${esc(r.id)}"><span class="pr" style="background:${c}"></span><span class="cn">${esc(r.id)}</span>
+  return `<button class="rw${anul(r)?" anul":""}" data-id="${esc(r.id)}"><span class="pr" style="background:${c}"></span><span class="cn">${r.guardando?"Guardando…":esc(r.id)}</span>
   <span class="cm"><b>${esc(corto(r.cons))}${r.uf?" · "+esc(r.uf):""}</b> ${tipoF===""&&tipoDe(r)!=="Reclamo"?`<span class="tg">${esc(tipoDe(r))}</span> `:""}${esc(r.tit)}${sub?` <span class="cs">· ${esc(sub)}</span>`:""}</span>
   <span class="ct">${tg.map(([k,x])=>`<span class="tg ${k}">${esc(x)}</span>`).join("")}</span>
   <span class="ce"><b>${esc(ex?dmy(String(r.creado).slice(0,10)):r.est)}</b>${esc(quienR)}</span></button>`}
@@ -829,7 +906,7 @@ function stats(){
 function render(){
   const st=tipoF==="stats";$("stats").hidden=!st;$("lst").hidden=st;$("kpis").hidden=st;
   $("lsttit").textContent=tipoF==="hoy"?"Para hoy":tipoF==="Mejora"?"Mejoras":tipoF==="Exprés"?"Reclamos exprés":tipoF===""?"Todo":"Reparaciones";
-  $("hoyq").hidden=tipoF!=="hoy";$("hoyq").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.q===hoyQ));
+  $("hoyq").hidden=tipoF!=="hoy";$("actabtn").hidden=tipoF!=="Mejora";if(tipoF!=="Mejora")$("compbox").hidden=true;$("hoyq").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.q===hoyQ));
   kpis();pipe();if(st)stats();else list()}
 
 const F=["aviso","mivis","mivisq","origen","tit","cons","ubic","uf","rub","pri","est","resp","desc","prov","provtel","deriv","alta","visita","comp","gar","presu","final","paga","diag","hecho","nota"];
@@ -839,7 +916,9 @@ const nuevasPrimero=()=>{let v=null;try{v=localStorage.getItem(ordenKey())}catch
 const ordenar=L=>nuevasPrimero()?L.slice().reverse():L.slice();
 const adjDe=e=>e.tipo==="Adjunto"?D.adjuntos.find(a=>a.id===e.id&&a.t===e.t&&String(e.x).endsWith(a.nombre)):null;
 const thumb=a=>{const fid=encodeURIComponent(a.fileId),vid=String(a.mime).indexOf("video")===0;return `<a class="nth" href="https://drive.google.com/file/d/${fid}/view" target="_blank" rel="noopener">${vid?"🎥 Video":`<img src="https://drive.google.com/thumbnail?id=${fid}&sz=w240" alt="${esc(a.nombre)}" loading="lazy">`}</a>`};
-const li=e=>{const a=adjDe(e);return `<li><small><span class="tipo ${esc(e.tipo)}">${esc(a?(a.cat||"Foto"):e.tipo)}</span>${esc(dmyh(e.t))} · ${esc(e.op||"—")}</small>${a&&a.cat!=="Presupuesto"?thumb(a):esc(e.x)}</li>`};
+const refsDe=(x,yo)=>[...new Set(String(x||"").match(/\b[A-Z0-9]{1,5}-\d{4}-\d{2}-\d+\b/g)||[])].filter(i=>i!==yo&&D.items.some(r=>r.id===i));
+const verBtns=(x,yo)=>refsDe(x,yo).map(i=>`<button type="button" class="verrep" data-ver="${esc(i)}">Ver ${esc(i)}</button>`).join("");
+const li=e=>{const a=adjDe(e);return `<li><small><span class="tipo ${esc(e.tipo)}">${esc(a?(a.cat||"Foto"):e.tipo)}</span>${esc(dmyh(e.t))} · ${esc(e.op||"—")}</small>${a&&a.cat!=="Presupuesto"?thumb(a):esc(e.x)}${a?"":verBtns(e.x,e.id)}</li>`};
 function showTareas(){
   const T=cur?tareasDe(cur.id).slice().sort((a,b)=>((a.estado==="Hecha")-(b.estado==="Hecha"))||(a.fecha+(a.hora||"99")).localeCompare(b.fecha+(b.hora||"99"))):[];
   $("tarnew").hidden=!!cur;$("taradd").hidden=!cur;
@@ -873,7 +952,7 @@ function showHoyTar(){const box=$("hoytar");
   box.innerHTML=T.length?`<h3>Controles y tareas de hoy (${T.length})</h3>`+T.map(t=>{const r=D.items.find(x=>x.id===t.rep),late=t.fecha<today();
     return `<div class="tarh"><div class="q" data-open="${esc(r.id)}"><b>${esc(t.texto)}${t.para!==me?` <span class="ttag">${esc(t.para)}</span>`:""}</b><small>${esc(r.uf?r.uf+" · ":"")}${esc(String(r.cons).split(" - ").slice(-1)[0])} · ${esc(r.tit)} · Nº ${esc(r.id)} · <span class="${late?"late":""}">${late?"atrasada "+esc(dmy(t.fecha)):"hoy"}${t.hora?" "+esc(t.hora):""}</span></small></div>${tarAcc(t,true)}</div>`}).join(""):"";
 }
-function showLog(){
+function showLog(){showPagos();
   showTareas();showEtapas();showResumen();
   const L=cur?novs(cur.id):[];
   $("orden").textContent=nuevasPrimero()?"Más nuevas primero ⇅":"Orden cronológico ⇅";$("orden").hidden=L.length<2;
@@ -898,7 +977,7 @@ function fichaEtapas(id){const E=etapasDe(id);return E.length?`<p class="mut"><b
 function showRel(){
   const oid=$("f_origen").value.trim(),o=D.items.find(r=>r.id===oid);
   const hijas=cur?D.items.filter(r=>r.origen===cur.id):[];
-  const fila=r=>`<button type="button" class="lk" data-open="${esc(r.id)}"><b>${esc(r.id)}${r.uf?" · "+esc(r.uf):""}</b> ${esc(r.tit)}<span>${esc(r.est)}</span></button>`;
+  const fila=r=>`<button type="button" class="lk" data-ver="${esc(r.id)}"><b>${esc(r.id)}${r.uf?" · "+esc(r.uf):""}</b> ${esc(r.tit)}<span>${esc(r.est)}</span></button>`;
   let h="";
   if(o){
     const N=novs(o.id).filter(e=>["Nota","Derivación","Reclamo","Etapa"].includes(e.tipo)).slice(-3).reverse();
@@ -950,22 +1029,27 @@ function etaCtrlVis(){const box=$("ctrl_eta"),g=$("e_gremio").value.trim();if(!c
 function mainCtrlVis(){const box=$("ctrl_main"),g=$("f_prov").value.trim();
   box.hidden=!(g&&tipoForm!=="Exprés"&&(!cur||(g!==cur.prov&&!etapasDe(cur.id).length)));box._g=g;box._para=$("f_resp").value||D.listas.respDefecto||me;box._vis=$("f_visita").value;ctrlHint(box)}
 
-const SEG=["l_gremsec","etabox","recbox","novbox","tarbox","histbox"];
+const SEG=["l_gremsec","etabox","recbox","novbox","tarbox","pagbox","histbox"];
 let ftab="seg";
 function setTab(t){ftab=t;const ed=!!cur&&tipoForm!=="Exprés";$("frm").classList.toggle("ed",ed);$("ftabs").hidden=!ed;$("resumen").hidden=!ed;
   $("ftabs").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.ft===t));
   [...$("frm").children].forEach(el=>{if(["resumen","ftabs","anulbanner","anubox"].includes(el.id)||el.classList.contains("acts")){el.classList.remove("offtab");return}
     const seg=SEG.includes(el.id);el.classList.toggle("offtab",ed&&(t==="seg"?!seg:seg))})}
-function showResumen(){if(!cur)return;const r=cur,E=etapasDe(r.id),c=E.find(e=>e.estado==="En curso");
+function showResumen(){$("cerrar2").hidden=!(cur&&isOpen(cur)&&!anul(cur)&&tipoForm!=="Exprés");if(!cur)return;const r=cur,E=etapasDe(r.id),c=E.find(e=>e.estado==="En curso");
   const N=novs(r.id).filter(e=>["Nota","Reclamo","Derivación","Etapa"].includes(e.tipo)),u=N[N.length-1],t=pend(r.id)[0];
   let ahora,sub="";
   if(c){ahora=`Etapa ${E.indexOf(c)+1} de ${E.length}: ${esc(c.rub||"")}${c.gremio?" · "+esc(c.gremio):""}`;sub=[c.que,c.inicio?"desde "+dmy(c.inicio):"",!c.gremio?"falta definir gremio":""].filter(Boolean).join(" · ")}
   else if(E.length&&E.every(e=>e.estado==="Terminada"))ahora=`Todas las etapas terminadas (${E.length})`;
   else if(E.length)ahora=`${E.length} etapa${E.length>1?"s":""} cargada${E.length>1?"s":""}, ninguna en curso`;
   else if(r.prov){ahora=`Gremio: ${esc(r.prov)}`;sub=(r.deriv?"avisado el "+dmy(r.deriv):"")+(r.provtel?" · "+r.provtel:"")}
-  else{ahora="Todavía sin gremio";sub="Agregá la primera etapa abajo, en Etapas del trabajo."}
-  $("resumen").innerHTML=`<div class="r1"><label class="restl">Estado <select id="r_est">${estadosDe(tipoForm).map(e=>`<option${e===r.est?" selected":""}>${esc(e)}</option>`).join("")}</select></label>${isOpen(r)&&!anul(r)?`<button type="button" class="cerrarbtn" id="r_cerrar">✓ Cerrar reparación</button>`:""}<span>Prioridad <b>${esc(r.pri)}</b></span><span>A cargo: <b>${esc(quien(r.resp)||"sin asignar")}</b></span>${r.mivis&&isOpen(r)?`<span>Visita ${esc(dmyh(r.mivis))}</span>`:""}</div>
-   <div class="ahora">${ahora}${sub?`<small>${esc(sub)}</small>`:""}</div>
+  else{ahora=tipoForm==="Mejora"?"Todavía sin contratista":"Todavía sin gremio";sub="Agregá la primera etapa abajo, en Etapas del trabajo."}
+  let mej="";if(tipoForm==="Mejora"){const P=pagosDe(r.id),hoyM=ymHoy();const x=[];
+    if(r.comp&&isOpen(r))x.push((r.comp>today()?"Programada para ":"Programada desde ")+"<b>"+esc(ymTxt(r.comp.slice(0,7)))+"</b>");
+    P.forEach(p=>x.push(planEstado(p,true)));
+    if(x.length)mej=`<div class="r1">${x.join(" · ")}</div>`}
+  $("resumen").innerHTML=`<div class="r1"><label class="restl">Estado <select id="r_est">${estadosDe(tipoForm).map(e=>`<option${e===r.est?" selected":""}>${esc(e)}</option>`).join("")}</select></label>${isOpen(r)&&!anul(r)?`<button type="button" class="cerrarbtn" id="r_cerrar">✓ Cerrar ${tipoForm==="Mejora"?"mejora":"reparación"}</button>`:""}<span>Prioridad <b>${esc(r.pri)}</b></span><span>A cargo: <b>${esc(quien(r.resp)||"sin asignar")}</b></span>${r.mivis&&isOpen(r)?`<span>Visita ${esc(dmyh(r.mivis))}</span>`:""}</div>
+   <div class="ahora">${ahora}${sub?`<small>${esc(sub)}</small>`:""}</div>${mej}${(()=>{const o=r.origen&&D.items.find(x=>x.id===r.origen),H=D.items.filter(x=>x.origen===r.id&&!anul(x));if(!o&&!H.length)return "";
+     return `<div class="r1 vincs">${o?`<span>↳ La causó <b>${esc(o.id)}</b> (${esc(o.uf||corto(o.cons))}, ${esc(o.est)})</span><button type="button" class="verrep" data-ver="${esc(o.id)}">Ver</button>`:""}${H.length?`<span>Daños vinculados:</span>${H.map(x=>`<button type="button" class="verrep" data-ver="${esc(x.id)}">${esc(x.id)}${x.uf?" · "+esc(x.uf):""} · ${esc(x.est)}</button>`).join("")}`:""}</div>`})()}
    ${E.length>1?`<div class="pasos">${E.map((e,i)=>`<span class="${e.estado==="Terminada"?"t":e.estado==="En curso"?"c":""}">${e.estado==="Terminada"?"✓ ":""}${esc(e.gremio||e.rub||"Etapa "+(i+1))}</span>`).join("<i>→</i>")}</div>`:""}
    ${t?`<div class="r1">Próxima tarea: <b>${esc(t.texto)}</b> · ${t.fecha<today()?'<span class="late">atrasada '+esc(dmy(t.fecha))+"</span>":t.fecha===today()?"hoy":esc(dmy(t.fecha))}${t.para!==me?" · "+esc(t.para):""}</div>`:""}
    <div class="ultnov">${u?`<small>Última novedad · ${esc(dmy(u.t))} · ${esc(u.op)}</small><br>${esc(u.x)}`:'<small>Sin novedades todavía. Escribilas abajo.</small>'}</div>`}
@@ -983,7 +1067,147 @@ function modoForm(t){
   $("l_prov").textContent=t==="Exprés"?"Empresa / service":"Gremio / a quién se derivó";
   $("l_nov").textContent=t==="Mejora"?"Anotar paso de la ruta":"Anotar novedad";
   $("l_alta").textContent=t==="Mejora"?"Fecha de asamblea":"Fecha de reclamo";
+  $("f_comp").previousElementSibling.innerHTML=t==="Mejora"?"Programada para <small>(cuándo encararla)</small>":"Recordatorio <small>(9 h)</small>";
 }
+
+/* ───── Mejoras: planes de pago, compromisos y lectura de actas ───── */
+const MESN=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+const ymHoy=()=>today().slice(0,7);
+const ymAdd=(ym,k)=>{const d=new Date(+ym.slice(0,4),+ym.slice(5,7)-1+k,1);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")};
+const ymDif=(a,b)=>(+b.slice(0,4)-+a.slice(0,4))*12+(+b.slice(5,7)-+a.slice(5,7));
+const ymTxt=ym=>ym&&/^\d{4}-\d{2}/.test(ym)?MESN[+ym.slice(5,7)-1]+" "+ym.slice(0,4):"";
+const pagosDe=id=>(D.pagos||[]).filter(p=>p.rep===id);
+const finPlan=p=>ymAdd(p.desde,(+p.cuotas||1)-1);
+const enMes=(p,ym)=>p.desde<=ym&&ym<=finPlan(p);
+const plataCorta=n=>n>=1e6?"$"+(n/1e6).toFixed(n>=1e7?0:1).replace(".",",")+" M":n>=1e3?"$"+Math.round(n/1e3)+" mil":money(n);
+function planEstado(p,corto){const h=ymHoy(),fin=finPlan(p),n=+p.cuotas||1;
+  if(h<p.desde)return corto?`${money(p.cuota)}/mes × ${n} desde ${ymTxt(p.desde)}`:`<span class="pe p">Empieza ${esc(ymTxt(p.desde))}</span>`;
+  if(h>fin)return corto?`Pagos terminados (${ymTxt(fin)})`:`<span class="pe f">Terminado</span>`;
+  const k=ymDif(p.desde,h)+1;return corto?`Cuota <b>${k} de ${n}</b> (${money(p.cuota)}/mes) hasta ${esc(ymTxt(fin))}`:`<span class="pe">Va la cuota ${k} de ${n}</span>`}
+const planesCons=(cons,excl)=>(D.pagos||[]).map(p=>({p,r:D.items.find(x=>x.id===p.rep)})).filter(x=>x.r&&x.r.cons===cons&&x.r.id!==excl&&!["Anulada","Rechazada"].includes(x.r.est)&&finPlan(x.p)>=ymHoy());
+function comproHTML(cons,excl,titulo){
+  const P=planesCons(cons,excl);if(!cons||!P.length)return "";
+  const h=ymHoy(),M=Array.from({length:12},(_,i)=>ymAdd(h,i)),tot=M.map(m=>P.reduce((s,x)=>s+(enMes(x.p,m)?+x.p.cuota||0:0),0)),mx=Math.max(1,...tot);
+  const fin=P.map(x=>finPlan(x.p)).sort().pop();const fon={};P.forEach(({p})=>{if(enMes(p,h)){const k=p.fondo||"Sin fondo";fon[k]=(fon[k]||0)+(+p.cuota||0)}});
+  return `<div class="compro"><b>${esc(titulo)}</b>: <b>${money(tot[0])}</b> este mes · último pago en <b>${esc(ymTxt(fin))}</b>
+  <ul>${P.map(({p,r})=>{const f=finPlan(p),q=h<p.desde?+p.cuotas:ymDif(h,f)+1;return `<li><b>${esc(r.tit)}</b>${p.concepto&&p.concepto!==r.tit?" ("+esc(p.concepto)+")":""}: ${money(p.cuota)}/mes · ${h<p.desde?"empieza "+esc(ymTxt(p.desde))+", ":""}quedan ${q} de ${esc(p.cuotas)} cuota${+p.cuotas>1?"s":""}, hasta ${esc(ymTxt(f))}${p.fondo?" · "+esc(p.fondo):""}</li>`}).join("")}</ul>
+  ${Object.keys(fon).length>1?`<div class="ff">Este mes por fondo: ${Object.entries(fon).map(([k,v])=>esc(k)+" "+money(v)).join(" · ")}</div>`:""}
+  <div class="cmeses" aria-label="Pagos comprometidos los próximos 12 meses">${M.map((m,i)=>`<div title="${esc(ymTxt(m))}: ${money(tot[i])}"><b>${tot[i]?plataCorta(tot[i]):""}</b><i style="height:${tot[i]/mx*70}%"></i>${MESN[+m.slice(5,7)-1]}</div>`).join("")}</div></div>`}
+function showCompPanel(fc){const b=$("compbox");if(tipoF!=="Mejora"){b.hidden=true;return}
+  const C=[...new Set((D.pagos||[]).map(p=>{const r=D.items.find(x=>x.id===p.rep);return r&&!["Anulada","Rechazada"].includes(r.est)&&finPlan(p)>=ymHoy()?r.cons:""}).filter(Boolean))].filter(c=>!fc||c===fc).sort((a,b)=>(parseInt(a)||0)-(parseInt(b)||0));
+  if(!C.length){b.hidden=true;return}
+  const tot=C.reduce((s,c)=>s+planesCons(c,"").reduce((a,x)=>a+(enMes(x.p,ymHoy())?+x.p.cuota||0:0),0),0);
+  const ab=b.querySelector("details")?.open||!!fc;
+  b.innerHTML=`<details class="cpan"${ab?" open":""}><summary>💰 Pagos comprometidos de mejoras: ${C.length===1?esc(corto(C[0])):C.length+" consorcios"} · ${money(tot)} este mes</summary><div class="cpl">${C.map(c=>comproHTML(c,"",c)).join("")}</div></details>`;b.hidden=false}
+let pagEdit="",pagAbierto=false;
+function pagReset(){pagEdit="";pagAbierto=false;$("p_total").value="";$("p_cuotas").value="1";$("p_desde").value=$("f_comp").value?$("f_comp").value.slice(0,7):ymHoy();$("p_conc").value="";$("p_fondo").value=$("f_paga").value||$("p_fondo").options[0]?.value||"";$("p_add").textContent="Agregar plan";$("p_cancel").hidden=true;pagHint()}
+function pagHint(){const t=+$("p_total").value||0,n=Math.max(1,Math.round(+$("p_cuotas").value||1)),d=$("p_desde").value;
+  $("h_pag").textContent=t?`${n} cuota${n>1?"s":""} de ${money(t/n)}${d&&/^\d{4}-\d{2}$/.test(d)?" · de "+ymTxt(d)+" a "+ymTxt(ymAdd(d,n-1)):""}`:"Poné el total y en cuántas cuotas: la cuota se calcula sola."}
+function showPagos(){if(tipoForm!=="Mejora")return;
+  if(!$("p_fondo").options.length)$("p_fondo").innerHTML=L_("pagaMejora").map(o=>opt(o)).join("");
+  const P=cur?pagosDe(cur.id):[];$("pagnew").hidden=!!cur;$("pagadd").hidden=!cur||(P.length>0&&!pagEdit&&!pagAbierto);$("p_otro").hidden=!cur||!$("pagadd").hidden;$("p_otro").textContent=P.length?"+ Agregar otro plan":"+ Agregar plan de pagos";
+  $("paglist").innerHTML=P.map(p=>`<div class="plan"><span class="pm">${money(p.cuota)}/mes</span><span>× ${esc(p.cuotas)} · ${esc(ymTxt(p.desde))} a ${esc(ymTxt(finPlan(p)))}</span><span>Total ${money(p.total)}</span>${p.fondo?`<span class="mut">${esc(p.fondo)}</span>`:""}${p.concepto&&(!cur||p.concepto!==cur.tit)?`<span class="mut">${esc(p.concepto)}</span>`:""}${planEstado(p)}<span class="pb"><button type="button" data-pe="${esc(p.pid)}">Editar</button><button type="button" data-pq="${esc(p.pid)}">Quitar</button></span></div>`).join("");
+  $("pagcompro").innerHTML=comproHTML($("f_cons").value,cur?cur.id:"","Otras mejoras de este consorcio ya comprometen");}
+["p_total","p_cuotas","p_desde"].forEach(i=>$(i).addEventListener("input",pagHint));
+$("pagadd").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.tagName==="INPUT"){e.preventDefault();$("p_add").click()}});
+$("p_cancel").addEventListener("click",()=>{pagReset();showPagos()});
+$("p_otro").addEventListener("click",()=>{pagAbierto=true;$("p_cancel").hidden=false;showPagos();$("p_total").focus()});
+$("p_add").addEventListener("click",async()=>{if(!cur||ocupado)return;if(!me){pedirMe();return}
+  const t=+$("p_total").value||0,n=Math.max(1,Math.round(+$("p_cuotas").value||1)),d=$("p_desde").value.trim();
+  if(!t){$("h_pag").textContent="Falta el total.";$("p_total").focus();return}
+  if(!/^\d{4}-\d{2}$/.test(d)){$("h_pag").textContent="Falta desde qué mes (aaaa-mm).";$("p_desde").focus();return}
+  ocupado=true;$("h_pag").textContent="Guardando…";
+  try{const res=await run("guardarPago",cur.id,me,{pid:pagEdit||"",fondo:$("p_fondo").value,concepto:$("p_conc").value.trim(),total:t,cuotas:n,cuota:t/n,desde:d});
+    D=res.datos;cur=D.items.find(r=>r.id===cur.id)||cur;pagEdit="";ocupado=false;showLog();showResumen();render();pagReset();showPagos();$("h_pag").textContent="Plan guardado."}
+  catch(err){ocupado=false;$("h_pag").textContent="No se pudo: "+(err&&err.message||err)}});
+$("paglist").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b||!cur)return;
+  if(b.dataset.pe){const p=pagosDe(cur.id).find(x=>x.pid===b.dataset.pe);if(!p)return;pagEdit=p.pid;$("p_fondo").value=p.fondo;$("p_total").value=p.total;$("p_cuotas").value=p.cuotas;$("p_desde").value=p.desde;$("p_conc").value=p.concepto||"";$("p_add").textContent="Guardar cambios";$("p_cancel").hidden=false;pagHint();showPagos();$("p_total").focus();return}
+  if(b.dataset.pq){if(b.dataset.ok!=="1"){b.dataset.ok="1";b.textContent="¿Seguro? Quitar";return}
+    if(ocupado)return;if(!me){pedirMe();return}ocupado=true;
+    try{const res=await run("quitarPago",b.dataset.pq,me);D=res.datos;cur=D.items.find(r=>r.id===cur.id)||cur;ocupado=false;showLog();showResumen();render();pagReset();showPagos()}
+    catch(err){ocupado=false;$("h_pag").textContent="No se pudo: "+(err&&err.message||err)}}});
+
+/* Lectura de actas */
+let ACTA=null;
+const actaAbrir=html=>{$("actabody").innerHTML=html;$("actaov").classList.add("on")};
+const actaCerrar=()=>{if(ocupado)return;$("actaov").classList.remove("on");ACTA=null};
+$("actax").addEventListener("click",actaCerrar);
+const pedirActa=()=>{if(!me){pedirMe();return}$("actain").value="";$("actain").click()};
+$("actabtn").addEventListener("click",pedirActa);$("actabtn2").addEventListener("click",pedirActa);
+$("actain").addEventListener("change",async()=>{const f=$("actain").files[0];if(!f)return;
+  if(!/\.(pdf|docx)$/i.test(f.name)){actaAbrir(`<p>El acta tiene que ser PDF o Word (.docx).</p><div class="pie"><button type="button" class="btn" data-ac="x">Cerrar</button></div>`);return}
+  if(f.size>25e6){actaAbrir(`<p>El archivo pesa más de 25 MB. Probá exportarlo de nuevo a PDF sin imágenes.</p><div class="pie"><button type="button" class="btn" data-ac="x">Cerrar</button></div>`);return}
+  if($("ov").classList.contains("on")&&!cur)closeF();
+  actaAbrir(`<div class="leyendo">Leyendo <b>${esc(f.name)}</b>…<br><small class="mut">Puede tardar hasta un minuto.</small></div>`);ocupado=true;
+  try{ACTA=await run("leerActa",f.name,f.type||"",await aBase64(f),me);ocupado=false;actaRender()}
+  catch(err){ocupado=false;actaAbrir(`<p>No pude leer el acta: ${esc(err&&err.message||err)}</p><p class="mut">Podés cargar las mejoras a mano con <b>+ Mejora</b>.</p><div class="pie"><button type="button" class="btn" data-ac="x">Cerrar</button></div>`)}});
+function consDeActa(t){const C=(D.listas.consorcios||[]).length?D.listas.consorcios:DEF.consorcios;const q=norm(t).split(" ").filter(w=>w.length>2||/\d/.test(w));
+  let best=null,bs=0;C.forEach(c=>{const h=" "+norm(c.v+" "+c.dir)+" ";const s=q.reduce((a,w)=>a+(h.includes(" "+w+" ")?(/\d/.test(w)?2:1):0),0);if(s>bs){bs=s;best=c.v}});return best||""}
+function actaRender(){const A=ACTA,C=(D.listas.consorcios||[]).length?D.listas.consorcios:DEF.consorcios,cons=consDeActa(A.edificio||"");
+  const O=A.obras||[],F=A.fondos||[];
+  const sel=(k,L,v)=>`<select data-k="${k}">${L.map(o=>`<option${o===v?" selected":""}>${esc(o)}</option>`).join("")}</select>`;
+  actaAbrir(`<p style="margin:0">Leí el acta${A.tipo?" "+esc(String(A.tipo).toLowerCase()):""}${A.fecha?" del "+esc(dmy(A.fecha)):""}: encontré <b>${O.length} obra${O.length===1?"":"s"}</b>. Revisá, corregí lo que haga falta y destildá lo que no quieras cargar.</p>
+   <div class="g4"><label style="grid-column:span 3">Consorcio <small>(en el acta dice “${esc(A.edificio||"—")}”)</small><select id="a_cons"><option value="">Elegí el consorcio</option>${C.map(c=>`<option${c.v===cons?" selected":""}>${esc(c.v)}</option>`).join("")}</select></label><label>Fecha de asamblea<input type="date" id="a_fecha" value="${esc(A.fecha||"")}"></label></div>
+   ${F.length?`<div class="compro"><b>Fondos aprobados en la asamblea</b> <small class="mut">(se anotan en cada mejora)</small><ul>${F.map(x=>`<li>${esc(x.concepto)}${x.monto_mensual?": "+money(x.monto_mensual)+" por mes":""}${x.desde_mes?" desde "+esc(ymTxt(x.desde_mes)):""}${x.detalle?" · "+esc(x.detalle):""}</li>`).join("")}</ul></div>`:""}
+   <div id="a_compro">${comproHTML(cons,"","Ya comprometido en este consorcio")}</div>
+   ${O.map((o,i)=>{const p=o.plan_pago;return `<div class="ob${o.estado==="Rechazada"?" off":""}" data-i="${i}">
+    <label class="chk"><input type="checkbox" data-k="on"${o.estado==="Rechazada"?"":" checked"}> <span>Cargar esta obra</span></label>
+    <label>Título<input data-k="titulo" value="${esc(o.titulo)}"></label>
+    <div class="g4"><label>Estado${sel("estado",L_("estadosMejora"),o.estado)}</label><label>Rubro${sel("rubro",L_("rubros"),o.rubro)}</label><label>Presupuesto ($)<input type="number" data-k="presupuesto" value="${o.presupuesto??""}" inputmode="decimal"></label><label>Programada para<input type="month" data-k="programada" placeholder="aaaa-mm"></label></div>
+    <label>Qué se resolvió<textarea data-k="descripcion" rows="2">${esc(o.descripcion||"")}</textarea></label>
+    ${o.proveedor||o.pendiente?`<div class="obx">${o.proveedor?"Proveedor: <b>"+esc(o.proveedor)+"</b>":""}${o.proveedor&&o.pendiente?" · ":""}${o.pendiente?"Próximo paso: "+esc(o.pendiente):""}</div>`:""}
+    <details${p?" open":""}><summary>Plan de pago${p?"":" (el acta no dice cuotas; completalo si querés)"}</summary><div class="g4" style="margin-top:6px"><label>Se paga con${sel("fondo",L_("pagaMejora"),p&&p.fondo)}</label><label>Total ($)<input type="number" data-k="total" value="${p&&(p.total||(p.monto_cuota&&p.cuotas?p.monto_cuota*p.cuotas:""))||""}"></label><label>Cuotas<input type="number" min="1" data-k="cuotas" value="${p&&p.cuotas||1}"></label><label>Desde (mes)<input type="month" data-k="desde" value="${esc(p&&p.desde_mes||"")}" placeholder="aaaa-mm"></label></div></details>
+   </div>`}).join("")}
+   <div class="pie"><small class="hint" id="a_msg"></small><button type="button" class="btn" data-ac="x">Cancelar</button><button type="button" class="btn pri" data-ac="ok" id="a_ok"></button></div>`);
+  actaCuenta()}
+function actaCuenta(){const b=$("a_ok");if(!b)return;const n=[...$("actabody").querySelectorAll('.ob [data-k="on"]')].filter(x=>x.checked).length;b.textContent=n?`Cargar ${n} mejora${n>1?"s":""}`:"Nada para cargar";b.disabled=!n}
+$("actabody").addEventListener("change",e=>{const t=e.target;if(t.dataset.k==="on"){t.closest(".ob").classList.toggle("off",!t.checked);actaCuenta()}
+  if(t.id==="a_cons")$("a_compro").innerHTML=comproHTML(t.value,"","Ya comprometido en este consorcio")});
+$("actabody").addEventListener("click",async e=>{const b=e.target.closest("[data-ac]");if(!b)return;if(b.dataset.ac==="x"){actaCerrar();return}
+  if(ocupado||!ACTA)return;const cons=$("a_cons").value,msg=$("a_msg");if(!cons){msg.textContent="Elegí el consorcio.";$("a_cons").focus();return}
+  const obras=[];let err="";
+  $("actabody").querySelectorAll(".ob").forEach(el=>{const g=k=>el.querySelector(`[data-k="${k}"]`);if(!g("on").checked)return;const o=ACTA.obras[+el.dataset.i]||{};
+    const tot=+g("total").value||0,n=Math.max(1,Math.round(+g("cuotas").value||1)),d=g("desde").value.trim(),prog=g("programada").value.trim();
+    if(tot&&!/^\d{4}-\d{2}$/.test(d))err=`En “${g("titulo").value}” falta desde qué mes se paga.`;
+    if(prog&&!/^\d{4}-\d{2}$/.test(prog))err=`En “${g("titulo").value}” la fecha programada va como aaaa-mm.`;
+    obras.push({titulo:g("titulo").value.trim()||o.titulo,rubro:g("rubro").value,estado:g("estado").value,descripcion:g("descripcion").value.trim(),presupuesto:+g("presupuesto").value||"",proveedor:o.proveedor||"",pendiente:o.pendiente||"",programada:prog,
+      plan_pago:tot?{fondo:g("fondo").value,total:tot,cuotas:n,monto_cuota:tot/n,desde_mes:d}:null})});
+  if(err){msg.textContent=err;return}if(!obras.length)return;
+  const F=ACTA.fondos||[],nf=F.length?"Fondos aprobados en la asamblea: "+F.map(x=>x.concepto+(x.monto_mensual?" "+money(x.monto_mensual)+" por mes":"")+(x.desde_mes?" desde "+ymTxt(x.desde_mes):"")).join("; ")+".":"";
+  ocupado=true;b.disabled=true;msg.textContent=`Cargando ${obras.length} mejora${obras.length>1?"s":""}…`;
+  try{const res=await run("cargarDesdeActa",cons,obras,ACTA.archivo||null,me,nf,$("a_fecha").value);D=res.datos;ocupado=false;actaCerrar();
+    tipoF="Mejora";$("tabs").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.t==="Mejora"));render();
+    $("status").textContent=`Listo: se cargaron ${res.ids.length} mejora${res.ids.length>1?"s":""} del acta (${res.ids.join(", ")}).`;$("status").scrollIntoView({block:"nearest"})}
+  catch(er){ocupado=false;b.disabled=false;msg.textContent="No se pudo: "+(er&&er.message||er)}});
+
+$("toast").addEventListener("click",e=>{const o=e.target.closest("[data-open]");if(o){$("toast").hidden=true;openF(o.dataset.open);return}
+  if(e.target.id==="reabrir"){const f=guardarFondo.fallo;if(!f)return;$("toast").hidden=true;const v=f.v;
+    if(v.id){openF(v.id);F.forEach(k=>{if(k!=="nota"&&v[k]!==undefined)$("f_"+k).value=v[k]});$("f_nota").value=f.nota||""}else{openF(null,Object.assign({},v));$("f_nota").value=f.nota||""}
+    cola=f.files||[];showGal();priSync();pickSync();agSync();aviso("No se había guardado. Revisá y tocá Guardar de nuevo.")}});
+$("fab").addEventListener("click",()=>{const m=$("fabm");m.hidden=!m.hidden;$("fab").setAttribute("aria-expanded",!m.hidden);$("fab").textContent=m.hidden?"+":"×"});
+$("fabm").addEventListener("click",e=>{const b=e.target.closest("[data-fab]");if(!b)return;$("fabm").hidden=true;$("fab").textContent="+";$(b.dataset.fab).click()});
+/* Ficha emergente de una reparación vinculada */
+function verRep(id){const o=D.items.find(r=>r.id===id);if(!o)return;
+  const N=novs(o.id).filter(e=>["Nota","Derivación","Reclamo","Etapa","Visita","Vínculo"].includes(e.tipo)).slice(-6).reverse();
+  const F=D.adjuntos.filter(a=>a.id===o.id&&a.cat!=="Presupuesto").slice(-6),P=D.adjuntos.filter(a=>a.id===o.id&&a.cat==="Presupuesto");
+  const t=pend(o.id)[0];
+  $("repovt").textContent="Nº "+o.id+" · "+o.tit;
+  $("repovb").innerHTML=`<div class="rh"><span class="pill">${esc(o.est)}</span><b>${esc(o.cons)}</b>${o.uf?`<span>${esc(o.uf)}</span>`:""}<span class="mut">${esc(o.rub||"")}${o.alta?" · reclamo "+esc(dmy(o.alta)):""}</span></div>
+   ${o.desc?`<p>${esc(o.desc)}</p>`:""}
+   ${fichaEtapas(o.id)||(o.prov?`<p class="mut"><b>Gremio:</b> ${esc(o.prov)}${o.provtel?" ("+esc(o.provtel)+")":""}</p>`:"")}
+   ${o.diag?`<p class="mut"><b>Qué hay que hacer:</b> ${esc(o.diag)}</p>`:""}${o.hecho?`<p class="mut"><b>Qué se hizo:</b> ${esc(o.hecho)}</p>`:""}
+   <p class="mut">${[o.resp?"A cargo: "+esc(o.resp):"",o.pri?"Prioridad: "+esc(o.pri):"",o.presu?"Presupuesto: "+money(o.presu):"",o.final?"Final: "+money(o.final):"",o.paga?"Paga: "+esc(o.paga):""].filter(Boolean).join(" · ")}</p>
+   ${t?`<p class="mut"><b>Próxima tarea:</b> ${esc(t.texto)} · ${esc(dmy(t.fecha))}${t.para?" · "+esc(t.para):""}</p>`:""}
+   ${F.length?`<div class="nfotos">${F.map(thumb).join("")}</div>`:""}
+   ${P.length?`<p class="mut">${P.map(a=>`<a href="https://drive.google.com/file/d/${encodeURIComponent(a.fileId)}/view" target="_blank" rel="noopener">📄 ${esc(a.nombre)}</a>`).join(" · ")}</p>`:""}
+   <h3 class="sec" style="margin:4px 0 0">Últimas novedades</h3>${N.length?`<ol>${N.map(li).join("")}</ol>`:'<p class="mut">Sin novedades.</p>'}
+   <div class="row" style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap"><button type="button" class="btn" id="repovc">Volver</button><button type="button" class="btn pri" data-abrir="${esc(o.id)}">Abrir completa</button></div>`;
+  $("repov").classList.add("on");$("repovc").focus()}
+const cerrarRep=()=>$("repov").classList.remove("on");
+document.addEventListener("click",e=>{const b=e.target.closest("[data-ver]");if(b){e.preventDefault();verRep(b.dataset.ver);return}
+  const a=e.target.closest("#repov [data-abrir]");if(a){if(ocupado)return;cerrarRep();openF(a.dataset.abrir);return}
+  if(e.target.id==="repovx"||e.target.id==="repovc"||e.target.id==="repov")cerrarRep()});
+
 function openF(id,preset){
   cur=id?D.items.find(r=>r.id===id)||null:null;cola=[];
   modoForm(cur?tipoDe(cur):((preset&&preset.tipo)||"Reclamo"));
@@ -1000,7 +1224,7 @@ function openF(id,preset){
   if(cur){$("nro").textContent="Nº "+cur.id;const nom=String(cur.cons).split(" - ").slice(-1)[0];
     $("wanro").href="https://wa.me/?text="+encodeURIComponent("Administración Defrancesco: su reclamo \""+cur.tit+"\" ("+nom+(cur.uf?", "+cur.uf:"")+") quedó registrado con el Nº "+cur.id+". Para cualquier consulta, indíquenos este número.");}
   $("dt").textContent=cur?(tipoForm==="Mejora"?"Mejora: ":tipoForm==="Exprés"?"Exprés: ":"")+cur.tit:(tipoForm==="Mejora"?"Nueva mejora":tipoForm==="Exprés"?"Reclamo exprés":"Nueva reparación");
-  $("convbox").hidden=!cur;
+  $("convbox").hidden=!cur;$("actaq").hidden=!!cur;
   const an=!!(cur&&anul(cur));$("anulbanner").hidden=!an;$("anular").hidden=!cur||an;$("anubox").hidden=true;$("f_motivo").value="";
   if(an){const m=novs(cur.id).filter(e=>/^Anulada:/.test(e.x)).pop();$("anulmotivo").textContent=m?m.x.replace(/^Anulada:\s*/,"Motivo: ")+" ("+m.op+", "+dmy(m.t)+")":""}
   $("addnota").textContent=cur?(tipoForm==="Mejora"?"Agregar paso a la ruta":"Agregar novedad"):"Se guarda al tocar Guardar";$("addnota").disabled=!cur;
@@ -1011,7 +1235,7 @@ function openF(id,preset){
   showRel();
   $("mas").open=!!(cur&&(cur.presu||cur.final||cur.diag||cur.hecho||D.adjuntos.some(a=>a.id===cur.id&&a.cat==="Presupuesto")));
   setTab(cur?"seg":"dat");pickSync();
-  aviso("");showLog();showGal();$("ov").classList.add("on");if(!cur)$("f_cons").focus();
+  aviso("");pagReset();showLog();showGal();$("ov").classList.add("on");if(!cur)$("f_cons").focus();
 }
 const closeF=()=>{if(ocupado)return;cola.forEach(f=>f.url&&URL.revokeObjectURL(f.url));cola=[];$("ov").classList.remove("on");cur=null};
 const aviso=(t,ok)=>{$("msg").textContent=t;$("msg").className="msg"+(ok?" ok":"")};
@@ -1089,6 +1313,8 @@ async function subirYa(files){
 async function estRun(est,nota){
   if(!cur||ocupado)return;if(!me){pedirMe();return}
   const prev=cur.est;$("f_est").value=est;const v=readF();delete v.nota;v.id=cur.id;v.idata=cur.idata;v.tipo=tipoForm;v.control={dias:0};
+  if(CERR.includes(est)){const r=D.items.find(x=>x.id===cur.id);if(r)Object.assign(r,{est});closeF();render();guardarFondo(v,nota||"",[],null,cur?cur.tit:v.tit);return}
+  {const r=D.items.find(x=>x.id===cur.id);if(r)r.est=est;showResumen();render()}
   ocupado=true;aviso("Guardando…",true);
   try{const res=await run("guardarReparacion",v,me,nota||"");D=res.datos;cur=D.items.find(r=>r.id===res.id)||cur;ocupado=false;render();
     if(CERR.includes(est)){closeF();$("status").textContent="Reparación "+res.id+" cerrada."}else{showLog();aviso("Estado: "+est,true)}}
@@ -1118,28 +1344,42 @@ async function save(e){
   if(tipoForm==="Exprés"){$("f_rub").value=$("f_rub_e").value;}
   const v=readF(),nota=v.nota;delete v.nota;v.id=cur?cur.id:"";v.idata=cur?cur.idata:"";v.tipo=tipoForm;mainCtrlVis();v.control=ctrlVal($("ctrl_main"));
   if(tipoForm==="Exprés"){v.est="Cerrada";if(!v.resp)v.resp=me;v.mivis="";v.comp="";}
-  ocupado=true;$("guardar").disabled=true;aviso("Guardando…",true);
-  try{
-    const res=await run("guardarReparacion",v,me,nota);
-    D=res.datos;cur=D.items.find(r=>r.id===res.id)||null;
-    for(let i=0;i<cola.length;i++){
-      aviso(`Subiendo archivo ${i+1} de ${cola.length}…`,true);
-      const f=await achicarFoto(cola[i].file);
-      await run("subirArchivo",res.id,f.name,f.type,await aBase64(f),me,cola[i].cat);
-    }
-    if(cola.length)D=await run("obtenerDatos");
-    ocupado=false;$("guardar").disabled=false;
-    selects(D.listas);render();closeF();
-    if(res.aviso){$("status").textContent=res.aviso}else
-    $("status").textContent="Guardado "+res.id+" a las "+new Date().toLocaleTimeString("es-AR",{hour:"2-digit",minute:"2-digit"})+".";
-  }catch(err){
-    ocupado=false;$("guardar").disabled=false;
-    aviso("No se pudo guardar: "+(err&&err.message||err));
-  }
+  // Guardado en segundo plano: el formulario se cierra al instante y la planilla se actualiza atrás.
+  const files=cola.slice(),nuevo=!cur,tit=v.tit||String(v.desc||"").split("\n")[0].slice(0,60);
+  let tmp=null;
+  if(nuevo){tmp=Object.assign({},v,{id:"…",tit,creado:new Date().toISOString().slice(0,16),mod:new Date().toISOString().slice(0,16),por:me,guardando:true});D.items.push(tmp)}
+  else{const r=D.items.find(x=>x.id===cur.id);if(r)Object.assign(r,v,{tit:tit||r.tit,mod:new Date().toISOString().slice(0,16)})}
+  cola=[];closeF();render();
+  guardarFondo(v,nota,files,tmp,tit);
 }
-
+let enCurso=0,colaG=Promise.resolve();
+function toast(html,tipo,ms){const t=$("toast");t.innerHTML=html;t.className="toast on "+(tipo||"");t.hidden=false;clearTimeout(toast.h);if(ms)toast.h=setTimeout(()=>{t.hidden=true},ms)}
+function guardarFondo(v,nota,files,tmp,tit){
+  enCurso++;toast(`<span class="spin"></span> Guardando <b>${esc(tit||"")}</b>…`,"",0);
+  colaG=colaG.then(async()=>{
+    try{
+      const res=await run("guardarReparacion",v,me,nota);
+      D=res.datos;render();
+      for(let i=0;i<files.length;i++){
+        toast(`<span class="spin"></span> Nº ${esc(res.id)}: subiendo archivo ${i+1} de ${files.length}…`,"",0);
+        const f=await achicarFoto(files[i].file);
+        await run("subirArchivo",res.id,f.name,f.type,await aBase64(f),me,files[i].cat);
+      }
+      if(files.length){D=await run("obtenerDatos");render()}
+      files.forEach(f=>f.url&&URL.revokeObjectURL(f.url));
+      if(cur&&cur.id===res.id&&$("ov").classList.contains("on")){cur=D.items.find(r=>r.id===res.id)||cur;showLog();showGal()}
+      selects(D.listas);
+      toast(res.aviso?esc(res.aviso):`✓ Guardado Nº <b>${esc(res.id)}</b>${v.id?"":` <button type="button" class="mini" data-open="${esc(res.id)}">Abrir</button>`}`,res.aviso?"warn":"ok",res.aviso?9000:4000);
+      $("status").textContent="Guardado "+res.id+" a las "+new Date().toLocaleTimeString("es-AR",{hour:"2-digit",minute:"2-digit"})+".";
+    }catch(err){
+      if(tmp)D.items=D.items.filter(x=>x!==tmp);render();
+      guardarFondo.fallo={v,nota,files};
+      toast(`No se guardó <b>${esc(tit||"")}</b>: ${esc(err&&err.message||err)} <button type="button" class="mini" id="reabrir">Revisar y reintentar</button>`,"err",0);
+    }finally{enCurso--}
+  });
+}
 async function refrescar(){
-  if(ocupado)return;
+  if(ocupado||enCurso)return;
   try{
     D=await run("obtenerDatos");selects(D.listas);render();
     if(cur&&$("ov").classList.contains("on")){const n=D.items.find(r=>r.id===cur.id);if(n){cur=n;showLog();showGal()}}
@@ -1153,7 +1393,7 @@ const setMe=v=>{me=v;$("me").value=v;$("f_me").value=v;$("comoname").textContent
 $("me").addEventListener("change",e=>setMe(e.target.value));
 $("f_me").addEventListener("change",e=>{setMe(e.target.value);if(!cur){$("f_resp").value=respInicial();if(!$("f_mivisq").value)$("f_mivisq").value=me}aviso("")});
 $("nuevo").addEventListener("click",()=>openF(null));
-$("nuevomej").addEventListener("click",()=>openF(null,{tipo:"Mejora",est:"Aprobada en asamblea",paga:"Fondo de reserva",rub:"Otros"}));
+$("nuevomej").addEventListener("click",()=>openF(null,{tipo:"Mejora",est:"Aprobada en asamblea",paga:"Fondo de mejoras",rub:"Otros"}));
 $("nuevoexp").addEventListener("click",()=>openF(null,{tipo:"Exprés",rub:"Ascensor"}));
 $("tabs").addEventListener("click",e=>{const b=e.target.closest("button[data-t]");if(!b)return;tipoF=b.dataset.t;estF="";
   $("tabs").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));try{if(tipoF!=="stats")localStorage.setItem("rep_tab",tipoF)}catch(x){}if(tipoF==="stats"&&!$("st").dataset.set){$("st").value="Exprés";$("st").dataset.set=1}render()});
@@ -1169,7 +1409,7 @@ $("convertir").addEventListener("click",async()=>{
 });
 $("cerrar").addEventListener("click",closeF);$("cancel").addEventListener("click",closeF);
 $("ov").addEventListener("click",e=>{if(e.target.id==="ov")closeF()});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("ov").classList.contains("on"))closeF()});
+document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;if($("repov").classList.contains("on")){cerrarRep();return}if($("ov").classList.contains("on"))closeF()});
 $("frm").addEventListener("submit",save);
 $("addnota").addEventListener("click",addNota);
 $("nfoto").addEventListener("click",()=>$("nfotoin").click());$("ngal").addEventListener("click",()=>$("ngalin").click());
@@ -1235,7 +1475,7 @@ $("rel").addEventListener("click",e=>{
 });
 $("elegirpdf").addEventListener("click",()=>$("pdfs").click());
 $("pdfs").addEventListener("change",e=>{agregarArchivos(e.target.files,"Presupuesto");e.target.value=""});
-$("list").addEventListener("click",e=>{const b=e.target.closest(".it,.rw");if(b)openF(b.dataset.id)});
+$("list").addEventListener("click",e=>{const b=e.target.closest(".it,.rw");if(!b)return;if(b.dataset.id==="…"){toast('<span class="spin"></span> Todavía se está guardando, en un momento la podés abrir.',"",3000);return}openF(b.dataset.id)});
 $("pipe").addEventListener("click",e=>{const b=e.target.closest(".st");if(!b)return;estF=estF===b.dataset.e?"":b.dataset.e;pipe();list()});
 ["q","fc","fo","fp","fs","abiertas"].forEach(i=>$(i).addEventListener("input",list));
 $("refrescar").addEventListener("click",refrescar);
@@ -1243,6 +1483,7 @@ const vistaBtns=()=>$("vista").querySelectorAll("button").forEach(b=>b.setAttrib
 $("vista").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;vistaPref=b.dataset.v;try{localStorage.setItem("rep_vista",vistaPref)}catch(x){}vistaBtns();list()});
 $("mias").addEventListener("input",list);
 $("resumen").addEventListener("change",e=>{if(e.target.id==="r_est")estRun(e.target.value)});
+$("cerrar2").addEventListener("click",()=>{const t=$("f_nota").value.trim();estRun("Cerrada",t||"Reparación cerrada.");$("f_nota").value=""});
 $("resumen").addEventListener("click",e=>{if(e.target.id!=="r_cerrar")return;const t=$("f_nota").value.trim();estRun("Cerrada",t||"Reparación cerrada.");$("f_nota").value=""});
 $("ftabs").addEventListener("click",e=>{const b=e.target.closest("[data-ft]");if(b)setTab(b.dataset.ft)});
 $("hoyq").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;hoyQ=b.dataset.q;try{localStorage.setItem("rep_hoyq",hoyQ)}catch(x){}render()});
