@@ -1,5 +1,5 @@
 // Guarda la pantalla para que abra rápido; los datos siempre se piden a Google.
-const CACHE = 'reparaciones-v7';
+const CACHE = 'reparaciones-v8';
 const ARCHIVOS = ['./', './index.html', './config.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './favicon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARCHIVOS)).then(() => self.skipWaiting()));
