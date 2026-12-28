@@ -286,6 +286,20 @@ h2{font-size:18px;margin:0 0 12px}
 #etaform.flash{box-shadow:0 0 0 3px light-dark(#1a3376,#a7e7f4);transition:box-shadow .3s}
 #frm.ed.singrem #l_gremsec,#frm.ed.singrem #etabox{order:0}
 .thfail{display:grid;place-items:center;width:100%;height:100%;font-size:11.5px;font-weight:700;color:var(--ink);background:light-dark(#eef2f8,#262c4d);border-radius:8px;text-align:center}
+#inf{position:fixed;inset:0;z-index:60;background:#e9ecf2;overflow:auto;color-scheme:light}#inf[hidden]{display:none}
+.infbar{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:10px 14px;background:#1e224d;color:#fff}.infbar .mut{color:#a7e7f4;font-size:13px}.infbar label{display:flex;gap:6px;align-items:center;font-size:14px}.infbar .btn{min-height:38px}.infbar input[type=checkbox]{width:18px;height:18px;min-height:0;margin:0;padding:0;accent-color:#a7e7f4}.infbar label{white-space:nowrap}#infx,#infia,#inforig{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.45)}#infia{border-color:#a7e7f4;color:#a7e7f4;font-weight:700}.infbar #infprint{margin-left:auto}
+.infpage{background:#fff;color:#1d2340;max-width:800px;margin:16px auto;padding:34px 40px;box-shadow:0 2px 12px rgba(0,0,0,.12);font-size:14.5px;line-height:1.45}
+.infpage .ih{display:flex;gap:14px;align-items:center;border-bottom:3px solid #1e224d;padding-bottom:12px}.infpage .il{width:58px;height:58px;border-radius:14px;background-size:cover;flex:none}.infpage h1{margin:0;font-size:22px;color:#1e224d}.infpage .ih small{color:#56607a}
+.infpage .ig{display:grid;grid-template-columns:1fr 1fr;gap:6px 24px;margin:16px 0;padding:12px 14px;background:#f3f6fb;border-radius:10px}.infpage .ig div span{display:block;font-size:11.5px;color:#56607a;text-transform:uppercase;letter-spacing:.03em}.infpage .ig b{font-size:15px}
+.infpage h2{font-size:16px;margin:18px 0 8px;color:#1e224d}.infpage .ip{white-space:pre-wrap;margin:0}
+.infpage ol{list-style:none;margin:0;padding:0 0 0 18px;border-left:2px solid #c9d3e6}.infpage li{position:relative;padding:0 0 12px 8px;break-inside:avoid}.infpage li::before{content:"";position:absolute;left:-25px;top:5px;width:10px;height:10px;border-radius:50%;background:#1a3376;border:2px solid #fff}
+.infpage li .d{font-weight:700;color:#1a3376;margin-right:6px}.infpage li.off{opacity:.35;text-decoration:line-through}.infpage .q{float:right;border:0;background:#eef1f7;border-radius:999px;width:26px;height:26px;color:#56607a;cursor:pointer}
+.infpage [contenteditable]{outline:none;border-radius:4px}.infpage [contenteditable]:hover,.infpage [contenteditable]:focus{background:#fff8d6;box-shadow:0 0 0 3px #fff8d6}.infpage.revisando{opacity:.55;transition:opacity .2s}.infpage .sug{display:block;color:#b45309;font-size:12px;text-decoration:none}
+@media print{.infpage .sug{display:none}}
+.infpage .fts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.infpage .fts img{width:110px;height:82px;object-fit:cover;border-radius:6px;background:#eef1f7}
+.infpage .if{margin-top:22px;padding-top:10px;border-top:1px solid #d9dfeb;color:#56607a;font-size:12.5px}
+@media print{body>*:not(#inf){display:none!important}#inf{position:static;background:#fff;overflow:visible}.infbar,.infpage .q,.infpage li.off{display:none!important}.infpage{box-shadow:none;margin:0;max-width:none;padding:0}@page{margin:16mm}}
+@media (max-width:600px){.infpage{padding:20px 16px;margin:0}.infpage .ig{grid-template-columns:1fr}.infbar #infprint{margin-left:0}}
 .calrow[hidden]{display:none}.calrow{display:grid;gap:4px;border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:light-dark(#f4f7fb,#1d2340)}.calrow .chips{margin-top:2px}
 #cdias button[aria-pressed=true]{background:light-dark(#1a3376,#a7e7f4);color:light-dark(#fff,#1e224d);border-color:light-dark(#1a3376,#a7e7f4)}
 .cfch input{min-height:34px;border-radius:999px;padding:0 10px;font-size:13px;width:auto}.cfch input.on{box-shadow:inset 0 0 0 2px light-dark(#1a3376,#a7e7f4)}
@@ -516,6 +530,8 @@ textarea{min-height:70px}
 </style>
 </head>
 <body>
+<div id="inf" hidden><div class="infbar"><b>Informe para el propietario</b><label><input type="checkbox" id="inffotos" checked> Incluir fotos</label><button type="button" class="btn" id="infia" hidden>✨ Volver a revisar</button><button type="button" class="btn" id="inforig" hidden>Ver mi texto original</button><span class="mut" id="infmsg">Tocá ✕ en lo que no quieras que vea. Podés tocar un texto para corregirlo.</span><button type="button" class="btn pri" id="infprint">🖨️ Imprimir o guardar PDF</button><button type="button" class="btn" id="infx">Cerrar</button></div><div class="infpage" id="infpage"></div></div>
+
 
 <header class="top"><div class="wrap">
   <div class="mark"><div class="logo" role="img" aria-label="Administración Defrancesco"></div><div><h1>Seguimiento<span class="hm"> de reparaciones</span></h1><small>Administración Defrancesco · Mar del Plata</small></div></div>
@@ -554,7 +570,7 @@ textarea{min-height:70px}
 <div class="ov" id="actaov" role="dialog" aria-modal="true" aria-labelledby="actat"><div class="dlg"><header><h2 id="actat">Mejoras del acta</h2><button class="x" id="actax" aria-label="Cerrar">×</button></header><div class="acta" id="actabody"></div></div></div>
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="dt">
  <div class="dlg">
-  <header><div class="dth"><h2 id="dt">Nueva reparación</h2><div class="nrobar" id="nrobar" hidden><span class="nro grande" id="nro"></span><button type="button" class="mini" id="copnro">Copiar Nº</button><a class="mini" id="wanro" target="_blank" rel="noopener">WhatsApp</a></div></div><button class="x" id="cerrar" aria-label="Cerrar">×</button></header>
+  <header><div class="dth"><h2 id="dt">Nueva reparación</h2><div class="nrobar" id="nrobar" hidden><span class="nro grande" id="nro"></span><button type="button" class="mini" id="copnro">Copiar Nº</button><button type="button" class="mini" id="infbtn">📄 Informe</button><a class="mini" id="wanro" target="_blank" rel="noopener">WhatsApp</a></div></div><button class="x" id="cerrar" aria-label="Cerrar">×</button></header>
   <form id="frm" class="t-R">
    <div class="full actaq solo-m" id="actaq"><span>¿Salió de una asamblea?</span><button type="button" class="btn" id="actabtn2">📄 Leer el acta (PDF o Word)</button><small class="mut">y se cargan solas todas las obras</small></div>
    <div class="full anulada" id="anulbanner" hidden><b>Reparación anulada.</b> <span id="anulmotivo"></span> <button type="button" class="btn" id="reactivar">Reactivar</button></div>
@@ -1297,6 +1313,50 @@ async function reabrir(){const f=guardarFondo.fallo;if(!f)return;$("toast").hidd
       if(ya){guardarFondo.fallo=null;try{D=await run("obtenerDatos");render()}catch(x){}if(D.items.some(r=>r.id===ya)){openF(ya);toast(`✓ Se había guardado: Nº <b>${esc(ya)}</b>. No hace falta reintentar.`,"ok",6000);return}}}
     if(v.id){openF(v.id);F.forEach(k=>{if(k!=="nota"&&v[k]!==undefined)$("f_"+k).value=v[k]});$("f_nota").value=f.nota||""}else{openF(null,Object.assign({},v));$("frm").dataset.uid=v.uid||"";$("f_nota").value=f.nota||""}
     cola=f.files||[];showGal();priSync();pickSync();agSync();aviso("No se había guardado. Revisá y tocá Guardar de nuevo.")}
+/* Informe para el propietario: paso a paso en lenguaje simple, para imprimir o guardar como PDF */
+const infOff=new Set();let infTxt={},infSug={},infDesc=null;
+function infPasos(r){
+  const L=novs(r.id).slice().sort((a,b)=>String(a.t).localeCompare(String(b.t))),vistos={},out=[];
+  const gremDe=x=>{const m=String(x).match(/derivado a (.+?)(?: \(|$)/i);return m?m[1].trim():""};
+  L.forEach((e,i)=>{const t=e.tipo,x=String(e.x||""),k=e.t+"|"+i;let txt="",fo=null;
+    if(t==="Alta")txt="Recibimos el reclamo.";
+    else if(t==="Nota"||t==="Reclamo")txt=x;
+    else if(t==="Derivación"){const g=gremDe(x);if(!g||vistos[g.toLowerCase()+e.t.slice(0,10)])return;vistos[g.toLowerCase()+e.t.slice(0,10)]=1;const m=x.match(/^Etapa \d+ \(([^)]+)\)/);txt="Se le encargó el trabajo a "+g+(m?" ("+m[1].toLowerCase()+")":"")+"."}
+    else if(t==="Etapa"&&/terminada/.test(x))txt="Se terminó una parte del trabajo"+(x.split(":")[1]?": "+x.split(":").slice(1).join(":").trim():"")+".";
+    else if(t==="Estado"&&/Cerrada/.test(x))txt="Se dio por terminado el reclamo.";
+    else if(t==="Estado"&&/Terminada/.test(x))txt="El gremio terminó el trabajo; quedó a controlar.";
+    else if(t==="Visita"&&/coordinó/.test(x))txt=x;
+    else if(t==="Adjunto"){const a=adjDe(e);if(!a||a.cat==="Presupuesto"||String(a.mime).indexOf("video")===0)return;const g=out[out.length-1];if(g&&g.fotos&&g.t.slice(0,10)===e.t.slice(0,10)){g.fotos.push(a);return}fo=[a]}
+    else return;
+    out.push(fo?{t:e.t,k,fotos:fo}:{t:e.t,k,txt})});
+  return out}
+function showInf(){const r=cur;if(!r)return;
+  const c=(D.listas.consorcios||[]).find(x=>x.v===r.cons)||{},lg=getComputedStyle(document.querySelector(".mark .logo")).backgroundImage;
+  const alta=r.alta||String(r.creado||"").slice(0,10),fotos=$("inffotos").checked,P=infPasos(r);
+  const cerr=!isOpen(r),fd=t=>dmy(String(t).slice(0,10));
+  const est=cerr?"Resuelto":r.est==="Reclamo recibido"?"En gestión":r.est;
+  $("infpage").innerHTML=`<div class="ih"><div class="il" style="background-image:${lg.replace(/"/g,"'")}"></div><div><h1>Informe de seguimiento</h1><small>Administración Defrancesco · Mar del Plata · ${esc(fd(today()))}</small></div></div>
+  <div class="ig"><div><span>Consorcio</span><b>${esc(c.nom||corto(r.cons))}</b>${c.dir&&c.dir!==c.nom?`<br>${esc(c.dir)}`:""}</div><div><span>Unidad / sector</span><b>${esc(r.uf||"Espacio común")}</b></div>
+  <div><span>Nº de reclamo</span><b>${esc(r.id)}</b></div><div><span>Fecha del reclamo</span><b>${esc(fd(alta))}</b></div>
+  <div><span>Estado</span><b>${esc(est)}</b></div><div><span>Tema</span><b>${esc(r.tit)}</b></div></div>
+  ${r.desc?`<h2>El problema</h2><p class="ip" contenteditable="true" data-ed="desc">${esc(infDesc??r.desc)}</p>`:""}
+  <h2>Qué se hizo, paso a paso</h2><ol>${P.filter(p=>fotos||!p.fotos).map(p=>`<li class="${infOff.has(p.k)?"off":""}"><button type="button" class="q" data-q="${esc(p.k)}" aria-label="Quitar del informe">${infOff.has(p.k)?"↺":"✕"}</button><span class="d">${esc(fd(p.t))}</span>${p.fotos?`Fotos (${p.fotos.length})<div class="fts">${p.fotos.map(a=>imgMini(a.fileId,a.nombre,320)).join("")}</div>`:`<span contenteditable="true" data-ed="${esc(p.k)}">${esc(infTxt[p.k]??p.txt)}</span>${infSug[p.k]?`<small class="sug">La revisión sugiere no mostrarlo: ${esc(infSug[p.k])}</small>`:""}`}</li>`).join("")}</ol>
+  <div class="if">Por cualquier consulta sobre este reclamo, comuníquese con la administración indicando el Nº ${esc(r.id)}.</div>`;
+  cargarMinis()}
+$("infpage").addEventListener("input",e=>{const el=e.target.closest("[data-ed]");if(!el)return;if(el.dataset.ed==="desc")infDesc=el.innerText;else infTxt[el.dataset.ed]=el.innerText});
+$("infia").addEventListener("click",async()=>{if(!cur)return;const r=cur,P=infPasos(r).filter(p=>!p.fotos),b=$("infia"),m=$("infmsg");
+  b.disabled=true;b.hidden=true;$("inforig").hidden=true;$("infpage").classList.add("revisando");m.textContent="✨ Mejorando la redacción para el propietario… (unos segundos)";
+  try{const res=await run("redactarInforme",{problema:infDesc??r.desc??"",pasos:P.map(p=>({k:p.k,fecha:dmy(String(p.t).slice(0,10)),texto:infTxt[p.k]??p.txt}))});
+    if(res.problema&&r.desc)infDesc=res.problema;infSug={};(res.pasos||[]).forEach(x=>{if(!P.some(p=>p.k===x.k))return;if(x.texto)infTxt[x.k]=x.texto;if(x.ocultar){infOff.add(x.k);infSug[x.k]=x.motivo||"es un comentario interno"}});
+    m.textContent="✓ Redacción mejorada. Revisalo antes de imprimir: podés tocar cualquier texto para cambiarlo.";$("inforig").hidden=false;showInf()}
+  catch(err){m.textContent="No se pudo mejorar la redacción ("+(err&&err.message||err)+"). Queda tu texto original.";}
+  $("infpage").classList.remove("revisando");b.disabled=false;b.hidden=false});
+$("inforig").addEventListener("click",()=>{infTxt={};infSug={};infDesc=null;infOff.clear();$("inforig").hidden=true;$("infmsg").textContent="Este es tu texto original. Tocá “Volver a revisar” para mejorarlo de nuevo.";showInf()});
+$("infbtn").addEventListener("click",()=>{if(!cur)return;infOff.clear();infTxt={};infSug={};infDesc=null;$("inforig").hidden=true;$("infia").hidden=true;$("inf").hidden=false;showInf();$("infia").click()});
+$("infx").addEventListener("click",()=>{$("inf").hidden=true});
+$("inffotos").addEventListener("change",showInf);
+$("infpage").addEventListener("click",e=>{const b=e.target.closest("[data-q]");if(!b)return;const k=b.dataset.q;infOff.has(k)?infOff.delete(k):infOff.add(k);showInf()});
+$("infprint").addEventListener("click",()=>{const t=document.title;document.title="Informe "+(cur?cur.id:"");window.print();setTimeout(()=>document.title=t,1500)});
 $("fab").addEventListener("click",()=>{const m=$("fabm");m.hidden=!m.hidden;$("fab").setAttribute("aria-expanded",!m.hidden);$("fab").textContent=m.hidden?"+":"×"});
 $("fabm").addEventListener("click",e=>{const b=e.target.closest("[data-fab]");if(!b)return;$("fabm").hidden=true;$("fab").textContent="+";$(b.dataset.fab).click()});
 $("resumen").addEventListener("click",e=>{const b=e.target.closest("[data-rs]");if(!b||!cur)return;const k=b.dataset.rs;resAbierto[k]=resAbierto[k]===cur.id?"":cur.id;showResumen()});
