@@ -1337,12 +1337,14 @@ function showInf(){const r=cur;if(!r)return;
   const c=(D.listas.consorcios||[]).find(x=>x.v===r.cons)||{},lg=getComputedStyle(document.querySelector(".mark .logo")).backgroundImage;
   const alta=r.alta||String(r.creado||"").slice(0,10),fotos=$("inffotos").checked,P=infPasos(r);
   const cerr=!isOpen(r),fd=t=>dmy(String(t).slice(0,10));
-  const est=cerr?"Resuelto":r.est==="Reclamo recibido"?"En gestión":r.est;
+  /* El tema se omite si es el comienzo de la descripción (título automático) o si no hay descripción */
+  const nt=s=>norm(String(s||"").replace(/…$/,"").replace(/\s+/g," ").trim()),temaRep=!r.desc||nt(r.desc).startsWith(nt(r.tit));
+  const est=cerr?"Resuelto":r.est==="Reclamo recibido"?(r.prov||etapasDe(r.id).some(e=>e.gremio)?"Gremio avisado":"Recibido, buscando gremio"):r.est;
   $("infpage").innerHTML=`<div class="ih"><div class="il" style="background-image:${lg.replace(/"/g,"'")}"></div><div><h1>Informe de seguimiento</h1><small>Administración Defrancesco · Mar del Plata · ${esc(fd(today()))}</small></div></div>
   <div class="ig"><div><span>Consorcio</span><b>${esc(c.nom||corto(r.cons))}</b>${c.dir&&c.dir!==c.nom?`<br>${esc(c.dir)}`:""}</div><div><span>Unidad / sector</span><b>${esc(r.uf||"Espacio común")}</b></div>
   <div><span>Nº de reclamo</span><b>${esc(r.id)}</b></div><div><span>Fecha del reclamo</span><b>${esc(fd(alta))}</b></div>
-  <div><span>Estado</span><b>${esc(est)}</b></div><div><span>Tema</span><b>${esc(r.tit)}</b></div></div>
-  ${r.desc?`<h2>El problema</h2><p class="ip" contenteditable="true" data-ed="desc">${esc(infDesc??r.desc)}</p>`:""}
+  <div><span>Estado</span><b>${esc(est)}</b></div>${temaRep?"":`<div><span>Tema</span><b>${esc(r.tit)}</b></div>`}</div>
+  <h2>El problema</h2><p class="ip" contenteditable="true" data-ed="desc">${esc(r.desc?infDesc??r.desc:infDesc||r.tit)}</p>
   <h2>Qué se hizo, paso a paso</h2><ol>${P.filter(p=>fotos||!p.fotos).map(p=>`<li class="${infOff.has(p.k)?"off":""}"><button type="button" class="q" data-q="${esc(p.k)}" aria-label="Quitar del informe">${infOff.has(p.k)?"↺":"✕"}</button><span class="d">${esc(fd(p.t))}</span>${p.fotos?`Fotos (${p.fotos.length})<div class="fts">${p.fotos.map(a=>imgMini(a.fileId,a.nombre,320)).join("")}</div>`:`<span contenteditable="true" data-ed="${esc(p.k)}">${esc(infTxt[p.k]??p.txt)}</span>${infSug[p.k]?`<small class="sug">La revisión sugiere no mostrarlo: ${esc(infSug[p.k])}</small>`:""}`}</li>`).join("")}</ol>
   <div class="if">Por cualquier consulta sobre este reclamo, comuníquese con la administración indicando el Nº ${esc(r.id)}.</div>`;
   cargarMinis()}
