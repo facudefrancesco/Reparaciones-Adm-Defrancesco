@@ -555,6 +555,34 @@ textarea{min-height:70px}
 #mebox h2{margin:0}#mebox p{margin:0;color:var(--mut);font-size:14px}
 #mebox nav{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
 #mebox button{min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:700}
+
+.facbdg{display:inline-block;min-width:20px;padding:0 6px;border-radius:10px;background:#d93636;color:#fff;font-size:12px;line-height:20px;text-align:center;margin-left:4px}
+.facs{padding:14px 0 90px}.facs h2{margin:0 0 10px}
+.facbar{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;margin-bottom:14px}.facbar .btn{margin-left:auto}
+.fach3{font-size:16px;margin:6px 0 10px}
+.faccard{background:var(--card);border:1px solid var(--line);border-left:5px solid #e0a100;border-radius:12px;padding:12px 14px;margin-bottom:12px;display:grid;gap:8px}
+.fachd{display:flex;flex-wrap:wrap;gap:4px;align-items:baseline;font-size:15px}.facpdf{margin-left:auto;border:1px solid var(--line);background:transparent;border-radius:8px;padding:3px 10px;font-size:13px;cursor:pointer}
+.facdesc{margin:0;font-style:italic;background:rgba(127,127,127,.08);border-radius:8px;padding:8px 10px}
+.facmeta{display:flex;flex-wrap:wrap;gap:6px;font-size:12.5px}.facmeta span{border:1px solid var(--line);border-radius:999px;padding:2px 9px}.facmeta .ok{border-color:#3a9d5d;color:#2a7a47}.facmeta .nv{border-color:#e0a100;color:#9a6d00}
+.facq{font-weight:700;font-size:14px}
+.faccands{display:grid;gap:6px}.faccand{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;padding:8px 10px;cursor:pointer;font-size:14px}.faccand.on{border-color:#3a6fd8;background:rgba(58,111,216,.07)}
+.faccand>span{flex:1;min-width:200px}.faccand small{display:block;color:var(--mut);font-size:12px;margin-top:2px}.faccand input[type=checkbox]{width:20px;height:20px;margin-top:2px}
+.facmonto{width:150px;min-height:34px;border:1px solid var(--line);border-radius:8px;padding:0 8px}
+.facbus{display:grid;gap:6px}.facbus input{min-height:40px;border:1px solid var(--line);border-radius:8px;padding:0 10px}.facbus button{text-align:left;border:1px dashed var(--line);background:transparent;border-radius:8px;padding:6px 10px;font-size:13.5px;width:100%;margin-bottom:4px}
+.facgrem{background:rgba(224,161,0,.1);border-radius:10px;padding:8px 10px;font-size:14px}.facgrem select{margin-left:6px;min-height:34px}.facgrem small{display:block;color:var(--mut);margin-top:3px}
+.facno{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:rgba(217,54,54,.07);border-radius:10px;padding:8px 10px}
+.facact{display:flex;flex-wrap:wrap;gap:8px}.facact .lnk,.facmini .lnk{background:transparent;border:0;text-decoration:underline;color:var(--mut)}
+.facdet{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-top:12px}.facdet summary{font-weight:700;cursor:pointer}.facdet p{font-size:13px}
+.facmini{font-size:13.5px;padding:6px 0;border-top:1px solid var(--line)}
+.facrep{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-top:10px;display:grid;gap:6px;font-size:14px}.facrep .pq{font-weight:700}
+@media (max-width:600px){.facarch{display:none}.facbar .btn{margin-left:0}.faccand>span{min-width:0}.facmonto{width:100%}.facact .btn{flex:1 1 auto}}
+.facrl{display:flex;gap:8px;align-items:flex-start;justify-content:space-between}.facpdf.mut{border-style:dashed;font-size:12px;cursor:default}
+#facver{position:fixed;inset:0;z-index:70;background:rgba(10,12,35,.7);display:grid;place-items:center;padding:20px}#facver>div{background:var(--bg);border-radius:16px;padding:18px;max-width:440px;width:100%;display:grid;gap:10px}
+#facver h3{margin:0;font-size:17px}#facver p{margin:0;font-size:13px;word-break:break-all}#facver nav{display:flex;flex-wrap:wrap;gap:8px}#facver nav .btn{text-decoration:none;display:inline-flex;align-items:center}
+.facno small{flex-basis:100%}
+.faccuota{font-size:14px}.faccuota input{width:52px!important;display:inline-block;min-height:32px;border:1px solid var(--line);border-radius:8px;padding:0 6px;margin:0 4px;text-align:center}.faccuota small{color:var(--mut);margin-left:8px}
+.faccuotas{font-size:13.5px}.faccuotas span{display:inline-block;border-radius:999px;padding:1px 8px;margin:1px 2px;font-size:12.5px}.faccuotas .ok{background:rgba(58,157,93,.15);color:#2a7a47}.faccuotas .no{background:rgba(224,161,0,.15);color:#9a6d00}
+#fachora{width:auto!important;display:inline-block;min-height:30px;border:1px solid var(--line);border-radius:8px;padding:0 6px;font:inherit}
 </style>
 </head>
 <body>
@@ -566,7 +594,7 @@ textarea{min-height:70px}
   <div class="who"><label class="mesel" title="Quién está usando la app en este equipo">👤<select id="me" aria-label="Quién sos"><option value="">Elegí quién sos</option></select></label><button class="btn pri" id="nuevo">+ Nueva reparación</button><button class="btn osc" id="nuevomej">+ Mejora</button><button class="btn osc" id="nuevoexp">Reclamo exprés</button></div>
 </div></header>
 
-<section class="kpis" aria-label="Resumen"><div class="wrap"><nav class="tabs" id="tabs" aria-label="Qué ver"><button data-t="hoy" aria-pressed="false">Para hoy</button><button data-t="Reclamo" aria-pressed="true">Reparaciones</button><button data-t="Mejora" aria-pressed="false">Mejoras</button><button data-t="Exprés" aria-pressed="false">Exprés</button><button data-t="" aria-pressed="false">Todo</button><button data-t="stats" aria-pressed="false">Estadísticas</button></nav></div><div class="wrap kgrid" id="kpis"></div></section>
+<section class="kpis" aria-label="Resumen"><div class="wrap"><nav class="tabs" id="tabs" aria-label="Qué ver"><button data-t="hoy" aria-pressed="false">Para hoy</button><button data-t="Reclamo" aria-pressed="true">Reparaciones</button><button data-t="fac" aria-pressed="false">🧾 Facturas</button><button data-t="Mejora" aria-pressed="false">Mejoras</button><button data-t="Exprés" aria-pressed="false">Exprés</button><button data-t="" aria-pressed="false">Todo</button><button data-t="stats" aria-pressed="false">Estadísticas</button></nav></div><div class="wrap kgrid" id="kpis"></div></section>
 
 <section class="stats" id="stats" hidden><div class="wrap">
   <h2>Estadísticas</h2>
@@ -575,6 +603,7 @@ textarea{min-height:70px}
 </div></section>
 <section class="flow" id="flow"><div class="wrap"><h2>Dónde está cada trabajo</h2><div class="pipe" id="pipe"></div></div></section>
 
+<section class="facs" id="facs" hidden><div class="wrap"><div class="lsthead"><h2>Facturas para confirmar</h2></div><div id="facbody"></div></div></section>
 <section class="lst" id="lst"><div class="wrap">
   <div class="lsthead"><h2 id="lsttit">Reparaciones</h2><button type="button" class="btn" id="actabtn" hidden>📄 Cargar desde acta</button><div class="vista" id="hoyq" role="group" aria-label="De quién" hidden><button type="button" data-q="todos">De todos</button><button type="button" data-q="mio">Lo mío</button></div><div class="vista" id="vista" role="group" aria-label="Cómo ver la lista"><button type="button" data-v="c">Compacta</button><button type="button" data-v="d">Detallada</button></div></div>
   <div class="filters">
@@ -1881,6 +1910,228 @@ const drop=$("frm");
 ["dragenter","dragover"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add("over")}));
 ["dragleave","drop"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove("over")}));
 drop.addEventListener("drop",e=>agregarArchivos(e.dataTransfer.files));
+
+/* ===== Facturas para confirmar ===== */
+// Una PC de la oficina (la orquestadora) conecta la carpeta del servidor donde se descargan las facturas, con permiso de SOLO LECTURA:
+// la app no mueve, no renombra ni borra nada. Lee los PDF nuevos, saca los datos y los manda a la planilla.
+// Nada se asocia solo: un operador confirma en la pestaña Facturas. Las de gremios se copian a Drive para verlas desde cualquier lado.
+const PDFJS="https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/";
+const FACU={abiertas:{},buscar:{},nuevo:{},verServ:false,verConf:false,lector:"",lectorMsg:""};
+const facD=()=>D.facturas||{lista:[],facturadores:[],servicios:[],cuits:[],ultima:{}};
+const facN=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const facCod=r=>String(r.cons||"").split(" - ")[0].trim();
+const facUF=s=>{const o=new Set();facN(s).replace(/(\d{1,2})\s*[°º]?\s*([a-h])\b/g,(m,a,b)=>{o.add(a+b);return m});facN(s).replace(/\b(?:dto|dpto|depto|uf|unidad)\.?\s*(\d{1,3})\b(?!\s*[°º]?\s*[a-h]\b)/g,(m,a)=>{o.add(a);return m});return o};
+const facGremDe=r=>[...new Set([r.prov,...etapasDe(r.id).map(e=>e.gremio)].filter(Boolean))];
+const facFact=f=>facD().facturadores.find(x=>(f.cuit&&x.cuit===f.cuit)||(!f.cuit&&facN(x.nombre)===facN(f.emisor)));
+const facPal=s=>new Set(facN(s).split(/[^a-z0-9ñ]+/).filter(w=>w.length>=4&&!["dpto","depto","cambio","reparacion","segun","para","entre","lado","unidades","total","trabajo","trabajos"].includes(w)).map(w=>w.slice(0,5)));
+function facCands(f){const ft=facFact(f),G=ft?ft.gremios.map(facN):[],U=new Set((f.deptos||[]).map(x=>facN(x).replace(/\s/g,""))),P=facPal(f.desc),lim=new Date();lim.setDate(lim.getDate()-150);const L=lim.toISOString().slice(0,10);
+ const cq=facCuotaN(f.cuota),prevC=cq?facD().lista.filter(x=>x.estado==="conf"&&x.fid!==f.fid&&x.cuit===f.cuit&&x.cons===f.cons&&facCuotaN(x.cuota)&&facCuotaN(x.cuota).n===cq.n):[],yaTiene=new Set(prevC.filter(x=>facCuotaN(x.cuota).i===cq.i).flatMap(x=>x.reps.map(y=>y.id))),repC=new Set(prevC.filter(x=>facCuotaN(x.cuota).i<cq.i).flatMap(x=>x.reps.map(y=>y.id)).filter(id=>!yaTiene.has(id)));
+ return D.items.filter(r=>!anul(r)&&tipoDe(r)!=="Exprés"&&facCod(r)===f.cons&&(repC.has(r.id)||isOpen(r)||String(r.mod||r.alta||"").slice(0,10)>=L)).map(r=>{let p=0;const why=[];
+  if(repC.has(r.id)){p+=10;why.push("ahí se confirmó la cuota "+prevC.filter(x=>facCuotaN(x.cuota).i<cq.i&&x.reps.some(y=>y.id===r.id)).map(x=>facCuotaN(x.cuota).i).sort((a,b)=>a-b).join(", ")+" de "+cq.n)}
+  const gr=facGremDe(r).map(facN);if(G.some(g=>gr.includes(g))){p+=4;why.push("gremio")}
+  const ru=facUF(r.uf);const du=[...U].filter(u=>ru.has(u));if(du.length){p+=4;why.push("depto "+du.map(x=>x.toUpperCase()).join(" y "))}
+  const W=facPal([r.tit,r.desc,r.rub,...etapasDe(r.id).map(e=>e.que)].join(" "));let w=0;P.forEach(x=>{if(W.has(x))w++});if(w){p+=Math.min(w,4);why.push(w+" palabra"+(w>1?"s":"")+" en común")}
+  return {r,p,why,du:du.length}}).sort((a,b)=>b.p-a.p||String(b.r.alta).localeCompare(String(a.r.alta)))}
+// Sugeridas (vienen tildadas, pero igual hay que tocar Confirmar). Si la factura nombra deptos, solo las que coinciden en depto.
+const facCuotaN=s=>{const m=String(s||"").match(/(\d+)\s*(?:de|\/)\s*(\d+)/i);return m&&+m[2]>1?{i:+m[1],n:+m[2]}:null};
+const facSug=C=>{if(C.some(c=>c.p>=10))return C.filter(c=>c.p>=10).slice(0,3);const B=C.some(c=>c.du)?C.filter(c=>c.du&&c.p>=5):C.filter(c=>c.p>=5);const top=B.length?B[0].p:0;return B.filter(c=>c.du||c.p>=top-1).slice(0,3)};
+const facPend=()=>facD().lista.filter(f=>f.estado==="pend");
+function facBadge(){const b=document.querySelector('#tabs [data-t="fac"]');if(b)b.innerHTML="🧾 Facturas"+(facPend().length?` <span class="facbdg">${facPend().length}</span>`:"")}
+function facRepLbl(r){return `<b>${esc(r.id)}</b> · ${esc(r.uf||"común")} · ${esc(r.tit||r.rub||"")} <span class="mut">· ${esc(facGremDe(r).join(", ")||"sin gremio")} · ${esc(r.est)}</span>`}
+const facConsN=cod=>{const c=(D.listas.consorcios||[]).find(x=>x.cod===cod)||facD().cuits.find(x=>x.cod===cod);if(c&&(c.nom||c.v))return c.nom||c.v;const r=D.items.find(x=>facCod(x)===cod);return r?corto(r.cons):cod||"¿consorcio?"};
+function facCard(f){const ft=facFact(f),C=facCands(f),sel=FACU.abiertas[f.fid]||(FACU.abiertas[f.fid]={reps:Object.fromEntries(facSug(C).map(c=>[c.r.id,""]))}),q=FACU.buscar[f.fid];
+ const ids=Object.keys(sel.reps);
+ const opts=C.slice(0,4),extra=ids.filter(id=>!opts.some(c=>c.r.id===id)).map(id=>{const r=D.items.find(x=>x.id===id)||{id,cons:""};return {r,p:0,why:["la buscaste vos"+(facCod(r)!==f.cons?" · ⚠ es de otro consorcio":"")]}});
+ const fila=c=>`<label class="faccand${sel.reps[c.r.id]!==undefined?" on":""}"><input type="checkbox" data-fc="${esc(f.fid)}" value="${esc(c.r.id)}"${sel.reps[c.r.id]!==undefined?" checked":""}><span>${facRepLbl(c.r)}${c.why.length?`<small>Coincide: ${esc(c.why.join(" · "))}</small>`:"<small>Sin coincidencias claras</small>"}</span>${ids.length>1&&sel.reps[c.r.id]!==undefined?`<input class="facmonto" inputmode="numeric" placeholder="$ parte" data-fm="${esc(f.fid)}" data-id="${esc(c.r.id)}" value="${esc(sel.reps[c.r.id])}">`:""}</label>`;
+ const grems=[...new Set(ids.flatMap(id=>facGremDe(D.items.find(x=>x.id===id)||{id})))];
+ const F=esc(f.fid);
+ return `<article class="faccard" data-f="${F}">
+  <div class="fachd"><b>${esc(f.emisor||"(sin nombre)")}</b> · ${esc(f.tipo)} ${esc(f.nro)} · <b>${esc(money(f.total))}</b><span class="mut"> / ${esc(facConsN(f.cons))} · ${esc(dmy(f.fecha).slice(0,5))}${f.cuota?" · cuota "+esc(f.cuota):""}</span>${facPdfBtn(f)}</div>
+  <p class="facdesc">${f.desc?"“"+esc(f.desc)+"”":'<span class="mut">No se pudo leer la descripción: abrí la factura.</span>'}</p>
+  <div class="facmeta">${ft?`<span class="ok">Ya conocido: factura por <b>${esc(ft.gremios.join(", "))}</b></span>`:`<span class="nv">Primera factura de ${esc(f.emisor||"este emisor")}</span>`}${f.deptos&&f.deptos.length?`<span>Menciona: ${esc(f.deptos.join(", "))}</span>`:""}<span class="mut facarch">${esc(f.archivo)}</span></div>
+  <div class="facq">${facSug(C).length?"¿Es de esta reparación?":"No encontré una clara. Tildá la que corresponda o buscá otra:"}${ids.length>1?` <span class="mut">(factura compartida: podés anotar la parte de cada una)</span>`:""}</div>
+  <div class="faccands">${opts.concat(extra).map(fila).join("")||'<p class="mut">No hay reparaciones de ese consorcio en los últimos meses. Usá “Buscar otra”.</p>'}</div>
+  ${q!==undefined?`<div class="facbus"><input type="search" placeholder="Buscar por Nº, consorcio, UF, gremio…" data-fb="${F}" value="${esc(q)}"><div>${q.length>1?D.items.filter(r=>!anul(r)&&tipoDe(r)!=="Exprés"&&!ids.includes(r.id)&&facN([r.id,r.cons,r.uf,r.tit,r.prov,...facGremDe(r)].join(" ")).includes(facN(q))).slice(0,8).map(r=>`<button type="button" data-fadd="${F}" data-id="${esc(r.id)}">＋ ${facRepLbl(r)}</button>`).join("")||'<p class="mut">Nada con eso.</p>':'<p class="mut">Escribí al menos 2 letras.</p>'}</div></div>`:""}
+  ${!ft&&ids.length?`<div class="facgrem"><label>¿${esc(f.emisor||"Este emisor")} factura por qué gremio? <select data-fg="${F}">${[...new Set([...grems,...(D.listas.gremios||[]).map(g=>g.v)])].map(g=>`<option${(sel.grem||grems[0])===g?" selected":""}>${esc(g)}</option>`).join("")}</select></label><small>La app lo recuerda: la próxima factura de ${esc(f.emisor||"este emisor")} ya va a sugerir ese gremio.</small></div>`:""}
+  ${ids.length?`<div class="faccuota"><label>Cuota <input inputmode="numeric" data-fqi="${F}" value="${esc(sel.ci??(facCuotaN(f.cuota)||{}).i??"")}" aria-label="Número de cuota"> de <input inputmode="numeric" data-fqn="${F}" value="${esc(sel.cn??(facCuotaN(f.cuota)||{}).n??"")}" aria-label="Total de cuotas"></label><small>${f.cuota?"La factura dice “cuota "+esc(f.cuota)+"”.":"Si es en cuotas y la factura no lo dice, anotalo acá (opcional)."}</small></div>`:""}
+  ${FACU.nuevo[f.fid]?`<div class="facno"><span>¿Por qué no es de una reparación?</span><button type="button" class="btn" data-fno1="${F}">Solo esta factura</button><button type="button" class="btn" data-fnoserv="${F}">Es un servicio: descartar siempre las de ${esc(f.emisor||"este emisor")}</button><button type="button" class="btn lnk" data-fnocan="${F}">Volver</button><small class="mut">Si es de un gremio, elegí “Solo esta factura”: las próximas que mande van a volver a aparecer.</small></div>`:""}
+  <div class="facact"><button type="button" class="btn pri" data-fok="${F}"${ids.length?"":" disabled"}>✓ Confirmar${ids.length>1?" ("+ids.length+" reparaciones)":""}</button><button type="button" class="btn" data-fbus="${F}">🔎 Buscar otra</button><button type="button" class="btn" data-fno="${F}">No es de una reparación</button><button type="button" class="btn lnk" data-fdes="${F}">Después</button></div>
+ </article>`}
+const facPdfBtn=f=>f.pdf?`<button type="button" class="facpdf" data-pdf="${esc(f.fid)}" title="Ver, descargar o compartir la factura">📄 Ver factura</button>`:`<span class="facpdf mut" title="Todavía no se copió a Drive: se copia la próxima vez que la orquestadora lea la carpeta">PDF solo en el servidor</span>`;
+const facPuedeLeer=()=>typeof window.showDirectoryPicker==="function";
+function facLectorHtml(){const u=facD().ultima||{},pc=(()=>{try{return localStorage.getItem("fac_pc")||""}catch(e){return ""}})();
+ const est=FACU.lector;
+ return `<div class="facbar"><span>📂 Carpeta de facturas <span class="mut">(solo lectura: no mueve ni borra nada)</span></span><span class="mut">${u.cuando?`Revisada ${esc(dmyh(u.cuando))}${u.pc?" en "+esc(u.pc):""}${u.op?" ("+esc(u.op)+")":""}`:"Todavía no se revisó"}</span>
+  ${facPuedeLeer()?(est==="ok"?`<span class="mut">Esta PC: <b>${esc(pc)}</b> · lee sola todos los días a las <input type="time" id="fachora" value="${esc(facHora())}" aria-label="Hora de lectura diaria"></span><button type="button" class="btn" id="facrev">↻ Revisar ahora</button>`:est==="permiso"?`<button type="button" class="btn pri" id="facperm">Permitir leer la carpeta</button>`:est==="leyendo"?`<span><b>${esc(FACU.lectorMsg)}</b></span>`:`<button type="button" class="btn" id="facconn">Conectar la carpeta en esta PC</button>`):""}
+  ${FACU.lectorMsg&&est!=="leyendo"?`<span class="mut">${esc(FACU.lectorMsg)}</span>`:""}</div>`}
+function facDraw(){facBadge();if(!$("facbody"))return;if(!D.facturas){$("facbody").innerHTML='<div class="empty">Falta preparar la planilla: en Apps Script ejecutá <b>configurar</b> y hacé una nueva versión.</div>';return}
+ const L=facD().lista,P=facPend(),S=L.filter(f=>f.estado==="serv"||f.estado==="no").sort((a,b)=>String(b.cuando||b.leida).localeCompare(String(a.cuando||a.leida))),K=L.filter(f=>f.estado==="conf").sort((a,b)=>String(b.cuando).localeCompare(String(a.cuando)));
+ $("facbody").innerHTML=facLectorHtml()+`
+ <h3 class="fach3">Para confirmar <span class="mut">(${P.length})</span></h3>${P.map(facCard).join("")||'<div class="empty">No hay facturas para confirmar. 👌</div>'}
+ <details class="facdet"${FACU.verConf?" open":""} data-fd="verConf"><summary>Confirmadas (${K.length})</summary>${K.map(f=>`<div class="facmini">✓ <b>${esc(f.emisor)}</b> · ${esc(f.tipo)} ${esc(f.nro)} · ${esc(money(f.total))} → ${f.reps.map(x=>`<button type="button" class="verrep" data-ver="${esc(x.id)}">${esc(x.id)}</button>${x.monto?" ("+esc(money(x.monto))+")":""}`).join(" ")} <span class="mut">· confirmó ${esc(f.por)} ${esc(dmyh(f.cuando))}</span> ${f.pdf?`<button type="button" class="btn lnk" data-pdf="${esc(f.fid)}">Ver factura</button>`:""}<button type="button" class="btn lnk" data-fvolver="${esc(f.fid)}">Deshacer</button></div>`).join("")||'<p class="mut">Ninguna en los últimos 6 meses.</p>'}</details>
+ <details class="facdet"${FACU.verServ?" open":""} data-fd="verServ"><summary>Descartadas (${S.length})</summary><p class="mut">Se descartan solas las de servicios (internet, cable, luz, gas, agua, abonos, artículos de limpieza) y las de emisores marcados como servicio. Las de gremios se descartan de a una. Si alguna era de una reparación, devolvela.</p>${S.map(f=>`<div class="facmini">✕ <b>${esc(f.emisor||f.archivo)}</b> · ${esc(f.tipo)} ${esc(f.nro)} · ${esc(money(f.total))} <span class="mut">· ${esc(f.motivo||(f.estado==="serv"?"Servicio":"No es de una reparación"))}${f.por?" · "+esc(f.por):""}</span> ${f.pdf?`<button type="button" class="btn lnk" data-pdf="${esc(f.fid)}">Ver factura</button>`:""}<button type="button" class="btn lnk" data-fvolver="${esc(f.fid)}">Es de una reparación</button></div>`).join("")||'<p class="mut">Ninguna.</p>'}</details>`}
+const facListo=res=>{if(res&&res.datos){D=res.datos;if(cur)cur=D.items.find(x=>x.id===cur.id)||cur}render()};
+const facErr=err=>{toast("No se pudo: "+esc(err&&err.message||err),"err",5000)};
+function facConfirmar(fid){const f=facD().lista.find(x=>x.fid===fid),sel=FACU.abiertas[fid],ids=Object.keys(sel.reps);if(!ids.length)return;if(!me){pedirMe();return}
+ const ft=facFact(f),reps=ids.map(id=>({id,monto:+String(sel.reps[id]).replace(/\D/g,"")||0})),r0=D.items.find(x=>x.id===ids[0])||{id:ids[0]};
+ const g=ft?(facGremDe(r0).find(x=>ft.gremios.includes(x))||ft.gremios[0]):(sel.grem||facGremDe(r0)[0]||"");
+ toast("Guardando…","",0);
+ const qi=+(sel.ci??(facCuotaN(f.cuota)||{}).i??0),qn=+(sel.cn??(facCuotaN(f.cuota)||{}).n??0),cuota=qi&&qn>1&&qi<=qn?qi+" de "+qn:"";
+ run("confirmarFactura",fid,me,reps,g,cuota).then(res=>{delete FACU.abiertas[fid];facListo(res);toast(`✓ Factura asociada a ${esc(ids.join(" y "))}${!ft&&g?`. Desde ahora ${esc(f.emisor)} queda como facturador de ${esc(g)}.`:""}`,"ok",4500)}).catch(facErr)}
+function facDescartar(fid,serv){if(!me){pedirMe();return}run("descartarFactura",fid,me,!!serv,"").then(res=>{delete FACU.nuevo[fid];facListo(res);toast(serv?"Listo: es un servicio y las próximas de ese emisor se descartan solas.":"Listo, descarté solo esta factura.","ok",3000)}).catch(facErr)}
+function facVolver(fid){if(!me){pedirMe();return}run("volverFactura",fid,me).then(res=>{delete FACU.abiertas[fid];facListo(res);toast("Volvió a “Para confirmar”.","ok",2500)}).catch(facErr)}
+// Ver, descargar o compartir la factura (la copia de Drive pasa por la clave de la app: no hay links públicos)
+function facPdf(fid){const f=facD().lista.find(x=>x.fid===fid)||{};toast("Trayendo la factura…","",0);
+ run("pdfFactura",fid).then(p=>{if(!p||p.falta){toast("Esa factura todavía no está copiada en Drive.","err",4000);return}$("toast").hidden=true;
+  const bin=atob(p.base64),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
+  const mime=p.mime||"application/pdf",nom=/\.\w{3,4}$/.test(p.nombre||"")?p.nombre:(p.nombre||"factura")+".pdf",blob=new Blob([u8],{type:mime}),url=URL.createObjectURL(blob);
+  let file=null;try{file=new File([blob],nom,{type:mime})}catch(e){}
+  const share=file&&navigator.canShare&&navigator.canShare({files:[file]});
+  const d=document.createElement("div");d.id="facver";d.innerHTML=`<div><h3>🧾 ${esc(f.emisor||"Factura")} · ${esc(f.tipo||"")} ${esc(f.nro||"")}</h3><p class="mut">${esc(nom)}</p>
+   <nav><a class="btn pri" href="${url}" target="_blank" rel="noopener">Abrir</a><a class="btn" href="${url}" download="${esc(nom)}">⬇ Descargar</a>${share?'<button type="button" class="btn" id="facshare">Compartir…</button>':""}<button type="button" class="btn lnk" id="facverx">Cerrar</button></nav>
+   ${share?"":'<p class="mut">Para mandarla por WhatsApp o mail, descargala y adjuntala.</p>'}</div>`;
+  document.body.appendChild(d);const cerrar=()=>{d.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)};
+  d.addEventListener("click",e=>{if(e.target===d||e.target.id==="facverx")cerrar();else if(e.target.id==="facshare")navigator.share({files:[file],title:nom}).catch(()=>{})})}).catch(facErr)}
+// En la reparación: qué facturas tiene
+function facDeRep(id){const L=facD().lista.filter(f=>f.estado==="conf"&&f.reps.some(x=>x.id===id));if(!L.length)return "";
+ const tot=L.reduce((s,f)=>{const x=f.reps.find(y=>y.id===id);return s+(x.monto||(f.reps.length===1?f.total:0))},0);
+ const G={};L.forEach(f=>{const q=facCuotaN(f.cuota);if(q){const k=(f.cuit||f.emisor)+"|"+q.n;(G[k]=G[k]||{emisor:f.emisor,n:q.n,F:[]}).F.push(f)}});
+ const grupos=Object.values(G).map(g=>{const tiene=new Set(g.F.map(f=>facCuotaN(f.cuota).i)),suma=g.F.reduce((s,f)=>{const x=f.reps.find(y=>y.id===id);return s+(x.monto||f.total)},0),faltan=[...Array(g.n).keys()].map(i=>i+1).filter(i=>!tiene.has(i));
+  return `<div class="faccuotas"><b>Cuotas de ${esc(g.emisor)}</b>: ${[...Array(g.n).keys()].map(i=>tiene.has(i+1)?`<span class="ok">${i+1} ✓</span>`:`<span class="no">${i+1} falta</span>`).join(" ")} · facturado ${esc(money(suma))}${faltan.length?"":" · completas"}</div>`}).join("");
+ return `<div class="facrep"><span class="pq">🧾 Facturas</span>${grupos}${L.slice().sort((a,b)=>String(a.emisor).localeCompare(String(b.emisor))||((facCuotaN(a.cuota)||{}).i||0)-((facCuotaN(b.cuota)||{}).i||0)).map(f=>{const x=f.reps.find(y=>y.id===id);return `<div class="facrl"><div>${esc(f.tipo)} ${esc(f.nro)} · <b>${esc(money(x.monto||f.total))}</b>${x.monto?` <span class="mut">(de ${esc(money(f.total))}, compartida)</span>`:f.reps.length>1?` <span class="mut">(compartida con ${esc(f.reps.filter(y=>y.id!==id).map(y=>y.id).join(", "))})</span>`:""} · ${esc(dmy(f.fecha).slice(0,5))}${f.cuota?" · cuota "+esc(f.cuota):""}<br><span class="mut">Gremio: <b>${esc(f.gremio||"?")}</b> · Facturó: <b>${esc(f.emisor)}</b> · confirmó ${esc(f.por)} ${esc(dmy(f.cuando).slice(0,5))}</span></div>${facPdfBtn(f)}</div>`}).join("")}${L.length>1&&tot?`<div class="mut">Total facturado a esta reparación: <b>${esc(money(tot))}</b></div>`:""}</div>`}
+{const _sr=showResumen;showResumen=function(){_sr.apply(this,arguments);if(cur&&$("resumen")&&!$("resumen").hidden){const h=facDeRep(cur.id);if(h)$("resumen").insertAdjacentHTML("beforeend",h)}};
+ const _vr=verRep;verRep=function(id){_vr.apply(this,arguments);const h=facDeRep(id);if(h)$("repovb").insertAdjacentHTML("beforeend",h)};
+ const _rd=render;render=function(){if(tipoF==="fac"){$("stats").hidden=true;$("lst").hidden=true;$("kpis").hidden=true;$("flow").hidden=true;$("facs").hidden=false;facDraw();return}$("facs").hidden=true;_rd.apply(this,arguments);facBadge()};}
+document.addEventListener("click",e=>{const k=e.target.closest&&e.target.closest("[data-pdf]");if(k&&(k.closest("#resumen")||k.closest("#repovb"))){e.preventDefault();e.stopPropagation();facPdf(k.dataset.pdf)}},true);
+$("facs").addEventListener("click",e=>{const t=e.target,d=t.dataset||{};let k;
+ if(t.closest("summary")){const x=t.closest("details");setTimeout(()=>{FACU[x.dataset.fd]=x.open},0);return}
+ if((k=t.closest("[data-ver]"))){verRep(k.dataset.ver);return}
+ if((k=t.closest("[data-fadd]"))){FACU.abiertas[k.dataset.fadd].reps[k.dataset.id]="";delete FACU.buscar[k.dataset.fadd];facDraw();return}
+ if((k=t.closest("[data-pdf]"))){facPdf(k.dataset.pdf);return}
+ if(d.fok)facConfirmar(d.fok);
+ else if(d.fbus){if(FACU.buscar[d.fbus]===undefined)FACU.buscar[d.fbus]="";else delete FACU.buscar[d.fbus];facDraw();const i=document.querySelector(`[data-fb="${CSS.escape(d.fbus)}"]`);if(i)i.focus()}
+ else if(d.fno){FACU.nuevo[d.fno]=1;facDraw()}
+ else if(d.fnocan){delete FACU.nuevo[d.fnocan];facDraw()}
+ else if(d.fno1)facDescartar(d.fno1,false);
+ else if(d.fnoserv)facDescartar(d.fnoserv,true);
+ else if(d.fdes){const L=facD().lista,i=L.findIndex(x=>x.fid===d.fdes);L.push(L.splice(i,1)[0]);toast("Queda pendiente para después.","",2000);facDraw()}
+ else if(d.fvolver)facVolver(d.fvolver);
+ else if(t.id==="facconn")facConectar();
+ else if(t.id==="facperm")facPermiso();
+ else if(t.id==="facrev")facLeer(true)});
+$("facs").addEventListener("change",e=>{const t=e.target;
+ if(t.id==="fachora"&&/^\d{2}:\d{2}$/.test(t.value)){try{localStorage.setItem("fac_hora",t.value);localStorage.setItem("fac_ultima_lectura",String(Date.now()))}catch(x){}toast("Listo: la carpeta se va a leer todos los días a las "+esc(t.value)+".","ok",3000);return}
+ if(t.dataset.fc){const s=FACU.abiertas[t.dataset.fc].reps;if(t.checked)s[t.value]="";else delete s[t.value];facDraw()}
+ else if(t.dataset.fg){FACU.abiertas[t.dataset.fg].grem=t.value}});
+$("facs").addEventListener("input",e=>{const t=e.target;if(t.dataset.fqi)FACU.abiertas[t.dataset.fqi].ci=t.value.replace(/\D/g,"");else if(t.dataset.fqn)FACU.abiertas[t.dataset.fqn].cn=t.value.replace(/\D/g,"")});
+$("facs").addEventListener("input",e=>{const t=e.target;
+ if(t.dataset.fm){FACU.abiertas[t.dataset.fm].reps[t.dataset.id]=t.value}
+ else if(t.dataset.fb!==undefined){FACU.buscar[t.dataset.fb]=t.value;const p=t.selectionStart;facDraw();const i=document.querySelector(`[data-fb="${CSS.escape(t.dataset.fb)}"]`);if(i){i.focus();i.setSelectionRange(p,p)}}});
+
+/* --- Lector de la carpeta (solo en la PC donde se conectó) --- */
+const facIDB=(modo,v)=>new Promise((ok,ko)=>{const rq=indexedDB.open("rep_facturas",1);rq.onupgradeneeded=()=>rq.result.createObjectStore("h");rq.onerror=()=>ko(rq.error);
+ rq.onsuccess=()=>{try{const tx=rq.result.transaction("h",modo==="get"?"readonly":"readwrite"),st=tx.objectStore("h");const r=modo==="get"?st.get("carpeta"):modo==="del"?st.delete("carpeta"):st.put(v,"carpeta");r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error)}catch(e){ko(e)}}});
+let facDir=null;
+async function facConectar(){try{
+  let pc="";try{pc=localStorage.getItem("fac_pc")||""}catch(e){}
+  pc=prompt("¿Cómo se llama esta PC? (se muestra en la pestaña Facturas)",pc||"Orquestadora");if(pc===null)return;
+  const dias=prompt("La primera vez, ¿de cuántos días para atrás leo las facturas? (después lee solo las nuevas)","60");if(dias===null)return;
+  facDir=await window.showDirectoryPicker({id:"facturas",mode:"read"});
+  try{await facIDB("put",facDir)}catch(e){toast("Ojo: este navegador no recuerda la carpeta; la vas a tener que conectar cada vez.","err",5000)}try{localStorage.setItem("fac_pc",pc.trim()||"PC de la oficina");localStorage.setItem("fac_desde",String(Date.now()-(Math.max(1,+dias||60))*864e5))}catch(e){}
+  FACU.lector="ok";facLeer(true)}catch(e){if(e&&e.name!=="AbortError")facErr(e)}}
+async function facPermiso(){try{if(!facDir)facDir=await facIDB("get");if(facDir&&(await facDir.requestPermission({mode:"read"}))==="granted"){FACU.lector="ok";facLeer(true)}}catch(e){facErr(e)}}
+async function facIniciar(){if(!facPuedeLeer())return;try{facDir=await facIDB("get")}catch(e){facDir=null}if(!facDir)return;
+ const p=await facDir.queryPermission({mode:"read"}).catch(()=>"prompt");FACU.lector=p==="granted"?"ok":"permiso";if(tipoF==="fac")facDraw();
+ if(p==="granted"){setTimeout(facAuto,8000);setInterval(facAuto,60000)}}
+// Lectura automática: una vez por día, a la hora de cierre (17:00 si no se cambió). Si a esa hora la app estaba cerrada,
+// lee lo pendiente apenas se abre en esta PC. "Revisar ahora" se puede usar cuando quieran y no saltea la del cierre.
+const facHora=()=>{let h="15:00";try{h=localStorage.getItem("fac_hora")||h}catch(e){}return /^\d{2}:\d{2}$/.test(h)?h:"15:00"};
+function facUltimoCierre(){const [h,m]=facHora().split(":").map(Number),d=new Date();d.setHours(h,m,0,0);if(Date.now()<d.getTime())d.setDate(d.getDate()-1);return d.getTime()}
+function facAuto(){if(FACU.lector!=="ok"||facOcupado)return;let u=0;try{u=+localStorage.getItem("fac_ultima_lectura")||0}catch(e){}if(u<facUltimoCierre())facLeer(false)}
+let pdfjsP=null;
+const facPdfjs=()=>pdfjsP||(pdfjsP=import(PDFJS+"pdf.min.mjs").then(m=>{m.GlobalWorkerOptions.workerSrc=PDFJS+"pdf.worker.min.mjs";return m}));
+async function facTexto(buf){const pdfjs=await facPdfjs();const doc=await pdfjs.getDocument({data:new Uint8Array(buf.slice(0)),isEvalSupported:false}).promise;const out=[];
+ for(let p=1;p<=Math.min(doc.numPages,3);p++){const pg=await doc.getPage(p),tc=await pg.getTextContent(),L={};
+  tc.items.forEach(it=>{if(!it.str.trim())return;const y=Math.round(it.transform[5]/3)*3;(L[y]=L[y]||[]).push([it.transform[4],it.str])});
+  Object.keys(L).map(Number).sort((a,b)=>b-a).forEach(y=>out.push(L[y].sort((a,b)=>a[0]-b[0]).map(x=>x[1]).join(" ").replace(/\s+/g," ").trim()))}
+ doc.destroy();return out.join("\n")}
+async function facArchivos(dir,pre,prof,out){for await(const [n,h] of dir.entries()){if(h.kind==="directory"){if(prof<2)await facArchivos(h,pre+n+"/",prof+1,out)}else if(/\.(pdf|jpe?g|png)$/i.test(n))out.push({ruta:pre+n,h})}return out}
+const facB64=buf=>{const u=new Uint8Array(buf);let s="";for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)};
+let facOcupado=false;
+async function facLeer(aMano){if(facOcupado||!facDir||!me&&!aMano)return;if(!me){pedirMe();return}facOcupado=true;
+ const msg=t=>{FACU.lectorMsg=t;if(tipoF==="fac")facDraw()};FACU.lector="leyendo";
+ try{
+  if((await facDir.queryPermission({mode:"read"}))!=="granted"){FACU.lector="permiso";msg("");return}
+  msg("Buscando facturas nuevas…");
+  const ya=await run("facturasLeidas"),A=new Set(ya.archivos||[]),sinPdf=new Set(ya.sinPdf||[]);
+  let desde=0;try{desde=+localStorage.getItem("fac_desde")||0}catch(e){}
+  const todos=await facArchivos(facDir,"",0,[]),pend=[];
+  for(const x of todos){const nom=x.ruta.split("/").pop();if(A.has(nom)&&!sinPdf.has(nom))continue;const file=await x.h.getFile();if(file.lastModified<desde&&!sinPdf.has(nom))continue;pend.push({nom,file})}
+  let lote=[],n=0,res={nuevas:0,servicios:0};
+  const mandar=async()=>{if(!lote.length)return;const r=await run("registrarFacturas",lote,me,localStorage.getItem("fac_pc")||"");res.nuevas+=r.nuevas;res.servicios+=r.servicios;lote=[]};
+  for(const x of pend){n++;msg(`Leyendo ${n} de ${pend.length}: ${x.nom}`);
+   const buf=await x.file.arrayBuffer(),esImg=/\.(jpe?g|png)$/i.test(x.nom);let txt="";
+   if(!esImg){try{txt=await facTexto(buf)}catch(e){txt=""}}
+   const f=facLeerTexto(txt,x.nom,facD().cuits);f.mime=esImg?(/png$/i.test(x.nom)?"image/png":"image/jpeg"):"application/pdf";
+   if(!f.servicio&&buf.byteLength<9e6)f.pdf=facB64(buf);
+   lote.push(f);if(lote.length>=4)await mandar()}
+  await mandar();await run("facturasRevisadas",me,localStorage.getItem("fac_pc")||"",pend.length);
+  try{localStorage.setItem("fac_ultima_lectura",String(Date.now()))}catch(e){}
+  FACU.lector="ok";msg(pend.length?`Listo: ${res.nuevas} para confirmar y ${res.servicios} servicios descartados.`:"No hay facturas nuevas.");
+  if(pend.length||aMano)refrescar()}
+ catch(e){FACU.lector="ok";msg("No pude leer la carpeta: "+(e&&e.message||e))}
+ finally{facOcupado=false;if(tipoF==="fac")facDraw()}}
+// Saca los datos de la factura. El nombre del archivo lo pone el programa que las descarga:
+// "consorcio - proveedor - CUIT emisor - tipo y número - nombre original". Es el dato principal; el texto del PDF lo completa y controla.
+function facLeerTexto(txt,archivo,CONS){
+ const num=s=>{s=String(s).replace(/\$|\s/g,"");if(/,\d{1,2}$/.test(s))s=s.replace(/\./g,"").replace(",",".");else s=s.replace(/,/g,"");return Number(s)||0};
+ const T=String(txt||"").split(/\n(?:DUPLICADO|TRIPLICADO)\n/)[0],L=T.split("\n"),n=facN(T);
+ const fn=archivo.replace(/\.\w+$/,"").split(/\s+-\s+|_-_/),fCons=(fn[0]||"").trim(),fCuit=soloN(fn[2]),fTN=String(fn[3]||"").toUpperCase();
+ const f={archivo,emisor:"",cuit:"",tipo:"",nro:"",fecha:"",total:0,cons:"",desc:"",deptos:[],cuota:"",servicio:false,motivo:""};
+ const cuits=[...T.matchAll(/CUIT:?\s*(\d{2}-?\d{8}-?\d)/g)].map(m=>m[1].replace(/-/g,""));
+ f.cuit=fCuit.length===11?fCuit:(cuits[0]||"");
+ let m=T.match(/Razón Social:\s*(.+?)\s+Fecha de Emisi[oó]n/)||T.match(/Razón Social:\s*([^\n]+?)\s*(?:Fecha|$)/m);if(m)f.emisor=m[1].trim();
+ if(!f.emisor){m=T.match(/^(?:ORIGINAL\n)?[ABCM]\n(.+?) FACTURA$/m);if(m)f.emisor=m[1].trim()}
+ if(!f.emisor&&/flow/i.test(T+archivo))f.emisor="Flow";
+ if(!f.emisor&&/factura de gas|camuzzi/i.test(T))f.emisor="Camuzzi Gas";
+ if(!f.emisor)f.emisor=(fn[4]||fn[1]||"").trim();
+ m=fTN.match(/^F?([ABCM])\s*-?\s*(\d{4,5})\s*-\s*(\d{6,8})/);
+ if(m){f.tipo="Factura "+m[1];f.nro=m[2]+"-"+m[3]}else{m=T.match(/^([ABCM])$/m);const pv=T.match(/(\d{4,5})\s+(\d{8})/);if(m)f.tipo="Factura "+m[1];if(pv)f.nro=pv[1]+"-"+pv[2]}
+ m=T.match(/Fecha de Emisi[oó]n:\s*(\d{2})\/(\d{2})\/(\d{4})/)||T.match(/^(\d{2})\/(\d{2})\/(\d{2,4})$/m);if(m)f.fecha=(m[3].length===2?"20"+m[3]:m[3])+"-"+m[2]+"-"+m[1];
+ m=T.match(/Importe Total:\s*\$?\s*([\d.,]+)/)||T.match(/TOTAL A PAGAR:?\s*\n?\$\s*([\d.,]+)/)||T.match(/TOTAL\n[\d.,]+\s+[\d.,]+\s+([\d.,]+)/);if(m)f.total=num(m[1]);
+ const i0=L.findIndex(x=>/Producto \/ Servicio|Descripci[oó]n P\. Unit/.test(x)),i1=L.findIndex((x,i)=>i>i0&&/^Subtotal|^FIRMA:|^Importe Otros/.test(x));
+ if(i0>=0)f.desc=L.slice(i0+1,i1>0?i1:i0+12).map(x=>{const k=x.match(/^\S+\s+\d+,\d+\s+(.*?)\s+[\d.,]+\s+[\d.,]+$/);if(k)return k[1];return x.replace(/\s\d+,\d{2}\s(unidades|otras|kg|metros|horas)?.*$/i,"").replace(/^[.\s]+/,"")}).join(" ").replace(/\s+/g," ").trim().slice(0,600);
+ // consorcio: por el código del nombre del archivo; si no, por el CUIT del receptor
+ const rc=(T.match(/Apellido y Nombre \/ Razón Social:[^\n]*\nCUIT:\s*(\d{11})/)||[])[1]||cuits.find(c=>c!==f.cuit&&CONS.some(x=>x.cuit===c))||"";
+ const porCuit=(CONS.find(x=>x.cuit&&x.cuit===rc)||{}).cod||"";
+ f.cons=/^\d{2,4}$/.test(fCons)?fCons:porCuit;
+ const D0=new Set();for(const x of (f.desc+" ").matchAll(/\b(?:dto|dpto|depto|departamento|unidad|uf|u\.f)\.?\s*(\d{1,2})\s*[°º]?\s*([a-h])?\b/gi))D0.add(x[1]+(x[2]||"").toUpperCase());
+ for(const x of f.desc.matchAll(/\b(\d{1,2})\s*[°º]\s*([a-h])\b/gi))D0.add(x[1]+x[2].toUpperCase());f.deptos=[...D0];
+ m=f.desc.match(/cuota\s*(\d+)\s*(?:de|\/)\s*(\d+)/i);if(m)f.cuota=+m[1]+" de "+ +m[2];
+ const sv=[[/resumen de servicios|internet \d+ ?mb|\bflow\b|telecentro|personal fibra|movistar|claro/i,"Servicio de internet / cable / teléfono"],[/factura de gas|consumo de gas|camuzzi/i,"Servicio de gas"],[/energ[ií]a el[eé]ctrica|\bkwh\b|edea\b/i,"Servicio de luz"],[/obras sanitarias|\bosse\b/i,"Servicio de agua"],[/abono mensual/i,"Abono mensual"]];
+ for(const [re,mo] of sv)if(re.test(T+" "+archivo)){f.servicio=true;f.motivo=mo;break}
+ if(!f.servicio&&/lavandina|limpiador|bolsas (de )?resid|bolsas .*negra|escoba|rejilla|trapo piso|desodorante|perfumina/i.test(f.desc)){f.servicio=true;f.motivo="Compra de artículos de limpieza"}
+ if(!txt&&!f.servicio)f.desc="";
+ f.clave=f.cuit&&f.nro?[f.cuit,f.tipo.slice(-1),f.nro].join("|"):archivo;
+ return f}
+const soloN=v=>String(v||"").replace(/\D/g,"");
+facIniciar();
+
+
+/* ===== Actualización sola =====
+   Cuando se sube una versión nueva a GitHub, la app la detecta (revisa cada 30 minutos) y se recarga sola en cuanto nadie la está usando:
+   sin formularios ni ventanas abiertas, sin nada guardándose, subiéndose ni leyéndose, y sin que nadie toque nada hace 3 minutos.
+   La carpeta conectada y la hora de lectura quedan guardadas en la PC, así que siguen igual después de recargar. */
+{let enVuelo=0,ultimaAccion=Date.now(),hayNueva=false;
+ const _fetch=window.fetch.bind(window);window.fetch=(...a)=>{enVuelo++;return _fetch(...a).finally(()=>{enVuelo--})};
+ ["pointerdown","keydown","input","wheel","touchstart"].forEach(ev=>addEventListener(ev,()=>{ultimaAccion=Date.now()},true));
+ if("serviceWorker" in navigator){const habia=!!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener("controllerchange",()=>{if(habia)hayNueva=true});
+  const revisar=()=>navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{});
+  setInterval(revisar,30*60000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)revisar()})}
+ const libre=()=>enVuelo===0&&!ocupado&&!cola.length&&!facOcupado&&Date.now()-ultimaAccion>3*60000&&
+   !document.querySelector(".ov.on")&&$("inf").hidden&&!$("facver")&&!$("mebox")&&!$("clavebox")&&!document.querySelector("#facs .facbus input, #facs .facmonto:focus");
+ setInterval(()=>{if(hayNueva&&libre())location.reload()},30000);}
 
 refrescar();
 if(!me)pedirMe();
