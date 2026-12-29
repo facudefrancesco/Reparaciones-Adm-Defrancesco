@@ -795,7 +795,8 @@ const enEspera=r=>r.comp&&isOpen(r)&&r.comp>today();
 const isStale=r=>isOpen(r)&&!enEspera(r)&&!["Suspendida","Postergada"].includes(r.est)&&daysSince(r.mod)>=7;
 // En la PC de la orquestadora se puede elegir el usuario ORQUESTADORA: lo que lee sola la carpeta queda a su nombre.
 // Si con ORQUESTADORA elegida alguien guarda algo (confirmar una factura, anotar, cargar…), la app pregunta qué operador es.
-const ORQ="ORQUESTADORA",esOrq=()=>{try{return !!localStorage.getItem("fac_pc")}catch(e){return false}};
+// ORQUESTADORA se ofrece en todas las computadoras (Chrome o Edge, que pueden leer carpetas) y en la PC que ya tiene la carpeta conectada; no en celulares.
+const ORQ="ORQUESTADORA",esOrq=()=>{try{if(localStorage.getItem("fac_pc"))return true}catch(e){}return typeof window.showDirectoryPicker==="function"};
 const SOLO_LEER=["obtenerDatos","miniaturas","buscarAlta","facturasLeidas","facturasRevisadas","pdfFactura","redactarInforme","leerActa"];
 let orqTemp={op:"",hasta:0};
 function quienDeVerdad(){if(orqTemp.op&&Date.now()<orqTemp.hasta)return Promise.resolve(orqTemp.op);
