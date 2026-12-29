@@ -72,6 +72,70 @@
 #clavebox input{min-height:48px;font-size:18px;text-align:center;letter-spacing:.08em;border-radius:12px;border:1px solid #3a4f9a;background:#1a3376;color:#fff}
 #clavebox small{min-height:1.2em;color:#ffb39c;font-weight:600}
 #clavebox button{min-height:48px;border-radius:12px;border:0;background:#a7e7f4;color:#1e224d;font-weight:700;font-size:16px}
+
+.plan .wrap{max-width:1180px}
+.pltabs{display:flex;gap:6px;margin:4px 0 12px;flex-wrap:wrap}.pltabs button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font:inherit;font-weight:600;cursor:pointer}.pltabs button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.plk{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:10px}.plk div{background:var(--soft);border-radius:12px;padding:10px}.plk b{display:block;font-size:22px}.plk span{font-size:12.5px;color:var(--mut)}
+.plbar{display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap}.plbar input{flex:1;min-width:180px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:var(--card);color:var(--ink)}
+.plsem{font-size:12.5px;font-weight:700;color:var(--mut);margin:12px 0 4px;text-transform:uppercase;letter-spacing:.03em}
+.plas{display:grid;grid-template-columns:86px 1fr auto;gap:10px;align-items:center;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:9px 12px;margin:0 0 6px;font:inherit;cursor:pointer}
+.plas:hover{border-color:var(--acc)}.plas.hecha{opacity:.7}.plas.hoy{border:2px solid var(--warn)}
+.plas small{display:block;color:var(--mut);font-size:12.5px}.pld b{font-size:14.5px}.pln{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.pln i,.plt .pldec button{font-style:normal}.pln i{font-size:12px;border-radius:999px;padding:2px 8px;background:var(--soft)}
+.pln .pt{background:rgba(240,160,32,.18)}.pln .ap,.ap{color:#27500a}.pln .ap{background:#eaf3de}.pln .po{background:#e8e6f5}
+.plhead h3{margin:4px 0 0;font-size:20px}.plhead p{margin:2px 0 8px}
+.plfecha{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:10px}.plfecha label{display:flex;flex-direction:column;font-size:12.5px;color:var(--mut);gap:2px}.plfecha label.chk{flex-direction:row;align-items:center;gap:6px;font-size:14px;color:var(--ink)}
+.plfecha input,.plap select,.plap input,.plform input,.plform textarea,.plnota{padding:8px 10px;border:1px solid var(--line);border-radius:9px;font:inherit;background:var(--card);color:var(--ink)}
+.plnuevo{width:100%;padding:12px;font-size:15.5px;margin:4px 0 10px}
+.plform{background:var(--soft);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;margin:0 0 12px}.plform label{display:flex;flex-direction:column;gap:3px;font-size:12.5px;color:var(--mut)}.plformb{display:flex;gap:8px;flex-wrap:wrap}
+.plerr{color:var(--hot);margin:0;font-size:13px}
+.plsug{border:1px dashed var(--acc);border-radius:12px;padding:10px 12px;margin:0 0 12px}.plsug>div{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:6px}.plsug small{display:block;color:var(--mut)}
+.plt{border:1px solid var(--line);border-left:5px solid var(--warn);border-radius:12px;padding:10px 12px;margin:0 0 10px;background:var(--card);display:flex;flex-direction:column;gap:8px}
+.plt.ap{border-left-color:#3b8a1e}.plt.po{border-left-color:#8a80c4}.plt.re{border-left-color:#aaa;opacity:.75}
+.plth{display:flex;justify-content:space-between;gap:8px}.plth b{font-size:15.5px}.plth small{display:block;font-size:13px}
+.plpres{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px}
+.pldec{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.pldec button{padding:11px 6px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.pldec button.ap[aria-pressed=true]{background:#3b8a1e;color:#fff;border-color:#3b8a1e}.pldec button.po[aria-pressed=true]{background:#6c63b0;color:#fff;border-color:#6c63b0}.pldec button.re[aria-pressed=true]{background:#777;color:#fff;border-color:#777}
+.plap{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:var(--soft);border-radius:10px;padding:10px}.plap label{display:flex;flex-direction:column;font-size:12.5px;color:var(--mut);gap:3px}.plap>p,.plap>ol,.plap>button,.plap>.plsig{grid-column:1/-1;margin:0}
+.plsig{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:12.5px;color:var(--mut)}.plsig button{padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}.plsig button[aria-pressed=true]{background:var(--navy);color:#fff}
+.plpasos{list-style:none;padding:0;display:flex;flex-direction:column;gap:4px;font-size:13.5px}.plpasos li span{display:inline-block;width:18px;font-weight:700}.plpasos li.ok{color:#27500a}.plpasos li.atr{color:var(--hot)}.plpasos li.prox{font-weight:600}.plpasos li.ok b{text-decoration:line-through;font-weight:500}
+.atr{color:var(--hot)}.sm{font-size:13px}.btn.sm{padding:5px 10px;font-size:13px}
+.plwarn{background:rgba(240,160,32,.14);border-radius:10px;padding:8px 12px;font-size:13.5px;margin:0 0 10px}.plwarn ul{margin:4px 0 0;padding-left:18px}
+.plnota{width:100%;font-size:13.5px}
+.plcb{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.plct{overflow:auto;margin-bottom:6px}.plct table,.plcal table{border-collapse:collapse;width:100%;font-size:13.5px}.plct th,.plct td{border:1px solid var(--line);padding:7px 9px;vertical-align:top;text-align:left}.plct tr>th:first-child{background:var(--soft);white-space:nowrap}.plct td.falta{color:var(--hot);font-weight:700;background:rgba(228,87,46,.07)}.plct th .btn{display:block;padding:0;margin-top:2px}.plct small{color:var(--mut)}
+.plcal{overflow:auto}.plcal th,.plcal td{border:1px solid var(--line);padding:4px;vertical-align:top;min-width:84px}.plcal tr>th:first-child{text-align:left;min-width:150px;font-size:12.5px;position:sticky;left:0;background:var(--card)}.plcal th small{display:block;font-weight:400;color:var(--mut)}.plcal .inv{background:rgba(120,150,200,.10)}
+.plob{display:block;width:100%;text-align:left;border:0;border-radius:6px;background:#3b8a1e;color:#fff;font:inherit;font-size:12px;padding:3px 6px;margin-bottom:3px;cursor:pointer}.plob small{display:block;opacity:.85;font-size:11px}.plob.frio{background:#b5542f}.plob.ya{background:#5a6382;cursor:default}
+.plpa{display:block;font-size:11px;color:var(--mut);background:var(--soft);border-radius:5px;padding:2px 5px;margin-bottom:3px}.plpa.atr{color:var(--hot)}
+@media(max-width:700px){.plk{grid-template-columns:repeat(3,1fr)}.plk div:nth-child(n+4){display:none}.plas{grid-template-columns:62px 1fr}.pln{grid-column:1/-1;justify-content:flex-start}.plap{grid-template-columns:1fr 1fr}.plap label:nth-child(3){grid-column:1/-1}}
+.pllink{display:block;border:0;background:none;padding:0;margin-top:2px;color:var(--acc);font:inherit;font-size:12.5px;font-weight:500;text-decoration:underline;cursor:pointer}
+.pllink.inl{display:inline;margin:0}
+.pladd{background:var(--soft);border-radius:14px;padding:10px;margin:6px 0 12px}.pladdr{display:flex;gap:8px}.pladdr input{flex:1;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:16px;background:var(--card);color:var(--ink)}.pladdr .btn{padding:0 18px;font-size:15.5px}
+.plchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.plchips button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 12px;font:inherit;font-size:13.5px;cursor:pointer}.plchips button:active{background:var(--sel)}
+.plres{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;border:1px dashed var(--line);background:none;color:var(--mut);border-radius:10px;padding:8px 10px;font:inherit;font-size:13.5px;cursor:pointer}
+.plap .full{grid-column:1/-1;margin:0}
+details.plsug summary{cursor:pointer;font-weight:600;font-size:14px}
+.plfin{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin:14px 0 6px}.plfin .btn{padding:11px 16px}
+.plhacer{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}.plhacer>div{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;border:1px solid var(--line);border-left:5px solid var(--warn);border-radius:10px;padding:8px 12px}.plhacer span{font-size:13.5px;color:var(--mut)}.plquien{margin-left:auto;font-weight:700;color:var(--ink)!important}
+.plpre{white-space:pre-wrap;font:inherit;font-size:14px;background:var(--soft);border-radius:12px;padding:12px;margin:0}
+.plgr{border:1px solid var(--line);border-radius:12px;margin:10px 0;overflow:hidden}.plgrh{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--soft);padding:8px 12px}.plgrh .btn{margin-left:auto}
+.plpr{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:8px 12px;border-top:1px solid var(--line)}.plpr span{display:block;font-size:14px}.plpr small{display:block;font-size:12.5px}.plpr.listo{background:rgba(59,138,30,.06)}.plprb{display:flex;gap:8px;align-items:center}.plprb input{padding:6px 8px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:14px;background:var(--card);color:var(--ink)}
+.plk:has(div:nth-child(3):last-child){grid-template-columns:repeat(3,1fr)}
+@media(max-width:700px){.plchips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.plchips button{flex:none}.pltabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.pltabs button{flex:none;padding:7px 11px;font-size:14px}}
+.plquien{white-space:nowrap}.plquien .pllink{display:inline;margin:0 4px}
+.plh{margin:2px 0 8px;font-size:20px}
+.plob2{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;border:1px solid var(--line);border-left:5px solid #3b8a1e;border-radius:12px;padding:9px 12px;margin:0 0 8px;background:var(--card)}.plob2 span,.plob2 small{display:block}.plob2 small{font-size:12.5px}
+.plant{align-items:center}.plant span{font-size:12.5px;color:var(--mut);flex:none}.plant button{border-style:dashed}
+#nuevomej{display:none}
+.plload{border:1px solid var(--line);border-radius:14px;padding:12px;margin:6px 0 12px;background:var(--card)}.plload.urge{border:2px solid var(--hot)}.plload h4{margin:0 0 4px}.plload p{margin:4px 0}
+.plurg{color:var(--hot);font-weight:700}.plfalta{font-style:normal;font-size:11.5px;font-weight:700;color:var(--hot);background:rgba(228,87,46,.1);border-radius:6px;padding:1px 6px}
+.pltitin{flex:1;font:inherit;font-weight:700;font-size:15.5px;border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--card);color:var(--ink)}
+.plimp small{display:block}.pln .fc{background:rgba(228,87,46,.14);color:var(--hot);font-weight:700}.plk .urg b{color:var(--hot)}
+#plan .placc{display:flex;gap:8px;margin:10px 0}#plan .placc .btn{flex:1;font-size:.9em;padding:8px 6px;line-height:1.2}
+#plan .plextra{margin:0 0 12px}#plan .plextra label{display:block;margin:6px 0}
+#plan .plxtra{font-size:.7em;background:#fde7c8;color:#8a4b00;border-radius:10px;padding:2px 8px;vertical-align:middle}
+#plan .plvinc{display:block;margin:6px 0}#plan .plvinc select{width:100%}#plan .plvincok{background:#eef5ff;border-radius:8px;padding:6px 8px;margin:6px 0}
+#plan .plexc{margin:4px 0}#plan .plexc summary{cursor:pointer;font-size:.88em;color:var(--mut);list-style:none}#plan .plexc summary::-webkit-details-marker{display:none}#plan .plexc[open] summary{margin-bottom:6px}
 </style>
 
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -297,6 +361,7 @@ h2{font-size:18px;margin:0 0 12px}
 .infpage [contenteditable]{outline:none;border-radius:4px}.infpage [contenteditable]:hover,.infpage [contenteditable]:focus{background:#fff8d6;box-shadow:0 0 0 3px #fff8d6}#infcop{background:#a7e7f4;color:#1e224d;border:0;font-weight:700}#infpeg{background:transparent;color:#a7e7f4;border:1px solid #a7e7f4;font-weight:700}
 .infpeg{max-width:800px;margin:12px auto 0;padding:12px 14px;background:#fff8d6;border:1px solid #f0d77a;border-radius:10px;color:#3d3200;display:grid;gap:6px}.infpeg[hidden]{display:none}.infpeg textarea{width:100%;font:inherit;font-size:14px;border:1px solid #d9c46a;border-radius:8px;padding:8px;background:#fff;color:#1d2340}.infpeg .hint{color:#b91c1c}
 @media print{.infpeg{display:none!important}}
+.regfac{break-before:page;page-break-before:always}.regfimg{display:block;width:100%;max-width:100%;margin:6px 0;border:1px solid #dde;break-inside:avoid}.regfalta{color:#a32d2d;font-weight:600}
 .infpage.revisando{opacity:.55;transition:opacity .2s}.infpage .sug{display:block;color:#b45309;font-size:12px;text-decoration:none}
 @media print{.infpage .sug{display:none}}
 .infpage .fts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.infpage .fts img{width:110px;height:82px;object-fit:cover;border-radius:6px;background:#eef1f7}
@@ -603,7 +668,7 @@ textarea{min-height:70px}
   <div class="who"><label class="mesel" title="Quién está usando la app en este equipo">👤<select id="me" aria-label="Quién sos"><option value="">Elegí quién sos</option></select></label><button class="btn pri" id="nuevo">+ Nueva reparación</button><button class="btn osc" id="nuevomej">+ Mejora</button><button class="btn osc" id="nuevoexp">Reclamo exprés</button></div>
 </div></header>
 
-<section class="kpis" aria-label="Resumen"><div class="wrap"><nav class="tabs" id="tabs" aria-label="Qué ver"><button data-t="hoy" aria-pressed="false">Para hoy</button><button data-t="Reclamo" aria-pressed="true">Reparaciones</button><button data-t="fac" aria-pressed="false">🧾 Facturas</button><button data-t="Mejora" aria-pressed="false">Mejoras</button><button data-t="Exprés" aria-pressed="false">Exprés</button><button data-t="" aria-pressed="false">Todo</button><button data-t="stats" aria-pressed="false">Estadísticas</button></nav></div><div class="wrap kgrid" id="kpis"></div></section>
+<section class="kpis" aria-label="Resumen"><div class="wrap"><nav class="tabs" id="tabs" aria-label="Qué ver"><button data-t="hoy" aria-pressed="false">Para hoy</button><button data-t="Reclamo" aria-pressed="true">Reparaciones</button><button data-t="fac" aria-pressed="false">🧾 Facturas</button><button data-t="plan" aria-pressed="false">Mejoras</button><button data-t="Exprés" aria-pressed="false">Exprés</button><button data-t="" aria-pressed="false">Todo</button><button data-t="stats" aria-pressed="false">Estadísticas</button></nav></div><div class="wrap kgrid" id="kpis"></div></section>
 
 <section class="stats" id="stats" hidden><div class="wrap">
   <h2>Estadísticas</h2>
@@ -612,6 +677,7 @@ textarea{min-height:70px}
 </div></section>
 <section class="flow" id="flow"><div class="wrap"><h2>Dónde está cada trabajo</h2><div class="pipe" id="pipe"></div></div></section>
 
+<section class="plan" id="plan" hidden><div class="wrap"><div id="planbody"></div></div></section>
 <section class="facs" id="facs" hidden><div class="wrap"><div class="lsthead"><h2>Facturas para confirmar</h2></div><div id="facbody"></div></div></section>
 <section class="lst" id="lst"><div class="wrap">
   <div class="lsthead"><h2 id="lsttit">Reparaciones</h2><button type="button" class="btn" id="actabtn" hidden>📄 Cargar desde acta</button><div class="vista" id="hoyq" role="group" aria-label="De quién" hidden><button type="button" data-q="todos">De todos</button><button type="button" data-q="mio">Lo mío</button></div><div class="vista" id="vista" role="group" aria-label="Cómo ver la lista"><button type="button" data-v="c">Compacta</button><button type="button" data-v="d">Detallada</button></div></div>
@@ -900,7 +966,7 @@ function selects(L){
   $("sr").innerHTML=opt("","Todos los rubros")+L.rubros.map(o=>opt(o)).join("");
   r.forEach(f=>f());if(!$("me").value)$("me").value=me;priSync();pickSync();
 }
-const consOpts=()=>((D.listas.consorcios||[]).length?D.listas.consorcios:DEF.consorcios).map(c=>({v:c.v,sub:c.dir,search:[c.v,c.dir].join(" ")}));
+const consOpts=()=>((D.listas.consorcios||[]).length?D.listas.consorcios:DEF.consorcios).filter(c=>!c.baja).map(c=>({v:c.v,sub:c.dir,search:[c.v,c.dir].join(" ")}));
 const gremOpts=()=>(D.listas.gremios||[]).map(g=>({v:g.v,tel:g.tel,sub:[g.rub,g.tel].filter(Boolean).join(" · "),search:[g.v,g.rub].join(" ")}));
 const cCons=combo($("f_cons"),$("h_cons"),consOpts,{strict:true,required:true,onPick:()=>showPagos()});
 const cEGrem=combo($("e_gremio"),$("h_egremio"),gremOpts,{strict:false,onPick:x=>{setTimeout(etaCtrlVis,0);if(x.tel&&!$("e_tel").value)$("e_tel").value=x.tel}});
@@ -1240,6 +1306,7 @@ function showResumen(){nufSync();$("cerrar2").hidden=!(cur&&isOpen(cur)&&!anul(c
   if(espUFs(r)&&E.some(e=>e.para)){const U=espUFs(r),S=U.map(u=>espEstado(r,u)),ok=S.filter(x=>x&&x.fin).length;
     ahora=ok===U.length?`✓ Terminaron los ${U.length} departamentos${isOpen(r)&&!anul(r)?` <button type="button" class="cerrarbtn" data-cerrarya>✓ Cerrar el reclamo</button>`:""}`:`Lo compartido está terminado. Ahora va cada departamento por su lado`;sub=ok===U.length?(isOpen(r)?"Se puede cerrar con un toque: el informe de cada propietario queda con su fecha.":""):U.map((u,i)=>u+": "+(S[i]?S[i].fin?"terminado":S[i].txt:"sin etapa")).join(" · ")}
   else if(espOfrece(r)){const e0=E[E.length-1];ahora=`✓ ${esc(e0.rub||"Etapa")} terminada en ${esc(espUFs(r).map(u=>"el "+u).join(" y "))}`}
+  else if(c){}
   else if(E.length&&E.every(e=>e.estado==="Terminada"))ahora=`Todas las etapas terminadas (${E.length})`;
   else if(E.length)ahora=`${E.length} etapa${E.length>1?"s":""} cargada${E.length>1?"s":""}, ninguna en curso`;
   else if(r.prov){ahora=`Gremio: ${esc(r.prov)}`;sub=(r.deriv?"avisado el "+dmy(r.deriv):"")+(r.provtel?" · "+r.provtel:"")}
@@ -1406,6 +1473,8 @@ async function reabrir(){const f=guardarFondo.fallo;if(!f)return;$("toast").hidd
     cola=f.files||[];showGal();priSync();pickSync();agSync();aviso("No se había guardado. Revisá y tocá Guardar de nuevo.")}
 /* Informe para el propietario: paso a paso en lenguaje simple, para imprimir o guardar como PDF */
 const infOff=new Set();let infTxt={},infSug={},infDesc=null;
+// una factura subida como foto no va al informe del propietario (PDF u otro archivo que no es imagen, o con "factura" en el nombre)
+const esFacturaAdj=a=>(a.mime&&String(a.mime).indexOf("image/")!==0)||/factura|recibo|\bf[ac][-_ ]?[abc]?[-_ ]?\d{4,5}[-_]\d{6,8}/i.test(String(a.nombre||""));
 function infPasos(r){
   const L=novs(r.id).slice().sort((a,b)=>String(a.t).localeCompare(String(b.t))),vistos={},out=[];
   const gremDe=x=>{const m=String(x).match(/derivado a (.+?)(?: \(|$)/i);return m?m[1].trim():""};
@@ -1417,7 +1486,7 @@ function infPasos(r){
     else if(t==="Estado"&&/Cerrada/.test(x))txt="Se dio por terminado el reclamo.";
     else if(t==="Estado"&&/Terminada/.test(x))txt="El gremio terminó el trabajo; quedó a controlar.";
     else if(t==="Visita"&&/coordinó/.test(x))txt=x;
-    else if(t==="Adjunto"){const a=adjDe(e);if(!a||a.cat==="Presupuesto"||String(a.mime).indexOf("video")===0)return;const g=out[out.length-1];if(g&&g.fotos&&g.t.slice(0,10)===e.t.slice(0,10)&&(g.uf||"")===(e.uf||"")){g.fotos.push(a);return}fo=[a]}
+    else if(t==="Adjunto"){const a=adjDe(e);if(!a||a.cat==="Presupuesto"||String(a.mime).indexOf("video")===0||esFacturaAdj(a))return;const g=out[out.length-1];if(g&&g.fotos&&g.t.slice(0,10)===e.t.slice(0,10)&&(g.uf||"")===(e.uf||"")){g.fotos.push(a);return}fo=[a]}
     else return;
     out.push(fo?{t:e.t,k,uf:e.uf,fotos:fo}:{t:e.t,k,uf:e.uf,txt})});
   return out}
@@ -1508,11 +1577,14 @@ function showReg(){const r=regR;if(!r)return;const fotos=$("inffotos").checked,f
   ${E.length?`<h2>Etapas del trabajo</h2><table class="rt"><tr><th>#</th><th>Rubro</th>${r.espejo?"<th>Para</th>":""}<th>Gremio</th><th>Qué tenía que hacer</th><th>Estado</th><th>Inicio</th><th>Fin</th><th>Monto</th></tr>${E.map((e,i)=>`<tr><td>${i+1}</td><td>${esc(e.rub||"")}</td>${r.espejo?`<td>${esc(e.para||"Los dos")}</td>`:""}<td>${esc(e.gremio||"—")}${e.contacto?"<br><small>"+esc(e.contacto)+"</small>":""}</td><td>${esc(e.que||"")}</td><td>${esc(e.estado)}</td><td>${esc(fd(e.inicio||""))}</td><td>${esc(fd(e.fin||""))}</td><td>${e.monto!==""&&e.monto!=null?esc(money(e.monto)):""}</td></tr>`).join("")}</table>`:""}
   ${P.length?`<h2>Planes de pago</h2><table class="rt"><tr><th>Fondo</th><th>Concepto</th><th>Total</th><th>Cuotas</th><th>Desde</th></tr>${P.map(p=>`<tr><td>${esc(p.fondo||"")}</td><td>${esc(p.concepto||"")}</td><td>${esc(money(p.total))}</td><td>${esc(p.cuotas)} de ${esc(money(p.cuota))}</td><td>${esc(p.desde||"")}</td></tr>`).join("")}</table>`:""}
   ${T.length?`<h2>Tareas</h2><table class="rt"><tr><th>Fecha</th><th>Tarea</th><th>Para</th><th>Estado</th></tr>${T.map(t=>`<tr><td class="f">${esc(fd(t.fecha))}${t.hora?" "+esc(t.hora):""}</td><td>${esc(t.texto)}</td><td>${esc(t.para||"")}</td><td>${esc(t.estado)}${t.hecha?" · "+esc(fh(t.hecha)):""}</td></tr>`).join("")}</table>`:""}
+  ${typeof regPresuHtml==="function"?regPresuHtml(r.id):""}
+  ${typeof regFacHtml==="function"?regFacHtml(r.id):""}
   <h2>Todo lo anotado, en orden (${B.length})</h2><table class="rt"><tr><th>Fecha</th><th>Quién</th><th>Tipo</th><th>Qué</th></tr>${B.map(fila).join("")}</table>
   ${A.length?`<h2>Archivos adjuntos (${A.length})</h2><table class="rt"><tr><th>Fecha</th><th>Quién</th><th>Tipo</th><th>Archivo</th></tr>${A.map(a=>`<tr><td class="f">${esc(fh(a.t))}</td><td>${esc(a.op||"")}</td><td>${esc(a.cat||"")}</td><td>${esc(a.nombre||"")}</td></tr>`).join("")}</table>`:""}
+  ${typeof regFacHtml==="function"?regFacAnexo(r.id):""}
   <div class="if">Gestión interna generada desde Seguimiento de reparaciones · Nº ${esc(r.id)}. Contiene nombres y comentarios internos: para el propietario usar 📄 Informe Prop.</div>`;
-  cargarMinis()}
-async function regEsperarFotos(ms){const t0=Date.now();try{await cargarMinis()}catch(e){}
+  cargarMinis();if(typeof regFacCargar==="function")regFacCargar()}
+async function regEsperarFotos(ms){const t0=Date.now();try{await cargarMinis()}catch(e){}if(typeof regFacP!=="undefined"&&regFacP)try{await Promise.race([regFacP,new Promise(r=>setTimeout(r,30000))])}catch(e){}
   while(Date.now()-t0<ms){const I=[...$("infpage").querySelectorAll("img")];if(I.every(i=>i.complete&&i.dataset.ok))break;await new Promise(r=>setTimeout(r,200))}}
 async function regImprimir(){if(!regR)return;const b=$("infprint");b.disabled=true;const tx=b.textContent;b.textContent="Preparando…";
   if($("inffotos").checked)await regEsperarFotos(5000);b.disabled=false;b.textContent=tx;
@@ -1816,7 +1888,7 @@ async function refrescar(){
   }catch(err){$("list").innerHTML=`<div class="empty">No se pudo leer la planilla: ${esc(err&&err.message||err)}</div>`}
 }
 
-{let t="Reclamo";try{t=localStorage.getItem("rep_tab")??"Reclamo"}catch(x){}if(!["hoy","Reclamo","Mejora","Exprés",""].includes(t))t="Reclamo";tipoF=t;$("tabs").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.t===t))}
+{let t="Reclamo";try{t=localStorage.getItem("rep_tab")??"Reclamo"}catch(x){}if(t==="Mejora")t="plan";if(!["hoy","Reclamo","Exprés","","plan"].includes(t))t="Reclamo";tipoF=t;$("tabs").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.t===t))}
 selects(DEF);render();
 const setMe=v=>{me=v;$("me").value=v;$("f_me").value=v;$("comoname").textContent=v;$("f_me").parentElement.classList.toggle("falta",!v);try{localStorage.setItem("rep_me",me)}catch(x){}pickSync();render()};
 $("me").addEventListener("change",e=>setMe(e.target.value));
@@ -1953,7 +2025,7 @@ const facUF=s=>{const o=new Set();facN(s).replace(/(\d{1,2})\s*[°º]?\s*([a-h])
 const facGremDe=r=>[...new Set([r.prov,...etapasDe(r.id).map(e=>e.gremio)].filter(Boolean))];
 const facFact=f=>facD().facturadores.find(x=>(f.cuit&&x.cuit===f.cuit)||(!f.cuit&&facN(x.nombre)===facN(f.emisor)));
 const facPal=s=>new Set(facN(s).split(/[^a-z0-9ñ]+/).filter(w=>w.length>=4&&!["dpto","depto","cambio","reparacion","segun","para","entre","lado","unidades","total","trabajo","trabajos"].includes(w)).map(w=>w.slice(0,5)));
-function facCands(f){const ft=facFact(f),G=ft?ft.gremios.map(facN):[],U=new Set((f.deptos||[]).map(x=>facN(x).replace(/\s/g,""))),P=facPal(f.desc),lim=new Date();lim.setDate(lim.getDate()-150);const L=lim.toISOString().slice(0,10);
+function facCands(f){const ft=facFact(f),G=[...(ft?ft.gremios:[]),f.emisor||""].filter(Boolean).map(facN),U=new Set((f.deptos||[]).map(x=>facN(x).replace(/\s/g,""))),P=facPal(f.desc),lim=new Date();lim.setDate(lim.getDate()-150);const L=lim.toISOString().slice(0,10);
  const cq=facCuotaN(f.cuota),prevC=cq?facD().lista.filter(x=>x.estado==="conf"&&x.fid!==f.fid&&x.cuit===f.cuit&&x.cons===f.cons&&facCuotaN(x.cuota)&&facCuotaN(x.cuota).n===cq.n):[],yaTiene=new Set(prevC.filter(x=>facCuotaN(x.cuota).i===cq.i).flatMap(x=>x.reps.map(y=>y.id))),repC=new Set(prevC.filter(x=>facCuotaN(x.cuota).i<cq.i).flatMap(x=>x.reps.map(y=>y.id)).filter(id=>!yaTiene.has(id)));
  return D.items.filter(r=>!anul(r)&&tipoDe(r)!=="Exprés"&&facCod(r)===f.cons&&(repC.has(r.id)||isOpen(r)||String(r.mod||r.alta||"").slice(0,10)>=L)).map(r=>{let p=0;const why=[];
   if(repC.has(r.id)){p+=10;why.push("ahí se confirmó la cuota "+prevC.filter(x=>facCuotaN(x.cuota).i<cq.i&&x.reps.some(y=>y.id===r.id)).map(x=>facCuotaN(x.cuota).i).sort((a,b)=>a-b).join(", ")+" de "+cq.n)}
@@ -2034,7 +2106,7 @@ function facConfirmar(fid){const f=facD().lista.find(x=>x.fid===fid),sel=FACU.ab
  const g=ft?(facGremDe(r0).find(x=>ft.gremios.includes(x))||ft.gremios[0]):(sel.grem||facGremDe(r0)[0]||"");
  toast("Guardando…","",0);
  const qi=+(sel.ci??(facCuotaN(f.cuota)||{}).i??0),qn=+(sel.cn??(facCuotaN(f.cuota)||{}).n??0),cuota=qi&&qn>1&&qi<=qn?qi+" de "+qn:"";
- run("confirmarFactura",fid,me,reps,g,cuota).then(res=>{delete FACU.abiertas[fid];facListo(res);toast(`✓ Factura asociada a ${esc(ids.join(" y "))}${!ft&&g?`. Desde ahora ${esc(f.emisor)} queda como facturador de ${esc(g)}.`:""}`,"ok",4500)}).catch(facErr)}
+ run("confirmarFactura",fid,me,reps,g,cuota).then(res=>{delete FACU.abiertas[fid];facListo(res);setTimeout(()=>facAvisoCerrada(ids),300);toast(`✓ Factura asociada a ${esc(ids.join(" y "))}${!ft&&g?`. Desde ahora ${esc(f.emisor)} queda como facturador de ${esc(g)}.`:""}`,"ok",4500)}).catch(facErr)}
 function facDescartar(fid,serv){if(!me){pedirMe();return}run("descartarFactura",fid,me,!!serv,"").then(res=>{delete FACU.nuevo[fid];facListo(res);toast(serv?"Listo: es un servicio y las próximas de ese emisor se descartan solas.":"Listo, descarté solo esta factura.","ok",3000)}).catch(facErr)}
 function facVolver(fid){if(!me){pedirMe();return}run("volverFactura",fid,me).then(res=>{delete FACU.abiertas[fid];facListo(res);toast("Volvió a “Para confirmar”.","ok",2500)}).catch(facErr)}
 // Ver, descargar o compartir la factura (la copia de Drive pasa por la clave de la app: no hay links públicos)
@@ -2049,6 +2121,39 @@ function facPdf(fid){const f=facD().lista.find(x=>x.fid===fid)||{};toast("Trayen
    ${share?"":'<p class="mut">Para mandarla por WhatsApp o mail, descargala y adjuntala.</p>'}</div>`;
   document.body.appendChild(d);const cerrar=()=>{d.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)};
   d.addEventListener("click",e=>{if(e.target===d||e.target.id==="facverx")cerrar();else if(e.target.id==="facshare")navigator.share({files:[file],title:nom}).catch(()=>{})})}).catch(facErr)}
+// Gestión interna: cuadro de facturas y la factura completa al final del PDF
+const regFacL=id=>facD().lista.filter(f=>f.estado==="conf"&&(f.reps||[]).some(x=>x.id===id)).sort((a,b)=>String(a.emisor).localeCompare(String(b.emisor))||((facCuotaN(a.cuota)||{}).i||0)-((facCuotaN(b.cuota)||{}).i||0)||String(a.fecha).localeCompare(String(b.fecha)));
+function regFacHtml(id){const L=regFacL(id);if(!L.length)return "";let tot=0,sinRep=0;
+ const filas=L.map(f=>{const x=f.reps.find(y=>y.id===id),otras=f.reps.filter(y=>y.id!==id).map(y=>y.id);let imp,nota="";
+  if(x.monto){imp=+x.monto;tot+=imp;nota=`de ${money(f.total)}, compartida con ${otras.join(", ")}`}
+  else if(otras.length){imp=null;sinRep+=1;nota=`compartida con ${otras.join(", ")}, sin repartir: no se suma al total`}
+  else{imp=+f.total||0;tot+=imp}
+  return `<tr><td class="f">${esc(dmy(f.fecha||""))}</td><td>${esc(f.tipo||"")} ${esc(f.nro||"")}</td><td>${esc(f.emisor||"")}<br><small>Gremio: ${esc(f.gremio||"?")}</small></td><td>${esc(f.cuota||"")}</td><td>${imp!=null?esc(money(imp)):`<small>${esc(money(f.total))} total</small>`}${nota?`<br><small>${esc(nota)}</small>`:""}</td><td>${esc(f.por||"")}${f.cuando?"<br><small>"+esc(dmy(String(f.cuando).slice(0,10)))+"</small>":""}</td></tr>`}).join("");
+ const G={};L.forEach(f=>{const q=facCuotaN(f.cuota);if(q){const k=(f.cuit||f.emisor)+"|"+q.n;(G[k]=G[k]||{emisor:f.emisor,n:q.n,I:new Set()}).I.add(q.i)}});
+ const cuo=Object.values(G).map(g=>{const fal=[...Array(g.n).keys()].map(i=>i+1).filter(i=>!g.I.has(i));return `Cuotas de ${esc(g.emisor)}: ${g.I.size} de ${g.n}${fal.length?" (falta"+(fal.length>1?"n":"")+" la "+fal.join(", ")+")":" · completas"}`}).join("<br>");
+ return `<h2>Facturas (${L.length})</h2><table class="rt"><tr><th>Fecha</th><th>Comprobante</th><th>Facturó</th><th>Cuota</th><th>Importe</th><th>Confirmó</th></tr>${filas}
+  <tr><td colspan="4"><b>Total facturado a esta reparación</b>${sinRep?`<br><small>No incluye ${sinRep} factura${sinRep>1?"s":""} compartida${sinRep>1?"s":""} sin repartir entre las reparaciones.</small>`:""}</td><td colspan="2"><b>${esc(money(tot))}</b></td></tr></table>${cuo?`<p class="rnota">${cuo}</p>`:""}`}
+function regFacAnexo(id){const L=regFacL(id);if(!L.length)return "";
+ return L.map((f,i)=>`<div class="regfac"><h2>Factura ${i+1} de ${L.length}: ${esc(f.tipo||"")} ${esc(f.nro||"")} · ${esc(f.emisor||"")} · ${esc(money(f.total))}</h2><div class="regfacc" data-regfac="${esc(f.fid)}">${REGFAC[f.fid]&&REGFAC[f.fid].html?REGFAC[f.fid].html:'<p class="mut">Trayendo la factura…</p>'}</div></div>`).join("")}
+const REGFAC={};let regFacP=null;
+async function regFacUna(f){const c=REGFAC[f.fid];if(c&&c.html)return c.html;let html;
+ try{const p=await run("pdfFactura",f.fid);
+  if(!p||p.falta||!p.base64)html=`<p class="regfalta">No se pudo traer esta factura: todavía no está copiada en Drive. Se puede ver desde la reparación (🧾 Ver) cuando esté.</p>`;
+  else if(String(p.mime||"").indexOf("image/")===0)html=`<img class="regfimg" src="data:${esc(p.mime)};base64,${p.base64}" alt="Factura">`;
+  else{const lib=await facPdfjs(),bin=atob(p.base64),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
+   const doc=await lib.getDocument({data:u8}).promise,I=[];
+   for(let n=1;n<=Math.min(doc.numPages,10);n++){const pg=await doc.getPage(n),vp=pg.getViewport({scale:2}),cv=document.createElement("canvas");cv.width=vp.width;cv.height=vp.height;
+    await pg.render({canvasContext:cv.getContext("2d"),viewport:vp}).promise;I.push(`<img class="regfimg" src="${cv.toDataURL("image/jpeg",.85)}" alt="Factura, hoja ${n}">`)}
+   html=I.join("")+(doc.numPages>10?`<p class="regfalta">La factura tiene ${doc.numPages} hojas: acá van las primeras 10.</p>`:"")}
+  REGFAC[f.fid]={html};return html}
+ catch(err){return `<p class="regfalta">No se pudo traer esta factura (${esc(String(err&&err.message||err).slice(0,120))}). Volvé a abrir 🗂️ Gestión interna con internet para incluirla.</p>`}}
+function regFacCargar(){const r=regR;if(!r)return;const L=regFacL(r.id);if(!L.length){regFacP=null;return}
+ regFacP=Promise.all(L.map(async f=>{const h=await regFacUna(f);const el=$("infpage").querySelector(`[data-regfac="${CSS.escape(f.fid)}"]`);if(el)el.innerHTML=h}))}
+// al confirmar una factura de una reparación ya cerrada, ofrecer volver a guardar el PDF con la factura adentro
+function facAvisoCerrada(ids){const C=ids.map(id=>D.items.find(x=>x.id===id)).filter(r=>r&&r.est==="Cerrada");if(!C.length)return;
+ const d=document.createElement("div");d.id="facver";d.innerHTML=`<div><h3>🗂️ ${C.length>1?"Estas reparaciones ya estaban cerradas":"La reparación ya estaba cerrada"}</h3><p class="mut" style="word-break:normal">Guardá de nuevo el PDF de Gestión interna, ahora con la factura adentro, en la carpeta de la oficina.</p>
+  <nav>${C.map(r=>`<button type="button" class="btn pri" data-regde="${esc(r.id)}">Guardar PDF de ${esc(r.id)}</button>`).join("")}<button type="button" class="btn lnk" id="facverx">Después</button></nav></div>`;
+ document.body.appendChild(d);d.addEventListener("click",e=>{const b=e.target.closest("[data-regde]");if(b){d.remove();const r=D.items.find(x=>x.id===b.dataset.regde);if(r)regAbrir(r)}else if(e.target===d||e.target.id==="facverx")d.remove()})}
 // En la reparación: qué facturas tiene
 function facDeRep(id){const L=facD().lista.filter(f=>f.estado==="conf"&&f.reps.some(x=>x.id===id));if(!L.length)return "";
  const tot=L.reduce((s,f)=>{const x=f.reps.find(y=>y.id===id);return s+(x.monto||(f.reps.length===1?f.total:0))},0);
@@ -2250,6 +2355,408 @@ facIniciar();
  const libre=()=>enVuelo===0&&!ocupado&&!cola.length&&!facOcupado&&Date.now()-ultimaAccion>3*60000&&
    !document.querySelector(".ov.on")&&$("inf").hidden&&!$("facver")&&!$("mebox")&&!$("clavebox")&&!document.querySelector("#facs .facbus input, #facs .facmonto:focus");
  setInterval(()=>{if(hayNueva&&libre())location.reload()},30000);}
+
+// ===== Asambleas y plan anual de mejoras =====
+const PLAN={vista:"agenda",cons:"",tid:"",pega:false,nuevo:false,mano:null,filtro:""};
+const MESES=["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"];
+const MESES_L=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const planD=()=>D.plan||(D.plan={anio:2027,asambleas:[],temas:[]});
+const planCons=()=>((D.listas.consorcios||[]).length?D.listas.consorcios:DEF.consorcios);
+const planConsDe=v=>planCons().find(c=>c.v===v)||{v,nom:v,cod:""};
+const planTemas=cons=>planD().temas.filter(t=>t.cons===cons&&(t.anio||planD().anio)===planD().anio);
+const planCod=cons=>String(cons||"").split(" - ")[0];
+const planAid=t=>t.aid||("a"+(t.anio||planD().anio)+"-"+planCod(t.cons));
+const planAsaSel=()=>planD().asambleas.find(x=>x.aid&&x.aid===PLAN.aid)||planD().asambleas.find(x=>x.cons===PLAN.cons&&x.tipoA!=="Extraordinaria"&&(x.anio||planD().anio)===planD().anio)||{cons:PLAN.cons,anio:planD().anio,aid:"a"+planD().anio+"-"+planCod(PLAN.cons)};
+const planTemasA=a=>planD().temas.filter(t=>planAid(t)===(a.aid||"a"+(a.anio||planD().anio)+"-"+planCod(a.cons)));
+const planEsExtra=a=>/extraord/i.test(a.tipoA||"");
+const planMoney=v=>{const n=+String(v==null?"":v).replace(/[^\d]/g,"");return n||""};
+const planMes=ym=>{if(!/^\d{4}-\d{2}/.test(ym||""))return "";const m=+ym.slice(5,7);return MESES_L[m-1]+" "+ym.slice(0,4)};
+const PL_EST={"Para tratar":"pt","Aprobado":"ap","Postergado":"po","Rechazado":"re"};
+const PL_EXT=/fachada|frente|exterior|terraza|techo|impermeabiliz|membrana|balc|medianera|pintura de (frente|fachada)/i;
+// fechas tentativas, hacia atrás desde el mes en que se quiere empezar
+function planPasos(t){if(!/^\d{4}-\d{2}$/.test(t.inicio||""))return [];const y=+t.inicio.slice(0,4),m=+t.inicio.slice(5,7)-1;
+ const f=(k,d)=>{const x=new Date(y,m-k,d);return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0")};
+ const n=(t.presus||[]).length,P=[];
+ P.push({k:"presu",txt:"Pedir presupuestos",hasta:f(3,15),ok:n>=2,det:n?n+" cargado"+(n>1?"s":""):""});
+ P.push({k:"consejo",txt:"Presentarlos al consejo",hasta:f(2,15),ok:!!t.consejo});
+ P.push({k:"elegir",txt:"Elegir contratista y firmar",hasta:f(1,15),ok:!!t.elegido,det:t.elegido||""});
+ P.push({k:"inicio",txt:"Empieza la obra",hasta:f(0,1),ok:!!t.rep});
+ if(t.como){const c=t.como;for(let i=P.length-1;i>=0;i--){if((P[i].k==="presu"&&!c.includes("presu"))||(P[i].k==="consejo"&&!c.includes("consejo")))P.splice(i,1);else if(P[i].k==="presu"&&t.presuListo)P[i].ok=true}}
+ const hoy=today();let prox=null;P.forEach(p=>{p.atr=!p.ok&&p.hasta<hoy;if(!p.ok&&!prox)prox=p});if(prox)prox.prox=true;return P}
+// temas que sugiere la app: rubros que se repiten en las reparaciones del consorcio y lo postergado antes
+function planSugerencias(cons){const T=planTemas(cons),tiene=s=>T.some(t=>norm(t.tit).includes(norm(s))||norm(t.sug||"")===norm(s));
+ const desde=new Date();desde.setFullYear(desde.getFullYear()-1);const R=D.items.filter(r=>r.cons===cons&&(r.tipo||"Reclamo")==="Reclamo"&&new Date(r.alta||r.creado||0)>=desde);
+ const G={};R.forEach(r=>{const k=r.rub||"Otros";(G[k]=G[k]||[]).push(r)});
+ return Object.entries(G).filter(([k,L])=>L.length>=3&&!tiene(k)).map(([k,L])=>({sug:k,tit:"Revisar "+k.toLowerCase()+" (se repite)",det:`${L.length} reclamos de ${k.toLowerCase()} en el último año: ${[...new Set(L.map(r=>r.uf||"espacio común"))].slice(0,5).join(", ")}`}))}
+async function planRun(fn,...a){try{const res=await run(fn,...a);if(res&&res.plan)D.plan=res.plan;if(res&&res.items)res.items.forEach(it=>{const i=D.items.findIndex(x=>x.id===it.id);if(it.quitar){if(i>=0)D.items.splice(i,1)}else if(i>=0)D.items[i]=Object.assign(D.items[i],it);else D.items.push(it)});planDraw();return res}catch(err){toast("No se pudo guardar: "+esc(String(err&&err.message||err)),"err",5000);throw err}}
+const planNuevoId=()=>"t"+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+function planGuardar(t,msg){t.mod=ahoraISO();t.modpor=me||"";const L=planD().temas,i=L.findIndex(x=>x.tid===t.tid);if(i<0)L.push(t);else L[i]=t;planDraw();
+ return planRun("planGuardarTema",t,me).then(()=>{if(msg)toast(msg,"ok",2500)})}
+// ---------- dibujo ----------
+function planDraw(){const el=$("planbody");if(!el)return;
+ const v=PLAN.vista;let h=`<nav class="pltabs"><button type="button" data-plv="agenda" aria-pressed="${v==="agenda"||v==="asam"||(v==="comp"&&PLAN.desde!=="pedir")}">🗓️ Asambleas</button><button type="button" data-plv="pedir" aria-pressed="${v==="pedir"}">📋 Presupuestos por pedir${(()=>{const n=planD().temas.filter(t=>planFaltaPresu(t)).length;return n?` <span class="facbdg">${n}</span>`:""})()}</button><button type="button" data-plv="obras" aria-pressed="${v==="obras"}">🔨 Obras</button><button type="button" data-plv="cal" aria-pressed="${v==="cal"}">📅 El año</button></nav>
+ <div class="placc"><button type="button" class="btn pri" id="plmejsuelta">＋ Algo que surgió sin asamblea</button><button type="button" class="btn" id="plxnueva">＋ Asamblea extraordinaria</button></div>
+ ${PLAN.extra?planExtraForm():""}`;
+ if(v==="agenda")h+=planAgenda();else if(v==="asam")h+=planAsam();else if(v==="comp")h+=planComp();else if(v==="pedir")h+=planPedir();else if(v==="obras")h+=planObras();else h+=planCal();
+ el.innerHTML=h}
+function planAgenda(){const A=planD().asambleas.filter(a=>(a.anio||planD().anio)===planD().anio).sort((a,b)=>(a.fecha?0:1)-(b.fecha?0:1)||(a.fecha+a.hora).localeCompare(b.fecha+b.hora)||String(a.cons).localeCompare(String(b.cons),"es",{numeric:true})),T=planD().temas,hoy=today();
+ const falta=A.filter(a=>planPasada(a)&&!planCargada(a)),hechas=A.filter(a=>planCargada(a)).length,ap=T.filter(t=>t.est==="Aprobado").length,pt=T.filter(t=>t.est==="Para tratar").length;
+ const q=norm(PLAN.filtro),L=A.filter(a=>(!q||norm(a.cons+" "+(planConsDe(a.cons).dir||"")).includes(q))&&(!PLAN.soloFalta||(planPasada(a)&&!planCargada(a))));
+ let ult="",rows="";L.forEach(a=>{const sem=!a.fecha?"x":(()=>{const d=new Date(a.fecha+"T12:00");const l=new Date(d);l.setDate(d.getDate()-((d.getDay()+6)%7));return l.toISOString().slice(0,10)})();
+  if(sem!==ult){ult=sem;rows+=`<div class="plsem">${sem==="x"?"A confirmar":"Semana del "+esc(dmy(sem))}</div>`}
+  const t=planTemasA(a),n={pt:t.filter(x=>x.est==="Para tratar").length,ap:t.filter(x=>x.est==="Aprobado").length,po:t.filter(x=>x.est==="Postergado").length,re:t.filter(x=>x.est==="Rechazado").length};
+  const d=new Date(a.fecha+"T12:00");
+  rows+=`<button type="button" class="plas${a.hecha?" hecha":""}${a.fecha===hoy?" hoy":""}" data-plcons="${esc(a.cons)}" data-plaid="${esc(a.aid||"")}"><span class="pld">${a.fecha?`<b>${["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"][d.getDay()]} ${esc(dmy(a.fecha).slice(0,5))}</b><small>${esc(a.hora||"")}</small>`:`<b class="mut">sin fecha</b>`}</span>
+   <span class="plc"><b>${esc(a.cons)}</b><small>${esc(planConsDe(a.cons).dir||"")}${a.lugar?" · "+esc(a.lugar):""}${a.tipoA&&a.tipoA!=="Simple"?" · "+esc(a.tipoA):""}</small>${a.nota?`<small class="mut">${esc(a.nota)}</small>`:""}</span>
+   <span class="pln">${planPasada(a)&&!planCargada(a)?`<i class="fc">pasó · falta cargar</i>`:planCargada(a)?`<i class="ap">✓ cargada</i>`:""}${n.pt?`<i class="pt">${n.pt} para tratar</i>`:""}${n.ap?`<i class="ap">${n.ap} aprobado${n.ap>1?"s":""}</i>`:""}${n.po?`<i class="po">${n.po} postergado${n.po>1?"s":""}</i>`:""}${!t.length?`<i class="mut">sin temas</i>`:""}</span></button>`});
+ return `<h3 class="plh">Asambleas ${planD().anio}</h3><div class="plk"><div><b>${A.filter(a=>a.fecha).length}</b><span>con fecha${A.some(a=>!a.fecha)?` · ${A.filter(a=>!a.fecha).length} a confirmar`:""}</span></div><div><b>${(()=>{const p=A.find(a=>a.fecha&&a.fecha>=today());return p?esc(dmy(p.fecha).slice(0,5)):"—"})()}</b><span>la próxima</span></div><div class="${falta.length?"urg":""}"><b>${falta.length}</b><span>pasaron y falta cargar</span></div><div><b>${hechas}</b><span>cargadas</span></div><div><b>${pt}</b><span>temas para tratar</span></div><div><b>${ap}</b><span>aprobados</span></div></div>
+  <div class="plbar"><input type="search" id="plq" placeholder="Buscar consorcio…" value="${esc(PLAN.filtro)}">${falta.length||PLAN.soloFalta?`<button type="button" class="btn${PLAN.soloFalta?" pri":""}" id="plsolof">${PLAN.soloFalta?"Ver todas":"Ver solo las que faltan cargar ("+falta.length+")"}</button>`:""}<button type="button" class="btn" id="plimpall">🖨️ Imprimir los temarios</button></div>
+  <div class="plas-l">${rows||'<p class="mut">No hay asambleas cargadas.</p>'}</div>`}
+const PL_FREC=["Pintura de fachada","Pintura de palier y escaleras","Impermeabilización de terraza","Bombas de agua","Tanques de agua","Portero eléctrico","Cámaras de seguridad","Iluminación LED","Montantes de gas","Ascensor","Hidrolavado de frente","Rejas / cerco","Matafuegos y luces de emergencia","Medianera"];
+const PL_RUB=[[/pintur|hidrolav/i,"Pintura"],[/impermeab|membrana|terraza|techo/i,"Impermeabilización"],[/bomba|tanque/i,"Bombas / tanques"],[/gas|montante/i,"Gas"],[/ascensor/i,"Ascensor"],[/portero/i,"Portero eléctrico"],[/eléctric|electric|led|ilumin|tablero|emergencia/i,"Electricidad"],[/c[aá]mara|alarma|seguridad/i,"Seguridad"],[/herrer|reja|cerco|port[oó]n/i,"Herrería"],[/medianera|revoque|albañ|fisura|balc/i,"Albañilería"],[/plomer|cañer|desag|cloaca/i,"Plomería"],[/matafuego/i,"Matafuegos"]];
+const planRubro=t=>t.rubro||(PL_RUB.find(([r])=>r.test(t.tit+" "+(t.desc||"")))||[0,"Otros"])[1];
+const PL_SIG=[["presu","Faltan presupuestos"],["consejo","Lo aprueba el consejo"],["tope","Con tope de importe"],["asamblea","Vuelve a asamblea"]];
+const planComoDef=c=>(c||[]).includes("presu")&&(c||[]).includes("consejo")&&!(c||[]).some(k=>k==="tope"||k==="asamblea");
+const planComoExc=t=>{const c=t.como||[],x=[];if(!c.includes("presu"))x.push("sin pedir presupuestos");if(!c.includes("consejo"))x.push("sin pasar por el Consejo");if(c.includes("tope"))x.push(t.tope?"tope "+money(t.tope):"con tope");if(c.includes("asamblea"))x.push("vuelve a asamblea");return x};
+const planComoSel=(attr,i,como,t)=>`<details class="plexc full"${planComoDef(como)?"":" open"}><summary>${planComoDef(como)?"Sigue como siempre: pedir presupuestos y lo aprueba el Consejo":"Excepción: "+esc(planComoExc(Object.assign({},t,{como})).join(", "))} <span class="pllink">cambiar</span></summary><div class="plsig">${PL_SIG.map(([k,l])=>`<button type="button" ${attr}${i!=null?`="${i}"`:""} data-v="${k}" aria-pressed="${como.includes(k)}">${l}</button>`).join("")}</div></details>`;
+const planSumar=(d,n)=>{const x=new Date(d+"T12:00");x.setDate(x.getDate()+n);return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0")};
+const planFaltaPresu=t=>t.est==="Aprobado"&&(t.como||[]).includes("presu")&&!t.presuListo;
+const planHastaPresu=t=>{if(t.presuHasta)return t.presuHasta;const fa=(planD().asambleas.find(a=>a.cons===t.cons)||{}).fecha||today(),p=(planPasos(t).find(x=>x.k==="presu")||{}).hasta,min=planSumar(fa,15);return p&&p>=min?p:planSumar(fa,30)};
+function planTemaHtml(t){const e=PL_EST[t.est]||"pt",n=(t.presus||[]).length,ab=PLAN.abierto===t.tid;
+ const ori={acta:"Del acta",llevado:"Lo llevamos",surgio:"Surgió en la asamblea",sugerido:"Sugerido por la app",postergado:"Postergado de antes"}[t.origen]||"";
+ const como=t.como||[],res=t.est==="Aprobado"?[...planComoExc(t),t.paga||"",t.inicio?"para "+planMes(t.inicio):"",t.sigue?"lo sigue "+t.sigue:""].filter(Boolean):[];
+ return `<div class="plt ${e}" data-tid="${esc(t.tid)}">
+  <div class="plth"><div><b>${esc(t.tit)}</b>${t.desc?`<small>${esc(t.desc)}</small>`:""}<small class="mut">${esc(planRubro(t))}${ori?" · "+esc(ori):""}${t.costo?" · aprox. "+esc(money(t.costo)):""}${n?` · ${n} presupuesto${n>1?"s":""}`:""}</small></div>
+   <button type="button" class="pllink" data-pla="editar">editar</button></div>
+  ${t.vinc&&t.rep?`<p class="sm plvincok">↪ Se sumó a la obra ya cargada ${esc(t.rep)}: ${esc(((D.items.find(r=>r.id===t.rep)||{}).tit)||"")} <button type="button" class="pllink inl" data-plabrir="${esc(t.rep)}">abrir</button></p>`:""}
+  <div class="pldec" role="group" aria-label="Qué se decidió">${["Aprobado","Postergado","Rechazado"].map(s=>`<button type="button" data-pla="est" data-v="${s}" aria-pressed="${t.est===s}" class="${PL_EST[s]}">${{Aprobado:"✓ Aprobado",Postergado:"‖ Postergado",Rechazado:"✕ Rechazado"}[s]}</button>`).join("")}</div>
+  ${t.est==="Aprobado"&&!t.vinc?(ab?`<div class="plap">
+   ${planComoSel('data-pla="como"',null,como,t)}
+   ${como.includes("tope")?`<label>Tope $<input inputmode="numeric" data-plf="tope" value="${t.tope?esc(money(t.tope)):""}" placeholder="$"></label>`:""}
+   ${como.includes("presu")?`<label>Presupuestos para el<input type="date" data-plf="presuHasta" value="${esc(planHastaPresu(t))}"></label>`:""}
+   <label>Cómo se paga<input list="plpagal" data-plf="paga" value="${esc(t.paga||"")}" placeholder="Elegí o escribí (ej.: Fondo cocheras)"></label>
+   <label>Cuotas<input type="number" min="1" max="60" inputmode="numeric" data-plf="cuotas" value="${esc(t.cuotas||"")}" placeholder="—"></label>
+   <label>Para cuándo<select data-plf="inicio"><option value="">—</option>${[0,1].flatMap(k=>MESES.map((m,i)=>{const v=(planD().anio+k)+"-"+String(i+1).padStart(2,"0");return `<option value="${v}"${t.inicio===v?" selected":""}>${m} ${planD().anio+k}</option>`})).join("")}</select></label>
+   <label>Rubro<select data-plf="rubro">${[...new Set(PL_RUB.map(r=>r[1]).concat(["Otros"]))].map(r=>`<option${planRubro(t)===r?" selected":""}>${esc(r)}</option>`).join("")}</select></label>
+   <div class="plsig full"><span>Lo sigue</span>${["DANIEL","FACUNDO"].map(o=>`<button type="button" data-pla="sigue" data-v="${o}" aria-pressed="${t.sigue===o}">${esc(o)}</button>`).join("")}</div>
+   ${t.inicio&&PL_EXT.test(t.tit+" "+(t.desc||""))&&/-(06|07|08)$/.test(t.inicio)?`<p class="plwarn full">Obra de exterior en invierno: conviene mirar si se puede correr.</p>`:""}
+   <button type="button" class="btn sm full" data-pla="cerrar">Listo</button></div>`
+   :`<button type="button" class="plres" data-pla="abrir">${res.length?esc(res.join(" · ")):"Agregar pago, para cuándo o quién lo sigue (opcional)"} <span>✎</span></button>`):""}
+  ${t.est==="Postergado"?`<p class="mut sm">Queda guardado para la próxima asamblea.</p>`:""}
+  ${ab||t.nota?`<input class="plnota" data-plf="nota" placeholder="Nota (opcional)" value="${esc(t.nota||"")}">`:""}
+ </div>`}
+function planForm(t){t=t||{};return `<div class="plform"><input id="pltit" placeholder="Qué hay que hacer" value="${esc(t.tit||"")}"><input id="pldesc" placeholder="Detalle (opcional)" value="${esc(t.desc||"")}"><input id="plcosto" inputmode="numeric" placeholder="Costo aprox. $ (opcional)" value="${t.costo?esc(money(t.costo)):""}">
+ <div class="plformb"><button type="button" class="btn pri" id="plok">Guardar</button><button type="button" class="btn lnk" id="plquitar" style="color:var(--hot)">Quitar tema</button><button type="button" class="btn lnk" id="plcancel">Cancelar</button></div></div>`}
+function planAsam(){const a=planAsaSel(),c=planConsDe(a.cons),T=planTemasA(a),S=planSugerencias(a.cons);
+ const ya=new Set(T.map(t=>norm(t.tit))),F=PL_FREC.filter(x=>!ya.has(norm(x)));
+ const orden={"Para tratar":0,"Aprobado":1,"Postergado":2,"Rechazado":3},L=T.slice().sort((x,y)=>String(y.creado).localeCompare(String(x.creado))||String(y.tid).localeCompare(String(x.tid)));
+ const ed=PLAN.nuevo&&typeof PLAN.nuevo==="object"?PLAN.nuevo:null,prev=T.filter(t=>t.origen!=="surgio"&&t.est==="Para tratar");
+ if(PLAN.resumen)return planResumen(a);
+ return `<div class="plhead"><button type="button" class="pllink" data-plv="agenda">← Todas las asambleas</button>
+  <h3>${esc(a.cons)}${planEsExtra(a)?` <span class="plxtra">Extraordinaria</span>`:""}</h3><datalist id="plpagal">${[...new Set(PL_PAGA().concat(planD().temas.filter(t=>t.cons===a.cons).map(t=>t.paga),D.items.filter(r=>r.tipo==="Mejora"&&r.cons===a.cons).map(r=>r.paga)).filter(Boolean))].map(p=>`<option value="${esc(p)}">`).join("")}</datalist><p class="mut">${esc(c.dir||"")} · ${a.fecha?esc(dmy(a.fecha)):"fecha a confirmar"} ${esc(a.hora||"")}${a.lugar?" · "+esc(a.lugar):""}${a.tipoA&&a.tipoA!=="Simple"&&!planEsExtra(a)?" · "+esc(a.tipoA):""} <button type="button" class="pllink inl" id="plfecha">cambiar</button></p>${a.nota?`<p class="mut sm">${esc(a.nota)}</p>`:""}
+  ${PLAN.fecha?`<div class="plfecha"><label>Fecha<input type="date" id="plfe" value="${esc(a.fecha||"")}"></label><label>Hora<input type="time" id="plho" value="${esc(a.hora||"")}"></label><label>Lugar<input id="pllu" value="${esc(a.lugar||"")}"></label><label>Nota<input id="plno" value="${esc(a.nota||"")}"></label>${planEsExtra(a)&&!planTemasA(a).length?`<button type="button" class="btn lnk sm" id="plxquitar" style="color:var(--hot)">Quitar esta asamblea</button>`:""}</div>`:""}</div>
+  ${ed?"":planImpPanel(a)}
+  ${PLAN.imp&&PLAN.imp.aid===a.aid?"":ed?planForm(ed):`<div class="pladd"><p class="sm mut" style="margin:0 0 6px">O cargalos a mano, de a uno:</p><div class="pladdr"><input id="plrapido" placeholder="Tema que surgió… (ej.: cambiar portón)" enterkeyhint="done" autocomplete="off"><button type="button" class="btn pri" id="plrapok">Sumar</button></div>
+   ${planPostAntes(a.cons).length?`<div class="plchips plant"><span>Postergado antes:</span>${planPostAntes(a.cons).map(t=>`<button type="button" data-plpost="${esc(t.tid)}">↻ ${esc(t.tit)} (${esc(t.anio)})</button>`).join("")}</div>`:""}
+   <div class="plchips">${F.map(x=>`<button type="button" data-plfrec="${esc(x)}">${esc(x)}</button>`).join("")}</div></div>`}
+  ${planConsObras(a.cons)}
+  ${L.length?`<h4>Temas de esta asamblea (${T.length})</h4>${L.map(planTemaHtml).join("")}`:'<p class="mut">Tocá un tema frecuente o escribí uno y apretá Sumar.</p>'}
+  ${S.length?`<details class="plsug"><summary>💡 La app sugiere (opcional): ${S.length} tema${S.length>1?"s":""} por reclamos que se repiten</summary>
+   ${S.map((s,i)=>`<div><span>${esc(s.tit)}<small>${esc(s.det)}</small></span><button type="button" class="btn sm" data-plsug="${i}">Sumar</button></div>`).join("")}</details>`:""}
+  <div class="plfin"><button type="button" class="btn" id="plimp">🖨️ Temario</button><button type="button" class="btn pri" id="plterminar">${a.hecha?"Ver resumen":"Terminar asamblea y ver resumen"}</button></div>`}
+function planResumenTxt(a){const T=planTemasA(a),c=planConsDe(a.cons),ap=T.filter(t=>t.est==="Aprobado"),po=T.filter(t=>t.est==="Postergado"),re=T.filter(t=>t.est==="Rechazado"),pt=T.filter(t=>t.est==="Para tratar");
+ const l=[`Asamblea ${a.cons}${a.fecha?" · "+dmy(a.fecha):""}`,""];
+ if(ap.length){l.push("APROBADO");ap.forEach(t=>{const x=[t.paga,t.cuotas>1?t.cuotas+" cuotas":"",t.inicio?"para "+planMes(t.inicio):""].filter(Boolean).join(", ");l.push(`- ${t.tit}${x?" ("+x+")":""}`);
+  if(!(t.como||[]).includes("consejo"))l.push("   Sin pasar por el Consejo");(t.como||[]).forEach(k=>{if(k==="presu")l.push(`   Pedir presupuestos hasta el ${dmy(planHastaPresu(t))}${t.sigue?" · "+t.sigue:""}`);if(k==="tope")l.push("   Tope: "+(t.tope?money(t.tope):"a definir"));if(k==="asamblea")l.push("   Vuelve a asamblea con los presupuestos")})})}
+ if(po.length){l.push("","POSTERGADO");po.forEach(t=>l.push("- "+t.tit))}
+ if(re.length){l.push("","RECHAZADO");re.forEach(t=>l.push("- "+t.tit))}
+ if(pt.length){l.push("","SIN DECIDIR");pt.forEach(t=>l.push("- "+t.tit))}
+ return l.join("\n")}
+function planResumen(a){const T=planTemasA(a),ap=T.filter(t=>t.est==="Aprobado"),pend=T.filter(t=>t.est==="Para tratar"),hacer=ap.filter(planFaltaPresu);
+ return `<div class="plhead"><button type="button" class="pllink" id="plvolver">← Volver a la asamblea</button><h3>Resumen · ${esc(a.cons)}</h3><p class="mut">${a.fecha?esc(dmy(a.fecha)):""}</p></div>
+  ${pend.length?`<p class="plwarn">Quedaron ${pend.length} tema${pend.length>1?"s":""} sin decidir: ${esc(pend.map(t=>t.tit).join(", "))}.</p>`:""}
+  ${hacer.length?`<h4>Qué hay que hacer</h4><div class="plhacer">${hacer.map(t=>`<div><b>Pedir presupuestos: ${esc(t.tit)}</b><span>hasta el ${esc(dmy(planHastaPresu(t)))}</span><span class="plquien">${t.sigue?esc(t.sigue):`<button type="button" class="pllink" data-plqui="${esc(t.tid)}" data-v="DANIEL">DANIEL</button> / <button type="button" class="pllink" data-plqui="${esc(t.tid)}" data-v="FACUNDO">FACUNDO</button>`}</span></div>`).join("")}</div>`:""}
+  <pre class="plpre">${esc(planResumenTxt(a))}</pre>
+  <div class="plfin"><button type="button" class="btn" id="plcopres">Copiar (para WhatsApp o el acta)</button><button type="button" class="btn" id="plimpres">🖨️ Imprimir</button><button type="button" class="btn pri" data-plv="pedir">📋 Ver todos los presupuestos por pedir</button></div>`}
+// ---------- presupuestos por pedir, de todos los consorcios ----------
+function planPedir(){const L=planD().temas.filter(t=>t.est==="Aprobado"&&(t.como||[]).includes("presu")),g=PLAN.agrupar||"rubro",hoy=today();
+ const key=t=>g==="rubro"?planRubro(t):g==="quien"?(t.sigue||"Sin asignar"):planHastaPresu(t).slice(0,7),G={};L.forEach(t=>(G[key(t)]=G[key(t)]||[]).push(t));
+ const ks=Object.keys(G).sort((a,b)=>g==="fecha"?a.localeCompare(b):G[b].length-G[a].length||a.localeCompare(b));
+ const pend=L.filter(t=>!t.presuListo).length;
+ return `<p class="mut">Todo lo aprobado que necesita presupuestos, de todas las asambleas. Agrupado por rubro, para pedirle al mismo gremio varios edificios a la vez.</p>
+ <div class="plk"><div><b>${pend}</b><span>por pedir o esperando</span></div><div><b>${L.filter(t=>!t.presuListo&&planHastaPresu(t)<hoy).length}</b><span>vencidos</span></div><div><b>${L.filter(t=>t.presuListo).length}</b><span>listos para comparar</span></div></div>
+ <div class="plsig"><span>Agrupar por</span>${[["rubro","Rubro"],["quien","Quién lo sigue"],["fecha","Mes"]].map(([k,l])=>`<button type="button" data-plag="${k}" aria-pressed="${g===k}">${l}</button>`).join("")}</div>
+ ${ks.length?ks.map(k=>{const X=G[k].sort((a,b)=>planHastaPresu(a).localeCompare(planHastaPresu(b)));return `<div class="plgr"><div class="plgrh"><b>${esc(g==="fecha"?planMes(k):k)}</b><span class="mut">${X.length} edificio${X.length>1?"s":""}</span>${g==="rubro"?`<button type="button" class="btn sm" data-plpedtxt="${esc(k)}">Copiar pedido para el gremio</button>`:""}</div>
+  ${X.map(t=>{const n=(t.presus||[]).length,v=!t.presuListo&&planHastaPresu(t)<hoy;return `<div class="plpr${t.presuListo?" listo":""}" data-tid="${esc(t.tid)}"><div><b>${esc(t.cons)}</b><span>${esc(t.tit)}</span><small class="${v?"atr":"mut"}">hasta el ${esc(dmy(planHastaPresu(t)))}${v?" · vencido":""} · ${esc(t.sigue||"sin asignar")}${t.pedidoA?" · pedido a "+esc(t.pedidoA):""}</small></div>
+   <div class="plprb"><button type="button" class="btn sm${n?" pri":""}" data-pla="comp">📊 ${n?n+" · comparar":"Cargar"}</button>${PLAN.pedidoa===t.tid?`<input id="plpedin" data-plf="pedidoA" placeholder="Gremio o empresa" value="${esc(t.pedidoA||"")}">`:`<button type="button" class="pllink" data-pla="pedidoa">${t.pedidoA?"cambiar a quién":"¿a quién se pidió?"}</button>`}</div></div>`}).join("")}</div>`}).join(""):'<p class="mut">Todavía no hay obras aprobadas que necesiten presupuestos.</p>'}`}
+function planPedidoTxt(rub){const L=planD().temas.filter(t=>t.est==="Aprobado"&&(t.como||[]).includes("presu")&&!t.presuListo&&planRubro(t)===rub);
+ return `Hola, te pedimos presupuesto para estos trabajos (${rub.toLowerCase()}):\n\n`+L.map(t=>{const c=planConsDe(t.cons);return `- ${c.nom||t.cons}, ${c.dir||""}: ${t.tit}${t.desc?" ("+t.desc+")":""}`}).join("\n")+`\n\nPor favor indicá en cada uno qué incluye y qué no, materiales, plazo de obra, forma de pago, garantía y validez del presupuesto. Gracias.\nAdministración Defrancesco`}
+// ---------- comparativo ----------
+const PC=[["contratista","Contratista"],["importe","Importe"],["incluye","Qué incluye"],["noincluye","Qué no incluye"],["plazo","Plazo de obra"],["pago","Forma de pago"],["garantia","Garantía"],["validez","Validez del presupuesto"]];
+const PL_STOP=["para","con","los","las","del","una","todo","toda","incluye","incluido","materiales","mano","obra","trabajo","trabajos"];
+const planPal=s=>new Set(norm(s).split(" ").filter(w=>w.length>3&&!PL_STOP.includes(w)));
+const planPalO=s=>{const M={};String(s||"").split(/[^A-Za-zÁÉÍÓÚáéíóúÑñÜü0-9]+/).forEach(w=>{const k=norm(w);if(k.length>3&&!PL_STOP.includes(k)&&!M[k])M[k]=w.toLowerCase()});return M};
+const planY=L=>L.length<2?L.join(""):L.slice(0,-1).join(", ")+" y "+L[L.length-1];
+function planDiferencias(L){const W=[];if(L.length<2)return W;
+ const nom=(p,i)=>p.contratista||"el presupuesto "+(i+1);
+ L.forEach((p,i)=>{const no=planPalO(p.noincluye),G={};L.forEach((q,j)=>{if(i===j)return;const inc=planPal(q.incluye);Object.keys(no).filter(w=>inc.has(w)).forEach(w=>(G[no[w]]=G[no[w]]||[]).push(nom(q,j)))});
+  const k=Object.keys(G);if(k.length){const quien=[...new Set(k.flatMap(w=>G[w]))];W.push(`${nom(p,i)} no incluye ${planY(k.slice(0,4))}, y ${planY(quien)} sí ${k.length>1?"los":"lo"} cotiza${quien.length>1?"n":""}.`)}});
+ const mat=L.map(p=>/material/i.test(p.incluye)?1:/material/i.test(p.noincluye)?0:null);if(mat.includes(1)&&mat.includes(0))W.push(`${planY(L.filter((p,i)=>mat[i]===0).map(nom))} cotiza${mat.filter(x=>x===0).length>1?"n":""} sin materiales y ${planY(L.filter((p,i)=>mat[i]===1).map(nom))} con materiales.`);
+ const I=L.map(p=>planPal(p.incluye));for(let i=0;i<I.length;i++)for(let j=i+1;j<I.length;j++){const a=I[i],b=I[j];if(a.size&&b.size){const c=[...a].filter(w=>b.has(w)).length,u=new Set([...a,...b]).size;if(c/u<.25)W.push(`${L[i].contratista||"El "+(i+1)} y ${L[j].contratista||"el "+(j+1)} describen trabajos bastante distintos: revisá que coticen lo mismo.`)}}
+ const im=L.map(p=>+p.importe).filter(x=>x>0);if(im.length>=2){const mn=Math.min(...im),mx=Math.max(...im);if(mx>mn*1.6)W.push(`El más caro sale ${Math.round((mx/mn-1)*100)}% más que el más barato: suele pasar cuando no cotizan lo mismo.`)}
+ return [...new Set(W)]}
+function planComp(){const t=planD().temas.find(x=>x.tid===PLAN.tid);if(!t){PLAN.vista="asam";return planAsam()}const L=t.presus||[],W=planDiferencias(L),m=PLAN.mano;
+ const im=L.map(p=>+p.importe).filter(x=>x>0),mn=im.length?Math.min(...im):0;
+ return `<div class="plhead">${PLAN.desde==="pedir"?`<button type="button" class="pllink" data-plv="pedir">← Presupuestos por pedir</button>`:`<button type="button" class="pllink" data-plcons="${esc(t.cons)}" data-plaid="${esc(planAid(t))}">← ${esc(t.cons)}</button>`}<h3>📊 ${esc(t.cons)} · ${esc(t.tit)}</h3><p class="mut">Para llevar a la asamblea o al consejo. La app ordena y marca lo que falta, pero no elige: eso lo deciden ustedes.</p></div>
+ <div class="plcb"><button type="button" class="btn" id="plcopia">1. Abrir Claude</button><button type="button" class="btn" id="plpega">2. Pegar respuesta</button><button type="button" class="btn" id="plmano">＋ Cargar a mano</button><button type="button" class="btn" data-plup="">📎 Subir PDFs</button><input type="file" id="plpdfin" accept="application/pdf,image/*" multiple hidden>${L.length?`<button type="button" class="btn" id="plimpc">🖨️ Imprimir</button>`:""}${t.est==="Aprobado"&&(t.como||[]).includes("presu")?`<button type="button" class="btn${t.presuListo?" pri":""}" id="pllisto">${t.presuListo?"✓ Están todos los presupuestos":"Ya llegaron todos los presupuestos"}</button>`:""}</div>
+ ${PLAN.pega?`<div class="plform"><p class="sm">Pegá acá la respuesta de Claude (puede venir con texto de más):</p><textarea id="plpegtx" rows="6"></textarea><div class="plformb"><button type="button" class="btn pri" id="plpegok">Cargar</button><button type="button" class="btn lnk" id="plpegx">Cancelar</button></div><p class="plerr" id="plpegerr"></p></div>`:""}
+ ${m?`<div class="plform"><b>${m.pid?"Corregir presupuesto":"Presupuesto nuevo"}</b>${PC.map(([k,l])=>`<label>${l}${k==="incluye"||k==="noincluye"?`<textarea data-plm="${k}" rows="2">${esc(m[k]||"")}</textarea>`:`<input data-plm="${k}" ${k==="importe"?'inputmode="numeric"':""} value="${esc(k==="importe"&&m[k]?money(m[k]):m[k]||"")}">`}</label>`).join("")}
+  <div class="plformb"><button type="button" class="btn pri" id="plmok">Guardar</button>${m.pid?`<button type="button" class="btn lnk" id="plmdel" style="color:var(--hot)">Quitar</button>`:""}<button type="button" class="btn lnk" id="plmx">Cancelar</button></div></div>`:""}
+ ${W.length?`<div class="plwarn"><b>⚠️ Ojo, puede que no coticen lo mismo</b><ul>${W.map(w=>`<li>${esc(w)}</li>`).join("")}</ul></div>`:""}
+ ${L.length?`<div class="plct"><table><tr><th></th>${L.map((p,i)=>`<th>${esc(p.contratista||"Presupuesto "+(i+1))}<button type="button" class="pllink" data-plpe="${esc(p.pid)}">corregir</button></th>`).join("")}</tr>
+  ${PC.slice(1).map(([k,l])=>`<tr><th>${l}</th>${L.map(p=>{const v=p[k];return !String(v||"").trim()?`<td class="falta">falta</td>`:k==="importe"?`<td><b>${esc(money(v))}</b>${mn&&+v>mn?`<small> +${Math.round((v/mn-1)*100)}%</small>`:mn&&L.length>1?"<small> el más bajo</small>":""}${t.costo?`<small><br>${+v>t.costo?"más":"menos"} que lo estimado (${esc(money(t.costo))})</small>`:""}</td>`:`<td>${esc(v)}</td>`}).join("")}</tr>`).join("")}
+  <tr><th>PDF</th>${L.map(p=>`<td>${p.fid?`<a href="https://drive.google.com/file/d/${encodeURIComponent(p.fid)}/view" target="_blank" rel="noopener">📄 Ver PDF</a><br><small>${esc(p.archivo||"")}</small>`:`${p.archivo?`<small>${esc(p.archivo)}</small><br>`:""}<button type="button" class="btn lnk sm" data-plup="${esc(p.pid)}">📎 Subir PDF</button>`}</td>`).join("")}</tr>
+  <tr><th>Elegido</th>${L.map(p=>`<td>${planEsElegido(t,p)?`<b class="ap">✓ elegido</b>${t.eleFecha?`<small><br>el ${esc(dmy(t.eleFecha))}</small>`:""} <button type="button" class="btn lnk sm" data-plel="">quitar</button>`:t.est==="Aprobado"?`<button type="button" class="btn sm" data-plel="${esc(p.pid)}">Elegir este</button>`:""}</td>`).join("")}</tr></table></div>
+  ${PLAN.elige?planEligeForm(t,L.find(p=>p.pid===PLAN.elige)):""}
+  <p class="mut sm">Al elegir uno, la mejora pasa a “Presupuesto aprobado”, con ese gremio en la primera etapa y ese importe como presupuesto, y se sigue como cualquier reparación. Los PDF que subas acá se ven también en la mejora y no salen en el Informe Prop.</p>`:`<p class="mut">Todavía no hay presupuestos. Tocá “1. Abrir Claude” y adjuntá los PDF allá, o cargalos a mano.</p>`}`}
+const planEsElegido=(t,p)=>t.elegidoPid?t.elegidoPid===p.pid:!!t.elegido&&t.elegido===p.contratista;
+function planEligeForm(t,p){if(!p)return "";
+ return `<div class="plform plelige"><b>Elegir ${esc(p.contratista||"este presupuesto")}${p.importe?" · "+esc(money(p.importe)):""}</b>
+
+  <p class="sm">La mejora ${esc(t.rep||"")} pasa a “Presupuesto aprobado”, con ${esc(p.contratista||"ese gremio")} como gremio de la primera etapa${p.importe?" y "+esc(money(p.importe))+" como presupuesto":""}. Queda anotado en la mejora, con la fecha.</p>
+  <label class="plchk"><input type="checkbox" id="plelpag"> Después abrir la mejora para cargar el plan de pagos (opcional)</label>
+  <div class="plformb"><button type="button" class="btn pri" id="plelok">Confirmar</button><button type="button" class="btn lnk" id="plelx">Cancelar</button></div></div>`}
+async function planElegirRun(T,pid,quien,pagos){if(!me){pedirMe();return}const b=$("plelok");if(b){b.disabled=true;b.textContent="Guardando…"}
+ let res;try{res=await run("planElegir",T.tid,pid,quien,me)}catch(err){toast("No se pudo guardar: "+esc(String(err&&err.message||err)),"err",6000);if(b){b.disabled=false;b.textContent="Confirmar"}return}
+ if(res&&res.datos)Object.assign(D,res.datos);PLAN.elige="";planDraw();if(typeof render==="function")try{render()}catch(e){}
+ const t2=planD().temas.find(x=>x.tid===T.tid)||T;
+ if(res&&res.aviso)toast(esc(res.aviso),"err",8000);else toast(pid?`Listo: la mejora ${esc(t2.rep||"")} quedó con ${esc(t2.elegido)} y en “Presupuesto aprobado”.`:"Se quitó la elección.","ok",5000);
+ if(pid&&pagos&&res&&res.ok&&t2.rep)setTimeout(()=>openF(t2.rep),300)}
+async function planSubirPdfs(T,files,pid){if(!me){pedirMe();return}if(!T.rep){toast("Primero aprobá el tema: los PDF se guardan en su mejora.","err",5000);return}
+ let presus=(T.presus||[]).slice(),n=0;
+ for(const f of files){if(!/^(application\/pdf|image\/)/.test(f.type)){toast("Solo PDF o fotos: "+esc(f.name),"err",4000);continue}if(f.size>MAX_MB*1048576){toast(`${esc(f.name)} pesa demasiado (máximo ${MAX_MB} MB).`,"err",5000);continue}
+  toast(`<span class="spin"></span> Subiendo ${++n} de ${files.length}…`,"",0);
+  try{const r=await run("subirArchivo",T.rep,f.name,f.type,await aBase64(f),me,"Presupuesto");D.adjuntos.push({id:T.rep,t:ahoraISO(),op:me,nombre:f.name,mime:f.type,fileId:r.fileId,url:r.url,cat:"Presupuesto"});
+   const i=pid?presus.findIndex(p=>p.pid===pid):presus.findIndex(p=>!p.fid&&p.archivo&&norm(p.archivo)===norm(f.name));if(i>=0){presus[i]=Object.assign({},presus[i],{fid:r.fileId,archivo:presus[i].archivo||f.name});pid=""}}
+  catch(err){toast("No se pudo subir "+esc(f.name)+": "+esc(String(err&&err.message||err)),"err",6000);return}}
+ if(n){planGuardar(Object.assign({},T,{presus}),n>1?`Se subieron ${n} PDF. Se ven también en la mejora.`:"PDF subido. Se ve también en la mejora.")}}
+// Para el PDF de Gestión interna: qué presupuestos hubo y cuál se eligió
+function regPresuHtml(id){const t=planD().temas.find(x=>x.rep===id&&!x.vinc);if(!t||!(t.presus||[]).length)return "";
+ return `<h2>Presupuestos (${t.presus.length})</h2><table class="rt"><tr><th>Contratista</th><th>Importe</th><th>Plazo</th><th>Forma de pago</th><th>Incluye</th><th>Elegido</th></tr>${t.presus.map(p=>`<tr><td>${esc(p.contratista||"")}${p.archivo?`<br><small>${esc(p.archivo)}</small>`:""}</td><td>${p.importe?esc(money(p.importe)):"—"}</td><td>${esc(p.plazo||"")}</td><td>${esc(p.pago||"")}</td><td><small>${esc(p.incluye||"")}${p.noincluye?"<br>No incluye: "+esc(p.noincluye):""}</small></td><td>${planEsElegido(t,p)?"<b>✓ elegido</b>":""}</td></tr>`).join("")}</table>
+ ${t.elegido?`<p><small>Elegido: ${esc(t.elegido)}${t.eleFecha?" el "+esc(dmy(t.eleFecha)):""}.</small></p>`:`<p><small>Todavía no se eligió ninguno.</small></p>`}`}
+function planPrompt(t){return `Te adjunto presupuestos para la obra "${t.tit}" del consorcio ${t.cons}${t.desc?" ("+t.desc+")":""}.
+Leelos y devolveme SOLO un JSON con este formato, sin texto antes ni después:
+{"presupuestos":[{"contratista":"","importe":0,"incluye":"","noincluye":"","plazo":"","pago":"","garantia":"","validez":"","archivo":""}]}
+- importe: número total en pesos, sin puntos ni signo (si hay opciones, el total de la opción principal y aclará las otras en "incluye").
+- incluye / noincluye: resumí en pocas palabras qué trabajos y materiales cotiza y qué deja afuera, tal como dice el presupuesto.
+- plazo, pago (forma de pago), garantia y validez: copialos como figuran.
+- archivo: el nombre del archivo del presupuesto.
+- Si un dato no figura, dejalo vacío (""). No inventes datos y no recomiendes ninguno.`}
+function planPegar(t,txt){const a=txt.indexOf("{"),b=txt.lastIndexOf("}");if(a<0||b<a)throw new Error("No encontré el JSON en lo que pegaste.");
+ const j=JSON.parse(txt.slice(a,b+1)),L=Array.isArray(j)?j:j.presupuestos;if(!Array.isArray(L)||!L.length)throw new Error("La respuesta no trae presupuestos.");
+ return L.map(p=>({pid:planNuevoId(),contratista:String(p.contratista||"").trim(),importe:planMoney(p.importe),incluye:String(p.incluye||""),noincluye:String(p.noincluye||p.no_incluye||""),plazo:String(p.plazo||""),pago:String(p.pago||p.forma_pago||""),garantia:String(p.garantia||""),validez:String(p.validez||""),archivo:String(p.archivo||""),por:me||"",cuando:ahoraISO()}))}
+// ---------- mejoras = temas aprobados en asamblea + las ya cargadas ----------
+const planHist=cons=>planD().temas.filter(t=>t.cons===cons&&t.anio!==planD().anio).sort((a,b)=>b.anio-a.anio);
+const planPostAntes=cons=>{const ya=new Set(planTemas(cons).map(t=>t.deTid).filter(Boolean));return planHist(cons).filter(t=>t.est==="Postergado"&&!ya.has(t.tid)&&!planD().temas.some(x=>x.deTid===t.tid))};
+const planAsamDe=t=>planD().asambleas.find(a=>a.aid===planAid(t))||planD().asambleas.find(a=>a.cons===t.cons&&t.anio===planD().anio)||null;
+const planOrigen=(t,r)=>{if(t){const a=planAsamDe(t);return "Salió de la asamblea "+(a&&a.fecha?"del "+dmy(a.fecha):t.anio)}
+ const m=String(r.desc||"").match(/asamblea[^.]*?(\d{1,2}\/\d{1,2}\/\d{2,4})/i);if(m)return "Salió de la asamblea del "+m[1];
+ if(r.alta&&!/fuera de asamblea/i.test(r.desc||""))return "Salió de la asamblea del "+dmy(String(r.alta).slice(0,10));
+ return /fuera de asamblea/i.test(r.desc||"")?"Fuera de asamblea":"De una asamblea anterior (cargada antes)"};
+function planObras(){const CER=["Cerrada","Rechazada","Postergada"],T=planD().temas.filter(t=>t.est==="Aprobado");
+ const items=D.items.filter(r=>r.tipo==="Mejora"),deT=id=>planD().temas.find(t=>t.rep===id),q=norm(PLAN.filtroO||"");
+ const L=items.map(r=>({r,t:deT(r.id)})).concat(T.filter(t=>!t.rep||!items.some(r=>r.id===t.rep)).map(t=>({r:null,t})))
+  .filter(({r,t})=>!q||norm(((r&&r.cons)||t.cons)+" "+((r&&r.tit)||t.tit)).includes(q));
+ const ab=L.filter(x=>!x.r||!CER.includes(x.r.est)),ce=L.filter(x=>x.r&&CER.includes(x.r.est));
+ const card=({r,t})=>{const P=t?planPasos(t):[],prox=P.find(p=>p.prox),fp=t&&planFaltaPresu(t),pg=r&&typeof pagosDe==="function"?pagosDe(r.id):[];
+  const est=r?r.est:"Aprobada en asamblea",cons=(r&&r.cons)||t.cons,tit=(r&&r.tit)||t.tit,sig=(t&&t.sigue)||(r&&r.resp)||"";
+  return `<div class="plob2"><div><b>${esc(tit)}</b><span>${esc(cons)}</span><small class="mut">${esc(planOrigen(t,r||{}))}</small>
+   <small>${esc(est)}${sig?" · lo sigue "+esc(sig):""}${t&&t.paga?" · "+esc(t.paga):r&&r.paga?" · "+esc(r.paga):""}${pg.length?" · "+pg.length+" plan"+(pg.length>1?"es":"")+" de pago":""}${r&&(r.final||r.presu)?" · "+esc(money(+r.final||+r.presu)):""}</small>
+   ${fp?`<small class="${planHastaPresu(t)<today()?"atr":""}">Próximo paso: pedir presupuestos hasta el ${esc(dmy(planHastaPresu(t)))}</small>`:prox?`<small>Próximo paso: ${esc(prox.txt.toLowerCase())}${prox.k==="inicio"?" en "+esc(planMes(t.inicio)):" hasta el "+esc(dmy(prox.hasta))}</small>`:""}</div>
+   <div class="plprb">${t?`<button type="button" class="btn sm" data-pltema="${esc(t.tid)}">Ver en la asamblea</button>`:""}${r?`<button type="button" class="btn sm pri" data-plabrir="${esc(r.id)}">Abrir (pagos e historial)</button>`:""}</div></div>`};
+ return `<div class="plbar"><input type="search" id="plqo" placeholder="Buscar obra o consorcio…" value="${esc(PLAN.filtroO||"")}"></div>
+  <h4>En curso (${ab.length})</h4>${ab.map(card).join("")||'<p class="mut">No hay obras en curso.</p>'}
+  ${ce.length?`<details class="plsug"><summary>Terminadas, postergadas o rechazadas (${ce.length})</summary>${ce.map(card).join("")}</details>`:""}`}
+function planConsObras(cons){const CER=["Cerrada","Rechazada","Postergada"],M=D.items.filter(r=>r.tipo==="Mejora"&&r.cons===cons&&!CER.includes(r.est)&&!planTemas(cons).some(t=>t.rep===r.id)),H=planHist(cons);
+ if(!M.length&&!H.length)return "";
+ return `<details class="plsug"><summary>📁 Este consorcio: ${M.length?M.length+" obra"+(M.length>1?"s":"")+" en curso":""}${M.length&&H.length?" · ":""}${H.length?"historia de asambleas anteriores":""}</summary>
+  ${M.map(r=>`<div><span>${esc(r.tit)}<small>${esc(r.est)} · ${esc(planOrigen(planD().temas.find(t=>t.rep===r.id),r))}</small></span><button type="button" class="btn sm" data-plabrir="${esc(r.id)}">Abrir</button></div>`).join("")}
+  ${H.map(t=>`<div><span>${esc(t.tit)}<small>Asamblea ${esc(t.anio)} · ${esc(t.est)}${t.nota?" · "+esc(t.nota):""}</small></span></div>`).join("")}</details>`}
+// ---------- cargar lo que se trató, después de la asamblea (acta o notas → Claude → pegar) ----------
+const PL_PAGA=()=>D.listas.pagaMejora||DEF.pagaMejora||["Fondo de mejoras","Fondo de reserva","Cuota extraordinaria","Expensas ordinarias","Fondo especial (obra gas)"];
+const planPasada=a=>!!a.fecha&&a.fecha<today();
+const planCargada=a=>!!a.hecha||planTemasA(a).some(t=>t.est!=="Para tratar");
+function planExtraForm(){const C=((D.listas.consorcios||[]).length?D.listas.consorcios:DEF.consorcios).filter(c=>!c.baja);
+ return `<div class="plform plextra"><b>Nueva asamblea extraordinaria</b><label>Consorcio<select id="plxc"><option value="">Elegí…</option>${C.map(c=>`<option value="${esc(c.v)}"${PLAN.cons===c.v&&PLAN.vista==="asam"?" selected":""}>${esc(c.v)}</option>`).join("")}</select></label>
+  <div class="plfecha"><label>Fecha<input type="date" id="plxf" value="${today()}"></label><label>Hora<input type="time" id="plxh"></label><label>Lugar<input id="plxl" value="Oficina"></label></div>
+  <div class="plformb"><button type="button" class="btn pri" id="plxok">Crear</button><button type="button" class="btn lnk" id="plxcan">Cancelar</button></div><p class="plerr" id="plxerr"></p></div>`}
+async function planExtraCrear(){if(!me){pedirMe();return}const c=$("plxc").value,f=$("plxf").value;if(!c){$("plxerr").textContent="Elegí el consorcio.";return}if(!f){$("plxerr").textContent="Poné la fecha.";return}
+ const a={aid:"x"+f.slice(0,4)+"-"+planCod(c)+"-"+Date.now().toString(36),anio:+f.slice(0,4),cod:planCod(c),cons:c,fecha:f,hora:$("plxh").value,lugar:$("plxl").value.trim(),tipoA:"Extraordinaria",hecha:false,nota:""};
+ $("plxok").disabled=true;try{await planRun("planGuardarAsamblea",a,me)}catch(e){$("plxok").disabled=false;return}
+ PLAN.extra=false;PLAN.vista="asam";PLAN.cons=c;PLAN.aid=a.aid;PLAN.resumen=false;PLAN.fecha=false;planDraw();window.scrollTo(0,0);toast("Asamblea extraordinaria creada. Sumale los temas.","ok",3500)}
+// Abre Claude con el pedido ya escrito (parámetro q) y además lo copia, por si Claude abre vacío.
+function planAbrirClaude(p,que){const u="https://claude.ai/new?q="+encodeURIComponent(p);try{window.open(u,"_blank","noopener")}catch(e){}
+ (navigator.clipboard?navigator.clipboard.writeText(p):Promise.reject()).then(()=>{},()=>{});
+ toast(`Se abrió Claude con el pedido escrito: adjuntá ${que} y mandalo. Si abrió vacío, pegá el pedido (ya está copiado). Después tocá “2. Pegar respuesta”.`,"ok",9000)}
+function planObrasCons(cons){return D.items.filter(r=>r.tipo==="Mejora"&&r.cons===cons&&!["Cerrada","Rechazada"].includes(r.est))}
+function planActaPrompt(a){const O=planObrasCons(a.cons);return `Te paso lo que se trató en la asamblea${planEsExtra(a)?" extraordinaria":""} del consorcio ${a.cons}${a.fecha?" del "+dmy(a.fecha):""}: te adjunto el acta (Word o PDF) o mis notas.
+Armá la lista de obras y trabajos que se trataron y devolveme SOLO un JSON con este formato, sin texto antes ni después:
+{"temas":[{"tit":"","desc":"","decision":"","tope":0,"paga":"","cuotas":0,"cuando":"","rubro":"","obra_existente":"","nota":"","dudas":""}]}
+- Solo obras, trabajos, reparaciones o compras para el edificio. Un trabajo por tema: si en un mismo punto se tratan varios trabajos distintos, separalos. No incluyas rendición de cuentas, morosos, intereses, honorarios, administración, consejo, seguro, autoridades ni fondos ni vencimientos de informes técnicos.
+- tit: el trabajo en pocas palabras (ej.: "Pintura de contrafrente"). desc: el detalle que haga falta para hacerlo (sectores, líneas, unidades, materiales).
+- decision: las actas suelen decir "se propone" en lugar de "se aprueba" (por las minorías): "se propone", "se resuelve", "se decide" o "se aprueba" cuentan como "Aprobado". Usá "Postergado" o "Rechazado" solo si el acta lo dice. Si solo se informó algo y no se decidió nada, "".
+- tope: importe máximo en pesos si se fijó uno (número sin puntos), si no 0.
+- paga: con qué se paga, tal como lo dice el acta (ej.: "Fondo de mejoras", "Fondo cocheras"), o "".
+- cuotas: cantidad de cuotas si se dijo, si no 0. cuando: para cuándo, como "AAAA-MM", o "".
+- rubro: uno de ${[...new Set(PL_RUB.map(r=>r[1]).concat(["Otros"]))].map(x=>'"'+x+'"').join(", ")}.
+- obra_existente: si el tema es de una obra que ya venía de antes${O.length?", el nombre de cuál de estas obras ya cargadas es, tal cual: "+O.map(r=>'"'+r.tit+'"').join(", ")+". Si es de antes pero no está en la lista, cómo la llama el acta":", cómo la llama el acta"}. Si es nueva, "".
+- nota: algo importante que se dijo. dudas: qué no quedó claro.
+No inventes nada: lo que no figure, dejalo vacío y explicalo en "dudas".`}
+function planActaLeer(txt){const a=txt.indexOf("{"),b=txt.lastIndexOf("}");if(a<0||b<a)throw new Error("No encontré el JSON en lo que pegaste.");
+ const j=JSON.parse(txt.slice(a,b+1)),L=Array.isArray(j)?j:j.temas;if(!Array.isArray(L)||!L.length)throw new Error("La respuesta no trae temas.");
+ const dec=s=>{const n=norm(s);return /^aprob/.test(n)?"Aprobado":/^poster/.test(n)?"Postergado":/^rechaz/.test(n)?"Rechazado":""};
+ const rubs=[...new Set(PL_RUB.map(r=>r[1]).concat(["Otros"]))];
+ return L.filter(x=>x&&String(x.tit||"").trim()).map(x=>{const e=norm(x.elige||""),como=[];if(/asamblea/.test(e))como.push("asamblea");else como.push("presu","consejo");const tope=planMoney(x.tope);if(tope)como.push("tope");
+  const paga=PL_PAGA().find(p=>norm(p)===norm(x.paga))||String(x.paga||"").trim(),cuando=/^\d{4}-\d{2}$/.test(String(x.cuando||""))?x.cuando:"",rub=rubs.find(r=>norm(r)===norm(x.rubro))||"";
+  return {tit:String(x.tit).trim(),desc:String(x.desc||"").trim(),est:dec(x.decision),como,tope,paga,cuotas:+x.cuotas||"",inicio:cuando,rubro:rub,nota:String(x.nota||"").trim(),dudas:String(x.dudas||"").trim(),yaVenia:String(x.obra_existente||"").trim(),vinc:planMatchObra(PLAN.cons,x.obra_existente)}})}
+function planMatchObra(cons,nom){nom=String(nom||"").trim();if(!nom)return "";const O=planObrasCons(cons),n=norm(nom);let r=O.find(o=>norm(o.tit)===n);if(r)return r.id;
+ const pal=v=>norm(v).split(/[^a-z0-9ñ]+/).filter(w=>w.length>2&&!PL_STOP.includes(w)),P=pal(nom);let best="",bp=0;O.forEach(o=>{const k=pal(o.tit).filter(w=>P.includes(w)).length;if(k>bp){bp=k;best=o.id}});return best}
+function planImpHtml(x,i){const falta=k=>`<i class="plfalta">${k}</i>`;const sel=(k,opts,v)=>`<select data-imf="${k}" data-i="${i}"><option value="">—</option>${opts.map(o=>`<option${v===o?" selected":""}>${esc(o)}</option>`).join("")}</select>`;
+ return `<div class="plt ${PL_EST[x.est]||"pt"} plimp"><div class="plth"><input class="pltitin" data-imf="tit" data-i="${i}" value="${esc(x.tit)}"><button type="button" class="pllink" data-impx="${i}" style="color:var(--hot)">quitar</button></div>
+  ${x.desc?`<small>${esc(x.desc)}</small>`:""}
+  <div class="pldec">${["Aprobado","Postergado","Rechazado"].map(s=>`<button type="button" data-impd="${i}" data-v="${s}" aria-pressed="${x.est===s}" class="${PL_EST[s]}">${{Aprobado:"✓ Aprobado",Postergado:"‖ Postergado",Rechazado:"✕ Rechazado"}[s]}</button>`).join("")}</div>
+  ${!x.est?`<p class="plwarn">${falta("Falta la decisión")} No quedó claro en el acta: elegila o se carga como "sin decidir".</p>`:""}
+  ${(()=>{const O=planObrasCons(PLAN.imp.cons);return O.length||x.yaVenia?`<label class="plvinc">¿Es de una obra que ya está cargada?<select data-imf="vinc" data-i="${i}"><option value="">No, es nueva: se crea la mejora</option>${O.map(r=>`<option value="${esc(r.id)}"${x.vinc===r.id?" selected":""}>Sí: ${esc(r.tit)} (${esc(r.est)})</option>`).join("")}</select>${x.vinc?`<small>Se le suma esta novedad a esa obra, sin crear otra.</small>`:x.yaVenia?`<small>El acta dice que viene de antes (“${esc(x.yaVenia)}”). Si está cargada, elegila.</small>`:""}</label>`:""})()}
+  ${x.est==="Aprobado"&&!x.vinc?`<div class="plap">
+   ${planComoSel("data-impc",i,x.como,x)}
+   ${x.como.includes("tope")?`<label>Tope $<input inputmode="numeric" data-imf="tope" data-i="${i}" value="${x.tope?esc(money(x.tope)):""}"></label>`:""}
+   <label>Cómo se paga<input list="plpagal" data-imf="paga" data-i="${i}" value="${esc(x.paga||"")}" placeholder="Elegí o escribí"></label>
+   <label>Cuotas<input type="number" min="1" inputmode="numeric" data-imf="cuotas" data-i="${i}" value="${esc(x.cuotas||"")}"></label>
+   <label>Para cuándo<select data-imf="inicio" data-i="${i}"><option value="">—</option>${[0,1].flatMap(k=>MESES.map((m,j)=>{const v=(planD().anio+k)+"-"+String(j+1).padStart(2,"0");return `<option value="${v}"${x.inicio===v?" selected":""}>${m} ${planD().anio+k}</option>`})).join("")}</select></label>
+   <label>Rubro${sel("rubro",[...new Set(PL_RUB.map(r=>r[1]).concat(["Otros"]))],x.rubro||planRubro(x))}</label>
+   <div class="plsig full"><span>Lo sigue</span>${["DANIEL","FACUNDO"].map(o=>`<button type="button" data-impq="${i}" data-v="${o}" aria-pressed="${x.sigue===o}">${o}</button>`).join("")}</div></div>`:""}
+  ${x.dudas?`<p class="plwarn">❓ ${esc(x.dudas)}</p>`:""}${x.nota?`<p class="mut sm">${esc(x.nota)}</p>`:""}</div>`}
+function planImpPanel(a){const I=PLAN.imp;
+ if(I&&I.aid===a.aid)return `<div class="plload"><h4>Revisá lo que se trató (${I.L.length} tema${I.L.length>1?"s":""})</h4><p class="mut sm">Lo marcado como <i class="plfalta">falta</i> no estaba claro: completalo ahora o después. No se inventa nada.</p>
+   ${I.L.map(planImpHtml).join("")}
+   <div class="plfin"><button type="button" class="btn lnk" id="plimpx">Cancelar</button><button type="button" class="btn pri" id="plimpok">✓ Cargar los ${I.L.length} temas</button></div></div>`;
+ const pas=planPasada(a),car=planCargada(a);
+ return `<div class="plload${pas&&!car?" urge":""}">${pas&&!car?`<p class="plurg">Esta asamblea ya pasó y falta cargar lo que se trató.</p>`:""}
+  <b>Cargar lo que se trató</b><p class="sm mut">Con el acta en Word o PDF (o tus notas, o una foto).</p>
+  <div class="plcb"><button type="button" class="btn${pas&&!car?" pri":""}" id="placop">1. Abrir Claude</button><button type="button" class="btn" id="placpeg">2. Pegar respuesta</button></div>
+  ${PLAN.apega?`<div class="plform"><p class="sm">Pegá acá la respuesta de Claude:</p><textarea id="placptx" rows="6"></textarea><div class="plformb"><button type="button" class="btn pri" id="placpok">Leer</button><button type="button" class="btn lnk" id="placpx">Cancelar</button>${window.__MD?`<button type="button" class="btn lnk" id="placej">Usar un ejemplo</button>`:""}</div><p class="plerr" id="placperr"></p></div>`:""}
+  <p class="sm mut">Se abre Claude con el pedido ya escrito: adjuntá el acta (Word o PDF) y mandalo. Después copiá la respuesta y tocá “2. Pegar respuesta”. Si Claude abre vacío, pegá el pedido: queda copiado.</p></div>`}
+async function planImpCargar(){const I=PLAN.imp;if(!me){pedirMe();return}
+ const b=$("plimpok");if(b){b.disabled=true;b.textContent="Cargando…"}
+ const lista=I.L.map(x=>({tid:planNuevoId(),cons:I.cons,anio:planD().anio,tit:x.tit,desc:x.desc,origen:"acta",est:x.est||"Para tratar",como:x.est==="Aprobado"&&!x.vinc?x.como:undefined,rep:x.vinc||"",vinc:!!x.vinc,aid:I.aid,tope:x.tope||"",paga:x.paga,cuotas:x.cuotas,inicio:x.inicio,rubro:x.rubro||"",sigue:x.sigue||"",nota:[x.nota,x.dudas?"Duda del acta: "+x.dudas:""].filter(Boolean).join(" · "),presus:[],creado:ahoraISO(),por:me}));
+ try{await planRun("planGuardarTemas",lista,me)}catch(err){if(b){b.disabled=false;b.textContent="Reintentar"}return}
+ const aa=planD().asambleas.find(x=>x.aid===I.aid)||planD().asambleas.find(x=>x.cons===I.cons);if(aa&&!aa.hecha){aa.hecha=true;try{await run("planGuardarAsamblea",Object.assign({},aa),me)}catch(e){}}
+ PLAN.imp=null;PLAN.resumen=true;planDraw();window.scrollTo(0,0);toast(`Listo: ${I.L.length} temas cargados.`,"ok",3500)}
+// ---------- calendario ----------
+function planCal(){const y=planD().anio,T=planD().temas.filter(t=>t.est==="Aprobado"),M=D.items.filter(r=>r.tipo==="Mejora"&&!["Cerrada","Rechazada","Postergada"].includes(r.est)&&!T.some(t=>t.rep===r.id));
+ const ym=i=>y+"-"+String(i+1).padStart(2,"0"),cons=[...new Set(T.map(t=>t.cons).concat(M.map(r=>r.cons)))].sort((a,b)=>String(a).localeCompare(String(b),"es",{numeric:true}));
+ const cuenta=MESES.map((_,i)=>T.filter(t=>t.inicio===ym(i)).length),sinF=T.filter(t=>!t.inicio);
+ const cel=(c,i)=>{const x=T.filter(t=>t.cons===c&&t.inicio===ym(i)),pas=T.filter(t=>t.cons===c&&t.inicio).flatMap(t=>planPasos(t).filter(p=>p.k!=="inicio"&&p.hasta.slice(0,7)===ym(i)&&!p.ok).map(p=>({t,p}))),mm=M.filter(r=>r.cons===c&&String(r.comp||"").slice(0,7)===ym(i));
+  return `<td class="${i>=5&&i<=7?"inv":""}">${x.map(t=>`<button type="button" class="plob${PL_EXT.test(t.tit)&&i>=5&&i<=7?" frio":""}" data-pltema="${esc(t.tid)}" title="${esc(t.tit)}">${esc(t.tit)}${t.sigue?`<small>${esc(t.sigue)}</small>`:""}</button>`).join("")}${mm.map(r=>`<span class="plob ya" title="Ya cargada en Mejoras">${esc(r.tit)}</span>`).join("")}${pas.map(({t,p})=>`<span class="plpa${p.atr?" atr":""}" title="${esc(t.tit)}">${{presu:"Presupuestos",consejo:"Consejo",elegir:"Elegir"}[p.k]}: ${esc(t.tit)}</span>`).join("")}</td>`};
+ return `<p class="mut">Cuándo empieza cada obra aprobada, por consorcio. En gris claro, los pasos previos (presupuestos, consejo, elegir) en el mes que vencen. Junio a agosto van sombreados: conviene evitar obras de exterior.</p>
+ <div class="plcal"><table><tr><th>Consorcio</th>${MESES.map((m,i)=>`<th class="${i>=5&&i<=7?"inv":""}">${m}${cuenta[i]?`<small>${cuenta[i]} obra${cuenta[i]>1?"s":""}</small>`:""}</th>`).join("")}</tr>
+ ${cons.length?cons.map(c=>`<tr><th>${esc(c)}</th>${MESES.map((_,i)=>cel(c,i)).join("")}</tr>`).join(""):`<tr><td colspan="13" class="mut">Todavía no hay obras aprobadas.</td></tr>`}</table></div>
+ ${Math.max(...cuenta)>=4?`<p class="plwarn">En ${MESES_L[cuenta.indexOf(Math.max(...cuenta))]} arrancan ${Math.max(...cuenta)} obras a la vez: puede ser mucho para seguir. Mirá si alguna se puede correr.</p>`:""}
+ ${sinF.length?`<p class="sm"><b>Aprobadas sin mes de inicio (${sinF.length}):</b> ${sinF.map(t=>`<button type="button" class="btn lnk sm" data-pltema="${esc(t.tid)}">${esc(t.cons.split(" - ")[0])} · ${esc(t.tit)}</button>`).join(" ")}</p>`:""}`}
+// ---------- imprimir ----------
+function planImprimir(html,titulo){const w=$("inf");infModo("reg");$("infttl").textContent=titulo;w.hidden=false;$("infmsg").textContent="En la ventana de imprimir podés elegir “Guardar como PDF”.";
+ $("infpage").className="infpage reg";$("infpage").innerHTML=html;setTimeout(()=>{const t=document.title;document.title=titulo;window.print();setTimeout(()=>document.title=t,1500)},300)}
+function planTemarioHtml(a){const cons=a.cons,c=planConsDe(cons),T=planTemasA(a).filter(t=>t.est!=="Rechazado"),S=planSugerencias(cons);
+ return `<div class="ih"><div><h1>Temario de la asamblea ${planEsExtra(a)?"extraordinaria":planD().anio}</h1><small>${esc(cons)} · ${esc(c.dir||"")}${a.fecha?" · "+esc(dmy(a.fecha)):""}${a.hora?" "+esc(a.hora):""}</small></div></div>
+ <table class="rt"><tr><th>#</th><th>Tema</th><th>Costo aprox.</th><th>Presupuestos</th><th>Decisión</th></tr>${T.map((t,i)=>`<tr><td>${i+1}</td><td><b>${esc(t.tit)}</b>${t.desc?"<br><small>"+esc(t.desc)+"</small>":""}${t.origen==="postergado"?"<br><small>Postergado de antes</small>":""}</td><td>${t.costo?esc(money(t.costo)):""}</td><td>${(t.presus||[]).map(p=>esc(p.contratista)+": "+esc(money(p.importe))).join("<br>")}</td><td style="width:30%">☐ Aprobado ☐ Postergado ☐ Rechazado<br><small>Pago: ____________ Cuotas: ___ Empieza: ________</small></td></tr>`).join("")}
+ ${[1,2,3].map(i=>`<tr><td>${T.length+i}</td><td style="height:34px"></td><td></td><td></td><td>☐ Aprobado ☐ Postergado ☐ Rechazado</td></tr>`).join("")}</table>
+ ${S.length?`<p class="rnota"><b>Para tener en cuenta:</b> ${S.map(s=>esc(s.det)).join(" · ")}</p>`:""}`}
+function planCompHtml(t){const L=t.presus||[],W=planDiferencias(L);return `<div class="ih"><div><h1>Comparativo de presupuestos</h1><small>${esc(t.cons)} · ${esc(t.tit)} · ${esc(dmy(today()))}</small></div></div>
+ <table class="rt"><tr><th></th>${L.map(p=>`<th>${esc(p.contratista)}</th>`).join("")}</tr>${PC.slice(1).map(([k,l])=>`<tr><th>${l}</th>${L.map(p=>`<td>${String(p[k]||"").trim()?(k==="importe"?"<b>"+esc(money(p[k]))+"</b>":esc(p[k])):"<i>no figura</i>"}</td>`).join("")}</tr>`).join("")}</table>
+ ${W.length?`<p class="rnota"><b>Diferencias a revisar:</b> ${W.map(esc).join(" ")}</p>`:""}<p class="rnota"><small>Cuadro armado con lo que dice cada presupuesto. No es una recomendación.</small></p>`}
+// ---------- eventos ----------
+document.addEventListener("click",e=>{const root=e.target.closest&&e.target.closest("#plan");if(!root)return;const b=e.target.closest("button");if(!b)return;
+ const tc=b.closest("[data-tid]"),t=tc&&planD().temas.find(x=>x.tid===tc.dataset.tid);
+ if(b.dataset.plv){PLAN.vista=b.dataset.plv;PLAN.nuevo=false;planDraw();window.scrollTo(0,0);return}
+ if(b.dataset.plcons!=null){PLAN.vista="asam";PLAN.cons=b.dataset.plcons;PLAN.aid=b.dataset.plaid||"";PLAN.resumen=false;PLAN.fecha=false;PLAN.abierto="";PLAN.nuevo=false;PLAN.mano=null;PLAN.pega=false;planDraw();window.scrollTo(0,0);return}
+ if(b.dataset.pltema){const x=planD().temas.find(y=>y.tid===b.dataset.pltema);if(x){PLAN.vista="asam";PLAN.cons=x.cons;PLAN.aid=planAid(x);planDraw();setTimeout(()=>{const el=document.querySelector(`#plan [data-tid="${x.tid}"]`);if(el)el.scrollIntoView({block:"center"})},50)}return}
+ if(b.id==="plrapok"||b.dataset.plfrec){if(!me){pedirMe();return}const tit=b.dataset.plfrec||$("plrapido").value.trim();if(!tit){$("plrapido").focus();return}
+  const a=planAsaSel();planGuardar({tid:planNuevoId(),aid:a.aid,cons:PLAN.cons,anio:planD().anio,tit,origen:"surgio",est:"Para tratar",presus:[],creado:ahoraISO(),por:me},"Sumado: "+esc(tit)+".");return}
+ if(b.dataset.plpost){if(!me){pedirMe();return}const o=planD().temas.find(x=>x.tid===b.dataset.plpost);if(o)planGuardar({tid:planNuevoId(),aid:planAsaSel().aid,cons:o.cons,anio:planD().anio,tit:o.tit,desc:o.desc||"",costo:o.costo||"",rubro:o.rubro||"",origen:"postergado",deTid:o.tid,est:"Para tratar",presus:o.presus||[],creado:ahoraISO(),por:me},"Sumado: "+esc(o.tit)+".");return}
+ if(b.dataset.plabrir){openF(b.dataset.plabrir);return}
+ if(b.id==="plmejsuelta"){openF(null,{tipo:"Mejora",paga:"Fondo de mejoras",rub:"Otros",desc:"Fuera de asamblea: ",est:"Pidiendo presupuestos"});return}
+ if(b.id==="plxnueva"){PLAN.extra=!PLAN.extra;planDraw();return}
+ if(b.id==="plxcan"){PLAN.extra=false;planDraw();return}
+ if(b.id==="plxok"){planExtraCrear();return}
+ if(b.id==="plxquitar"){if(!me){pedirMe();return}const a=planAsaSel();planRun("planQuitarAsamblea",a.aid,me).then(()=>{PLAN.vista="agenda";PLAN.aid="";planDraw();toast("Asamblea quitada.","ok",2500)},()=>{});return}
+ if(b.id==="plsolof"){PLAN.soloFalta=!PLAN.soloFalta;planDraw();return}
+ if(b.id==="placop"){planAbrirClaude(planActaPrompt(planAsaSel()),"el acta (Word o PDF)");return}
+ if(b.id==="placpeg"){PLAN.apega=true;planDraw();$("placptx").focus();return}
+ if(b.id==="placej"){$("placptx").value=JSON.stringify({temas:[{tit:"Impermeabilización de terraza",desc:"Membrana en la terraza",decision:"Aprobado",presupuestos:true,elige:"consejo",tope:0,paga:"Fondo de mejoras",cuotas:0,cuando:"2027-03",rubro:"Impermeabilización",nota:"",dudas:""},{tit:"Pintura de palier",decision:"Aprobado",presupuestos:true,elige:"",tope:2500000,paga:"una cuota aparte",cuotas:3,cuando:"",rubro:"Pintura",dudas:"No dice quién elige el presupuesto ni para cuándo."},{tit:"Cámaras de seguridad",decision:"",rubro:"Seguridad",nota:"Se discutió pero no se votó",dudas:"No figura la decisión."},{tit:"Cambio de portón",decision:"Rechazado",rubro:"Herrería"}]});return}
+ if(b.id==="placpx"){PLAN.apega=false;planDraw();return}
+ if(b.id==="placpok"){try{const L=planActaLeer($("placptx").value);PLAN.apega=false;PLAN.imp={cons:PLAN.cons,aid:planAsaSel().aid,L};planDraw()}catch(err){$("placperr").textContent=err.message||"No se pudo leer."}return}
+ if(b.id==="plimpx"){PLAN.imp=null;planDraw();return}
+ if(b.id==="plimpok"){planImpCargar();return}
+ if(b.dataset.impx!=null){PLAN.imp.L.splice(+b.dataset.impx,1);if(!PLAN.imp.L.length)PLAN.imp=null;planDraw();return}
+ if(b.dataset.impd!=null){const x=PLAN.imp.L[+b.dataset.impd];x.est=x.est===b.dataset.v?"":b.dataset.v;if(x.est==="Aprobado"&&!x.como.length)x.como=["presu","consejo"];planDraw();return}
+ if(b.dataset.impc!=null){const x=PLAN.imp.L[+b.dataset.impc],k=b.dataset.v,i=x.como.indexOf(k);if(i>=0)x.como.splice(i,1);else x.como.push(k);planDraw();return}
+ if(b.dataset.impq!=null){const x=PLAN.imp.L[+b.dataset.impq];x.sigue=x.sigue===b.dataset.v?"":b.dataset.v;planDraw();return}
+ if(b.id==="plfecha"){PLAN.fecha=!PLAN.fecha;planDraw();return}
+ if(b.id==="plterminar"){const a=planAsaSel();PLAN.resumen=true;if(a&&!a.hecha){a.hecha=true;planRun("planGuardarAsamblea",Object.assign({},a),me)}else planDraw();window.scrollTo(0,0);return}
+ if(b.id==="plvolver"){PLAN.resumen=false;planDraw();return}
+ if(b.id==="plcopres"){const a=planAsaSel();const t=planResumenTxt(a);(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast("Copiado.","ok",2500),()=>toast("No se pudo copiar: seleccioná el texto.","err",3000));return}
+ if(b.id==="plimpres"){const a=planAsaSel();planImprimir(`<div class="ih"><div><h1>Resumen de la asamblea</h1><small>${esc(a.cons)}</small></div></div><pre style="font:inherit;white-space:pre-wrap">${esc(planResumenTxt(a))}</pre>`,"Resumen asamblea "+a.cons);return}
+ if(b.dataset.plqui){const t=planD().temas.find(x=>x.tid===b.dataset.plqui);if(t)planGuardar(Object.assign({},t,{sigue:b.dataset.v}));return}
+ if(b.dataset.plag){PLAN.agrupar=b.dataset.plag;planDraw();return}
+ if(b.dataset.plpedtxt){const t=planPedidoTxt(b.dataset.plpedtxt);(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast("Pedido copiado: pegalo en WhatsApp o en un mail al gremio.","ok",4000),()=>toast("No se pudo copiar.","err",3000));return}
+ if(b.id==="plcancel"){PLAN.nuevo=false;planDraw();return}
+ if(b.id==="plok"){if(!me){pedirMe();return}const tit=$("pltit").value.trim();if(!tit){$("pltit").focus();return}const ed=typeof PLAN.nuevo==="object"?PLAN.nuevo:null,a=planAsaSel();
+  const x=ed?Object.assign({},ed,{tit,desc:$("pldesc").value.trim(),costo:planMoney($("plcosto").value)}):{tid:planNuevoId(),aid:a.aid,cons:PLAN.cons,anio:planD().anio,tit,desc:$("pldesc").value.trim(),costo:planMoney($("plcosto").value),origen:a.hecha||a.fecha===today()?"surgio":"llevado",est:"Para tratar",presus:[],creado:ahoraISO(),por:me};
+  PLAN.nuevo=false;planGuardar(x,ed?"Guardado.":"Tema agregado.");return}
+ if(b.id==="plquitar"){const ed=PLAN.nuevo;if(!confirm("¿Quitar este tema del temario?"))return;PLAN.nuevo=false;planD().temas=planD().temas.filter(x=>x.tid!==ed.tid);planDraw();planRun("planQuitarTema",ed.tid,me);return}
+ if(b.dataset.plsug!=null){if(!me){pedirMe();return}const s=planSugerencias(PLAN.cons)[+b.dataset.plsug];planGuardar({tid:planNuevoId(),aid:planAsaSel().aid,cons:PLAN.cons,anio:planD().anio,tit:s.tit,desc:s.det,sug:s.sug,origen:"sugerido",est:"Para tratar",presus:[],creado:ahoraISO(),por:me},"Agregado al temario.");return}
+ if(b.id==="plimp"){planImprimir(planTemarioHtml(planAsaSel()),"Temario "+PLAN.cons);return}
+ if(b.id==="plimpall"){planImprimir(planD().asambleas.slice().sort((a,b)=>(a.fecha+a.hora).localeCompare(b.fecha+b.hora)).map(a=>`<div style="break-after:page">${planTemarioHtml(a)}</div>`).join(""),"Temarios asambleas "+planD().anio);return}
+ if(t){const a=b.dataset.pla;if(!a)return;if(!me){pedirMe();return}
+  if(a==="editar"){PLAN.nuevo=t;planDraw();window.scrollTo(0,0);return}
+  if(a==="est"){const v=b.dataset.v,nv=t.est===v?"Para tratar":v,mov=t.rep&&(D.bitacora.some(e=>e.id===t.rep&&e.tipo!=="Alta")||D.adjuntos.some(x=>x.id===t.rep)||(typeof pagosDe==="function"&&pagosDe(t.rep).length)||facD().lista.some(f=>(f.reps||[]).some(x=>x.id===t.rep)));if(nv==="Para tratar"&&mov)toast("La mejora "+esc(t.rep)+" ya tiene movimientos: no se borra, queda postergada con todo su historial.","",6000);x=Object.assign({},t,{est:nv,decidio:me,decidido:ahoraISO()});if(nv==="Aprobado"&&(!x.como||!x.como.length)){x.como=["presu","consejo"]}if(nv==="Aprobado")PLAN.abierto=t.tid;else if(PLAN.abierto===t.tid)PLAN.abierto="";planGuardar(x,nv==="Para tratar"?"Vuelve a sin decidir.":nv+".");return}
+  if(a==="abrir"){PLAN.abierto=t.tid;planDraw();return}
+  if(a==="cerrar"){PLAN.abierto="";planDraw();return}
+  if(a==="como"){const k=b.dataset.v,c=(t.como||[]).slice(),i=c.indexOf(k);if(i>=0)c.splice(i,1);else c.push(k);planGuardar(Object.assign({},t,{como:c}));return}
+  if(a==="pedidoa"){PLAN.pedidoa=t.tid;planDraw();return}
+  if(a==="sigue"){planGuardar(Object.assign({},t,{sigue:b.dataset.v}));return}
+  if(a==="consejo"){planGuardar(Object.assign({},t,{consejo:today()}),"Anotado.");return}
+  if(a==="comp"){PLAN.desde=PLAN.vista==="pedir"?"pedir":"asam";PLAN.vista="comp";PLAN.tid=t.tid;PLAN.mano=null;PLAN.pega=false;planDraw();window.scrollTo(0,0);return}
+  if(a==="mejora"){const c=planConsDe(t.cons);const v={cons:t.cons,uf:"",tit:t.tit,desc:(t.desc?t.desc+". ":"")+"Aprobada en la asamblea "+planD().anio+".",tipo:"Mejora",est:"Aprobada en asamblea",pri:"Normal",rub:"",resp:t.sigue||me,paga:t.paga||"",comp:t.inicio?t.inicio+"-01":"",presu:t.elegido?((t.presus||[]).find(p=>p.contratista===t.elegido)||{}).importe||"":"",prov:t.elegido||""};
+   toast("Creando la mejora…","",0);run("guardarReparacion",v,me,"Desde el plan anual: "+t.tit).then(res=>{const id=res&&(res.id||(res.item&&res.item.id));if(typeof refrescar==="function")setTimeout(refrescar,500);planGuardar(Object.assign({},t,{rep:id||"cargada"}),"Mejora "+(id||"")+" creada: se sigue en Mejoras.")}).catch(err=>toast("No se pudo crear: "+esc(String(err.message||err)),"err",5000));return}
+ }
+ const T=planD().temas.find(x=>x.tid===PLAN.tid);if(!T)return;
+ if(b.id==="plcopia"){planAbrirClaude(planPrompt(T),"los PDF de los presupuestos");return}
+ if(b.id==="plpega"){PLAN.pega=true;PLAN.mano=null;planDraw();const x=$("plpegtx");x.focus();if(navigator.clipboard&&navigator.clipboard.readText)navigator.clipboard.readText().then(s=>{if(s&&s.includes("presupuestos"))x.value=s}).catch(()=>{});return}
+ if(b.id==="plpegx"){PLAN.pega=false;planDraw();return}
+ if(b.id==="plpegok"){try{const L=planPegar(T,$("plpegtx").value);PLAN.pega=false;planGuardar(Object.assign({},T,{presus:(T.presus||[]).concat(L)}),`Se cargaron ${L.length} presupuesto${L.length>1?"s":""}. Revisá que estén bien.`)}catch(err){$("plpegerr").textContent=err.message||"No se pudo leer la respuesta."}return}
+ if(b.id==="plmano"){PLAN.mano={};PLAN.pega=false;planDraw();return}
+ if(b.dataset.plpe){PLAN.mano=Object.assign({},(T.presus||[]).find(p=>p.pid===b.dataset.plpe));PLAN.pega=false;planDraw();return}
+ if(b.id==="plmx"){PLAN.mano=null;planDraw();return}
+ if(b.id==="plmok"){const m=Object.assign({},PLAN.mano);root.querySelectorAll("[data-plm]").forEach(i=>{m[i.dataset.plm]=i.dataset.plm==="importe"?planMoney(i.value):i.value.trim()});if(!m.contratista){toast("Falta el contratista.","err",3000);return}
+  if(!m.pid){m.pid=planNuevoId();m.por=me||"";m.cuando=ahoraISO()}const L=(T.presus||[]).filter(p=>p.pid!==m.pid);const i=(T.presus||[]).findIndex(p=>p.pid===m.pid);if(i>=0)L.splice(i,0,m);else L.push(m);PLAN.mano=null;planGuardar(Object.assign({},T,{presus:L}),"Guardado.");return}
+ if(b.id==="plmdel"){const pid=PLAN.mano.pid;PLAN.mano=null;planGuardar(Object.assign({},T,{presus:(T.presus||[]).filter(p=>p.pid!==pid)}),"Quitado.");return}
+ if(b.dataset.plel!=null){if(!b.dataset.plel){planElegirRun(T,"","",false);return}PLAN.elige=b.dataset.plel;planDraw();return}
+ if(b.id==="plelx"){PLAN.elige="";planDraw();return}
+ if(b.id==="plelok"){planElegirRun(T,PLAN.elige,"",$("plelpag")&&$("plelpag").checked);return}
+ if(b.dataset.plup!=null){PLAN.upPid=b.dataset.plup;$("plpdfin").click();return}
+ if(b.id==="pllisto"){planGuardar(Object.assign({},T,{presuListo:!T.presuListo}),T.presuListo?"Listo.":"Anotado: ya se puede comparar.");return}
+ if(b.id==="plimpc"){planImprimir(planCompHtml(T),"Comparativo "+T.cons+" - "+T.tit);return}
+});
+document.addEventListener("change",e=>{const el=e.target;if(!el.closest||!el.closest("#plan"))return;
+ if(el.id==="plpdfin"){const T=planD().temas.find(x=>x.tid===PLAN.tid);const F=[...el.files];el.value="";if(T&&F.length)planSubirPdfs(T,F,PLAN.upPid||"");return}
+ if(el.dataset.imf){const x=PLAN.imp&&PLAN.imp.L[+el.dataset.i];if(!x)return;const k=el.dataset.imf;x[k]=k==="tope"?planMoney(el.value):k==="cuotas"?(+el.value||""):el.value;if(k!=="tit")planDraw();return}
+ if(el.dataset.plf){const tc=el.closest("[data-tid]"),t=planD().temas.find(x=>x.tid===tc.dataset.tid);if(!t)return;if(!me){pedirMe();return}const k=el.dataset.plf;if(k==="pedidoA")PLAN.pedidoa="";planGuardar(Object.assign({},t,{[k]:k==="cuotas"?(+el.value||""):k==="tope"?planMoney(el.value):el.value}),k==="inicio"&&el.value?"Fechas propuestas para "+planMes(el.value)+".":"");return}
+ const a=planAsaSel();if(!a)return;
+ if(["plfe","plho","pllu","plno"].includes(el.id)){if(!me){pedirMe();return}const x=Object.assign({},a,{fecha:$("plfe").value,hora:$("plho").value,lugar:$("pllu").value.trim(),nota:$("plno").value.trim()});Object.assign(a,x);planDraw();planRun("planGuardarAsamblea",x,me)}});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="plrapido"){e.preventDefault();$("plrapok").click()}if(e.key==="Enter"&&e.target.id==="plpedin"){e.preventDefault();e.target.blur()}});
+document.addEventListener("input",e=>{if(e.target.id==="plqo"){PLAN.filtroO=e.target.value;const p=e.target.selectionStart;planDraw();const q=$("plqo");q.focus();q.setSelectionRange(p,p);return}if(e.target.id==="plq"){PLAN.filtro=e.target.value;const p=e.target.selectionStart;planDraw();const q=$("plq");q.focus();q.setSelectionRange(p,p)}});
+{const _rp=render;render=function(){const s=$("plan");if($("fab"))$("fab").hidden=tipoF==="plan";if(tipoF==="plan"){["stats","lst","kpis","flow","facs"].forEach(i=>{if($(i))$(i).hidden=true});s.hidden=false;planDraw();return}if(s)s.hidden=true;_rp.apply(this,arguments)}}
 
 refrescar();
 if(!me)pedirMe();
