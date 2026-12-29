@@ -580,6 +580,9 @@ textarea{min-height:70px}
 #facver{position:fixed;inset:0;z-index:70;background:rgba(10,12,35,.7);display:grid;place-items:center;padding:20px}#facver>div{background:var(--bg);border-radius:16px;padding:18px;max-width:440px;width:100%;display:grid;gap:10px}
 #facver h3{margin:0;font-size:17px}#facver p{margin:0;font-size:13px;word-break:break-all}#facver nav{display:flex;flex-wrap:wrap;gap:8px}#facver nav .btn{text-decoration:none;display:inline-flex;align-items:center}
 .facno small{flex-basis:100%}
+.faclimp{margin:-4px 0 12px}.faclimpb{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-top:8px;display:grid;gap:8px;font-size:14px}.faclimpb p{margin:0}
+.facrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.facrow input[type=date],#facdesde{min-height:32px;border:1px solid var(--line);border-radius:8px;padding:0 6px;font:inherit;width:auto!important;display:inline-block}.facsub{margin:4px 0 8px;font-weight:700}.facesp{flex-basis:100%;background:rgba(224,161,0,.12);border-radius:8px;padding:6px 10px;font-size:13.5px}
+
 #facmano{position:fixed;inset:0;z-index:70;background:rgba(10,12,35,.7);display:grid;place-items:center;padding:16px;overflow:auto}
 #facmano form{background:var(--bg);border-radius:16px;padding:18px;max-width:560px;width:100%;display:grid;gap:10px}#facmano h3{margin:0}#facmano p{margin:0;font-size:13px;word-break:break-word}
 #facmano label{display:grid;gap:4px;font-size:13.5px;font-weight:600}#facmano label.chk{display:flex;font-weight:400}#facmano input:not([type=checkbox]),#facmano select,#facmano textarea{min-height:40px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font:inherit;font-weight:400}
@@ -804,7 +807,7 @@ function quienDeVerdad(){if(orqTemp.op&&Date.now()<orqTemp.hasta)return Promise.
   d.innerHTML=`<div role="dialog" aria-modal="true" aria-labelledby="mebt"><h2 id="mebt">¿Quién está guardando?</h2><p>Esta PC está como ORQUESTADORA. Para que quede quién lo hizo, elegí tu nombre (vale por 10 minutos).</p><nav>${ops.map(o=>`<button type="button" data-me="${esc(o)}">${esc(o)}</button>`).join("")}</nav><button type="button" data-no="1">Cancelar</button></div>`;
   d.addEventListener("click",e=>{const b=e.target.closest("[data-me]");if(b){d.remove();orqTemp={op:b.dataset.me,hasta:Date.now()+10*60000};ok(b.dataset.me)}else if(e.target.closest("[data-no]")){d.remove();ko(new Error("No se guardó: elegí quién sos."))}});
   document.body.appendChild(d)})}
-const run=(fn,...a)=>(me===ORQ&&!SOLO_LEER.includes(fn)&&!(fn==="registrarFacturas"&&a[2]==="lector")&&a.includes(ORQ)?quienDeVerdad().then(op=>a.map(x=>x===ORQ?op:x)):Promise.resolve(a))
+const run=(fn,...a)=>(me===ORQ&&!SOLO_LEER.includes(fn)&&!(fn==="registrarFacturas"&&a[2]==="lector")&&!(fn==="marcarVistos"&&typeof FACU!=="undefined"&&FACU.enLector)&&a.includes(ORQ)?quienDeVerdad().then(op=>a.map(x=>x===ORQ?op:x)):Promise.resolve(a))
   .then(b=>new Promise((ok,ko)=>google.script.run.withSuccessHandler(ok).withFailureHandler(ko)[fn](...b)));
 
 /* Búsqueda tolerante a errores de tipeo */
@@ -939,7 +942,11 @@ const ctrlVal=box=>box.hidden?{dias:0}:(box._c||{dias:0});
 const faltaG=r=>D.listas.avisarFaltaGremio!==false&&isOpen(r)&&etapasDe(r.id).some(e=>e.estado==="En curso"&&!String(e.gremio||"").trim());
 const esCoord=t=>{const x=String(t.texto||"");return x.startsWith("¿Coordinó visita ")||(x.startsWith("Ver si ")&&/coordinó visita$/.test(x))};
 const esControl=t=>String(t.texto||"").startsWith("Ver si ")||esCoord(t);
-const etapasDe=id=>(D.etapas||[]).filter(e=>e.rep===id).sort((a,b)=>a.orden-b.orden);
+// en una reparación cerrada, una etapa que quedó abierta se muestra terminada con la fecha del cierre (las cerradas antes de la v46)
+const fechaCierre=id=>{const c=novs(id).filter(e=>e.tipo==="Estado"&&/→ Cerrada$/.test(e.x)).map(e=>String(e.t)).sort().pop();return c?c.slice(0,10):""};
+const etapasDe=id=>{const E=(D.etapas||[]).filter(e=>e.rep===id).sort((a,b)=>a.orden-b.orden),r=D.items.find(x=>x.id===id);
+  if(!r||r.est!=="Cerrada"||E.every(e=>e.estado==="Terminada"))return E;const f=fechaCierre(id)||String(r.mod||"").slice(0,10)||today();
+  return E.map(e=>e.estado==="Terminada"?e:Object.assign({},e,{estado:"Terminada",fin:e.fin||f,inicio:e.inicio||f}))};
 const etapaTxt=r=>{const E=etapasDe(r.id);if(!E.length)return "";if(r.espejo&&E.some(e=>e.para))return r.espejo.map(u=>{const st=espEstado(r,u.uf);return u.uf+": "+(!st?"—":st.fin?"terminado":String(st.e.rub||"etapa").toLowerCase())}).join(" · ");const c=E.find(e=>e.estado==="En curso");const n=E.length;
   if(c)return `Etapa ${E.indexOf(c)+1} de ${n} · ${c.rub?c.rub+" ":""}${c.gremio?"("+c.gremio+")":""}`.replace(" ()","");
   if(E.every(e=>e.estado==="Terminada"))return `${n} etapa${n>1?"s":""} terminada${n>1?"s":""}`;return `${n} etapa${n>1?"s":""}`};
@@ -1478,9 +1485,12 @@ function infModo(m){$("inf").dataset.modo=m;if(m!=="reg")$("infpage").className=
 const regNombre=r=>[r.id,corto(r.cons),r.uf].filter(Boolean).join(" ").replace(/[\\/:*?"<>|]+/g,"-")+" - Gestión interna";
 function showReg(){const r=regR;if(!r)return;const fotos=$("inffotos").checked,fd=t=>dmy(String(t).slice(0,10)),fh=t=>dmyh(String(t));
   const c=(D.listas.consorcios||[]).find(x=>x.v===r.cons)||{},lg=getComputedStyle(document.querySelector(".mark .logo")).backgroundImage;
-  const B=novs(r.id).concat(regExtra).slice().sort((a,b)=>String(a.t).localeCompare(String(b.t)));
-  const alta=r.alta||String(r.creado||"").slice(0,10),cierre=[...B].reverse().find(e=>e.tipo==="Estado"&&/Cerrada/.test(e.x));
-  const carga=B.find(e=>e.tipo==="Alta");const E=etapasDe(r.id),A=D.adjuntos.filter(a=>a.id===r.id),P=typeof pagosDe==="function"?pagosDe(r.id):[],T=tareasDe?tareasDe(r.id):[];
+  const B0=novs(r.id).concat(regExtra).filter(e=>e.tipo!=="Recordatorio").slice().sort((a,b)=>String(a.t).localeCompare(String(b.t)));
+  // el cierre va en una sola línea: si no se escribió nada, la nota automática "Reparación cerrada." no se repite
+  const B=B0.filter(e=>!(e.tipo==="Nota"&&String(e.x).trim()==="Reparación cerrada."&&B0.some(x=>x.tipo==="Estado"&&/→ Cerrada$/.test(x.x)&&Math.abs(new Date(x.t)-new Date(e.t))<3*60000)));
+  const alta=r.alta||String(r.creado||"").slice(0,10),cierre=[...B].reverse().find(e=>e.tipo==="Estado"&&/Cerrada/.test(e.x)),cerr=r.est==="Cerrada";
+  const dias=cierre?Math.max(0,Math.round((new Date(String(cierre.t).slice(0,10))-new Date(alta))/864e5)):0;
+  const carga=B.find(e=>e.tipo==="Alta");const E=etapasDe(r.id).map(e=>cerr&&e.estado!=="Terminada"?Object.assign({},e,{estado:"Terminada",fin:e.fin||today(),inicio:e.inicio||today()}):e),A=D.adjuntos.filter(a=>a.id===r.id),P=typeof pagosDe==="function"?pagosDe(r.id):[],T=tareasDe?tareasDe(r.id):[];
   const dato=(k,v)=>v!==""&&v!=null?`<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`:"";
   const fila=e=>{const a=adjDe(e);return `<tr><td class="f">${esc(fh(e.t))}</td><td>${esc(e.op||"—")}</td><td><span class="tp">${esc(a?(a.cat||"Archivo"):e.tipo)}</span></td><td>${e.uf?`<span class="uf">${esc(e.uf)}</span>`:""}${esc(e.x)}${fotos&&a&&a.cat!=="Presupuesto"&&String(a.mime||"").indexOf("video")!==0?`<div class="fts">${imgMini(a.fileId,a.nombre,320)}</div>`:""}</td></tr>`};
   $("infpage").className="infpage reg";
@@ -1489,7 +1499,7 @@ function showReg(){const r=regR;if(!r)return;const fotos=$("inffotos").checked,f
    ${dato("Consorcio",c.nom?(c.cod?c.cod+" - ":"")+c.nom:r.cons)}${dato("Dirección",c.dir||"")}${dato("UF / sector",r.uf||"Espacio común")}
    ${dato("Rubro",r.rub||"")}${dato("Prioridad",r.pri||"")}${dato("Estado",r.est||"")}
    ${dato("Responsable",r.resp||"")}${dato("Gremio encargado",(r.prov||"")+(r.provtel?" ("+r.provtel+")":""))}${dato("Quién avisó",r.aviso||"")}
-   ${dato("Fecha del reclamo",fd(alta))}${dato("Cargó",carga?carga.op+" · "+fh(carga.t):r.por||"")}${dato("Cerrada",cierre?fh(cierre.t)+" · "+cierre.op+" ("+Math.max(0,Math.round((new Date(String(cierre.t).slice(0,10))-new Date(alta))/864e5))+" días)":"")}
+   ${dato("Fecha del reclamo",fd(alta))}${dato("Cargó",carga?carga.op+" · "+fh(carga.t):r.por||"")}${dato("Cerrada",cierre?fh(cierre.t)+" · "+cierre.op+" ("+dias+(dias===1?" día)":" días)"):"")}
    ${dato("Presupuesto",r.presu!==""&&r.presu!=null?money(r.presu):"")}${dato("Monto final",r.final!==""&&r.final!=null?money(r.final):"")}${dato("Quién paga",r.paga||"")}
    ${dato("Garantía hasta",r.gar?fd(r.gar):"")}${dato("Viene de",r.origen||"")}${dato("Daños vinculados",D.items.filter(x=>x.origen===r.id).map(x=>x.id+(x.uf?" ("+x.uf+")":"")).join(", "))}</div>
   <h2>El problema</h2><p class="rnota">${esc(r.desc||r.tit||"")}</p>
@@ -1727,6 +1737,7 @@ async function estRun(est,nota){
   if(!cur||ocupado)return;if(!me){pedirMe();return}
   const prev=cur.est;$("f_est").value=est;const v=readF();delete v.nota;v.id=cur.id;v.idata=cur.idata;v.tipo=tipoForm;v.control={dias:0};
   if(CERR.includes(est)){const r=D.items.find(x=>x.id===cur.id);if(r)Object.assign(r,{est});const rr=r||cur;closeF();render();guardarFondo(v,nota||"",[],null,cur?cur.tit:v.tit);
+    if(est==="Cerrada")(D.etapas||[]).forEach(e=>{if(e.rep===v.id&&e.estado!=="Terminada"){e.estado="Terminada";e.fin=e.fin||today();e.inicio=e.inicio||today()}});
     if(est==="Cerrada"&&rr)regAbrir(rr,[{t:ahoraISO(),op:me,tipo:"Estado",x:"Estado: "+prev+" → Cerrada"},...(nota?[{t:ahoraISO(),op:me,tipo:"Nota",x:nota}]:[])],true);return}
   {const r=D.items.find(x=>x.id===cur.id);if(r)r.est=est;showResumen();render()}
   ocupado=true;aviso("Guardando…",true);
@@ -1980,12 +1991,40 @@ const facPuedeLeer=()=>typeof window.showDirectoryPicker==="function";
 function facLectorHtml(){const u=facD().ultima||{},pc=(()=>{try{return localStorage.getItem("fac_pc")||""}catch(e){return ""}})();
  const est=FACU.lector;
  return `<div class="facbar"><span>📂 Carpeta de facturas <span class="mut">(solo lectura: no mueve ni borra nada)</span></span><span class="mut">${u.cuando?`Revisada ${esc(dmyh(u.cuando))}${u.pc?" en "+esc(u.pc):""}${u.op&&u.op!==ORQ?" ("+esc(u.op)+")":""}`:"Todavía no se revisó"}</span>
-  ${facPuedeLeer()?(est==="ok"?`<span class="mut">Esta PC: <b>${esc(pc)}</b> · lee sola todos los días a las <input type="time" id="fachora" value="${esc(facHora())}" aria-label="Hora de lectura diaria"></span><button type="button" class="btn" id="facrev">↻ Revisar ahora</button>`:est==="permiso"?`<button type="button" class="btn pri" id="facperm">Permitir leer la carpeta</button>`:est==="leyendo"?`<span><b>${esc(FACU.lectorMsg)}</b></span>`:`<button type="button" class="btn" id="facconn">Conectar la carpeta en esta PC</button>`):""}
+  ${facPuedeLeer()?(est==="ok"?`<span class="mut">Esta PC: <b>${esc(pc)}</b> · lee sola todos los días a las <input type="time" id="fachora" value="${esc(facHora())}" aria-label="Hora de lectura diaria"> · primera lectura: facturas desde el <input type="date" id="facdesde" value="${esc(facISO(facDesde()))}" aria-label="Leer facturas desde"></span><button type="button" class="btn" id="facrev">↻ Revisar ahora</button>`:est==="permiso"?`<button type="button" class="btn pri" id="facperm">Permitir leer la carpeta</button>`:est==="leyendo"?`<span><b>${esc(FACU.lectorMsg)}</b></span><button type="button" class="btn" id="facparar">⏸ Frenar</button>`:`<button type="button" class="btn" id="facconn">Conectar la carpeta en esta PC</button>`):""}
+  ${est==="ok"&&FACU.arranca&&facFalta()?`<span class="facesp">Hay facturas sin leer: la lectura sigue sola a las ${esc(new Date(FACU.arranca).toLocaleTimeString("es-AR",{hour:"2-digit",minute:"2-digit"}))}. Si querés, limpiá antes. <button type="button" class="btn lnk" id="facrev2">Seguir ahora</button></span>`:""}
   ${FACU.lectorMsg&&est!=="leyendo"?`<span class="mut">${esc(FACU.lectorMsg)}</span>`:""}<button type="button" class="btn" id="facmano_b">＋ Cargar factura a mano</button></div>`}
+function facLimpHtml(P){const A=facD().anteriores||{n:0};
+ return `<div class="faclimp"><button type="button" class="btn" id="faclimp" aria-expanded="${!!FACU.limpiar}">🧹 Limpiar pendientes${A.n?` · ${A.n} apartadas`:""}</button>${FACU.limpiar?`<div class="faclimpb">
+  <p><b>Apartar de una vez</b> las facturas “Para confirmar” con fecha anterior a una fecha. No se borran: quedan apartadas, no vuelven a entrar cuando se lee la carpeta y se pueden recuperar. Las asociadas a reparaciones no se tocan.</p>
+  <div class="facrow"><button type="button" class="btn pri" id="faclimphoy">Empezar desde hoy: apartar las ${P.length} pendientes</button></div>
+  <div class="facrow"><label>o apartar las anteriores al <input type="date" id="faclimpf" value="${esc(facISO(Date.now()-30*864e5))}"></label><button type="button" class="btn" id="faclimpok">Apartar</button></div>
+  ${A.n?`<p class="mut">Apartadas: <b>${A.n}</b>${A.desde?` (facturas del ${esc(dmy(A.desde))} al ${esc(dmy(A.hasta))})`:""}.</p><div class="facrow"><label>Recuperar las apartadas desde el <input type="date" id="facrecf" value="${esc(A.hasta||today())}"></label><button type="button" class="btn" id="facrecok">Recuperar</button></div>`:""}
+ </div>`:""}</div>`}
+function facLimpiar(fecha,hoy){if(!me){pedirMe();return}if(!/^\d{4}-\d{2}-\d{2}$/.test(fecha))return;
+ const n=facPend().filter(f=>String(f.fecha||f.leida||"").slice(0,10)<fecha).length,aca=!!facDir&&FACU.lector!=="permiso";
+ if(!confirm(hoy?`Se apartan las ${n} facturas pendientes y se dan por vistos los archivos que hoy están en la carpeta. Todo archivo que llegue después va a entrar, tenga la fecha que tenga. ¿Seguro?`:`Se apartan ${n} facturas pendientes con fecha anterior al ${dmy(fecha)}. ¿Seguro?`))return;
+ (async()=>{try{
+  if(hoy&&aca){ // en la PC que ve la carpeta: frena la lectura y da por vistos los archivos de hoy (sin leerlos)
+   if(facOcupado){FACU.parar=true;toast("Frenando la lectura…","",0);while(facOcupado)await new Promise(r=>setTimeout(r,300))}
+   toast("Revisando la carpeta…","",0);facOcupado=true;
+   try{const ya=await run("facturasLeidas"),A=new Set(ya.archivos||[]),todos=await facArchivos(facDir,"",0,[]),nom=todos.map(x=>x.ruta.split("/").pop()).filter(x=>!A.has(x));
+    for(let i=0;i<nom.length||i===0;i+=500){toast(`Dando por vistos ${Math.min(i+500,nom.length)} de ${nom.length} archivos…`,"",0);await run("marcarVistos",nom.slice(i,i+500),me,i+500>=nom.length)}}
+   finally{facOcupado=false}
+   try{localStorage.setItem("fac_ultima_lectura",String(Date.now()))}catch(e){}FACU.arranca=0;}
+  toast("Apartando…","",0);let res=await run("archivarAnteriores",fecha,me);
+  if(hoy&&!aca)res=Object.assign(await run("pedirCorte",me),{n:res.n});
+  FACU.limpiar=false;facListo(res);
+  toast(`Listo: se apartaron ${res.n} facturas.`+(hoy?(aca?" Los archivos que hoy están en la carpeta quedan como vistos; lo que llegue después entra normal.":" Esta PC no ve la carpeta: la orquestadora da por vistos los archivos de hoy en su próxima lectura."):""),"ok",6000)}
+ catch(err){facErr(err)}})()}
+function facRecuperar(desde){if(!me){pedirMe();return}toast("Recuperando…","",0);run("recuperarAnteriores",desde||"",me).then(res=>{facListo(res);toast(`Volvieron ${res.n} facturas a “Para confirmar”.`,"ok",3500)}).catch(facErr)}
 function facDraw(){facBadge();if(!$("facbody"))return;if(!D.facturas){$("facbody").innerHTML='<div class="empty">Falta preparar la planilla: en Apps Script ejecutá <b>configurar</b> y hacé una nueva versión.</div>';return}
  const L=facD().lista,P=facPend(),S=L.filter(f=>f.estado==="serv"||f.estado==="no").sort((a,b)=>String(b.cuando||b.leida).localeCompare(String(a.cuando||a.leida))),K=L.filter(f=>f.estado==="conf").sort((a,b)=>String(b.cuando).localeCompare(String(a.cuando)));
  $("facbody").innerHTML=facLectorHtml()+`
- <h3 class="fach3">Para confirmar <span class="mut">(${P.length})</span></h3>${P.map(facCard).join("")||'<div class="empty">No hay facturas para confirmar. 👌</div>'}
+ ${facLimpHtml(P)}<h3 class="fach3">Para confirmar <span class="mut">(${P.length})</span></h3>${(()=>{if(!P.length)return '<div class="empty">No hay facturas para confirmar. 👌</div>';
+  const con=[],sin=[];P.forEach(f=>{const C=facCands(f);(facSug(C).length||C.some(c=>c.p>=4)?con:sin).push(f)});const mas=FACU.mas||{},lc=mas.con||40,ls=mas.sin||40;
+  return (con.length?`<p class="mut facsub">Con una reparación posible (${con.length})</p>`+con.slice(0,lc).map(facCard).join("")+(con.length>lc?`<button type="button" class="btn" data-facmas="con">Ver ${Math.min(40,con.length-lc)} más</button>`:""):'<p class="mut">Ninguna coincide con una reparación cargada.</p>')
+   +(sin.length?`<details class="facdet"${FACU.verSin?" open":""} data-fd="verSin"><summary>Sin reparación posible (${sin.length})</summary><p class="mut">No coinciden con ninguna reparación del consorcio. Revisalas cuando tengas tiempo: usá “Buscar otra” o “No es de una reparación”.</p>${FACU.verSin?sin.slice(0,ls).map(facCard).join("")+(sin.length>ls?`<button type="button" class="btn" data-facmas="sin">Ver ${Math.min(40,sin.length-ls)} más</button>`:""):""}</details>`:"")})()}
  <details class="facdet"${FACU.verConf?" open":""} data-fd="verConf"><summary>Confirmadas (${K.length})</summary>${K.map(f=>`<div class="facmini">✓ <b>${esc(f.emisor)}</b> · ${esc(f.tipo)} ${esc(f.nro)} · ${esc(money(f.total))} → ${f.reps.map(x=>`<button type="button" class="verrep" data-ver="${esc(x.id)}">${esc(x.id)}</button>${x.monto?" ("+esc(money(x.monto))+")":""}`).join(" ")} <span class="mut">· confirmó ${esc(f.por)} ${esc(dmyh(f.cuando))}</span> ${f.pdf?`<button type="button" class="btn lnk" data-pdf="${esc(f.fid)}">Ver factura</button>`:""}<button type="button" class="btn lnk" data-fvolver="${esc(f.fid)}">Deshacer</button></div>`).join("")||'<p class="mut">Ninguna en los últimos 6 meses.</p>'}</details>
  <details class="facdet"${FACU.verServ?" open":""} data-fd="verServ"><summary>Descartadas (${S.length})</summary><p class="mut">Se descartan solas las de servicios (internet, cable, luz, gas, agua, abonos, artículos de limpieza) y las de emisores marcados como servicio. Las de gremios se descartan de a una. Si alguna era de una reparación, devolvela.</p>${S.map(f=>`<div class="facmini">✕ <b>${esc(f.emisor||f.archivo)}</b> · ${esc(f.tipo)} ${esc(f.nro)} · ${esc(money(f.total))} <span class="mut">· ${esc(f.motivo||(f.estado==="serv"?"Servicio":"No es de una reparación"))}${f.por?" · "+esc(f.por):""}</span> ${f.pdf?`<button type="button" class="btn lnk" data-pdf="${esc(f.fid)}">Ver factura</button>`:""}<button type="button" class="btn lnk" data-fvolver="${esc(f.fid)}">Es de una reparación</button></div>`).join("")||'<p class="mut">Ninguna.</p>'}</details>`}
 const facListo=res=>{if(res&&res.datos){D=res.datos;if(cur)cur=D.items.find(x=>x.id===cur.id)||cur}render()};
@@ -2022,7 +2061,7 @@ function facDeRep(id){const L=facD().lista.filter(f=>f.estado==="conf"&&f.reps.s
  const _rd=render;render=function(){if(tipoF==="fac"){$("stats").hidden=true;$("lst").hidden=true;$("kpis").hidden=true;$("flow").hidden=true;$("facs").hidden=false;facDraw();return}$("facs").hidden=true;_rd.apply(this,arguments);facBadge()};}
 document.addEventListener("click",e=>{const k=e.target.closest&&e.target.closest("[data-pdf]");if(k&&(k.closest("#resumen")||k.closest("#repovb"))){e.preventDefault();e.stopPropagation();facPdf(k.dataset.pdf)}},true);
 $("facs").addEventListener("click",e=>{const t=e.target,d=t.dataset||{};let k;
- if(t.closest("summary")){const x=t.closest("details");setTimeout(()=>{FACU[x.dataset.fd]=x.open},0);return}
+ if(t.closest("summary")){const x=t.closest("details");setTimeout(()=>{FACU[x.dataset.fd]=x.open;if(x.dataset.fd==="verSin")facDraw()},0);return}
  if((k=t.closest("[data-ver]"))){verRep(k.dataset.ver);return}
  if((k=t.closest("[data-fadd]"))){FACU.abiertas[k.dataset.fadd].reps[k.dataset.id]="";delete FACU.buscar[k.dataset.fadd];facDraw();return}
  if((k=t.closest("[data-pdf]"))){facPdf(k.dataset.pdf);return}
@@ -2036,9 +2075,16 @@ $("facs").addEventListener("click",e=>{const t=e.target,d=t.dataset||{};let k;
  else if(d.fvolver)facVolver(d.fvolver);
  else if(t.id==="facconn")facConectar();
  else if(t.id==="facperm")facPermiso();
- else if(t.id==="facrev")facLeer(true);
- else if(t.id==="facmano_b")facManoElegir()});
+ else if(t.id==="facrev"||t.id==="facrev2"){FACU.arranca=0;facLeer(true)}
+ else if(t.id==="facmano_b")facManoElegir();
+ else if(t.id==="facparar"){FACU.parar=true;t.disabled=true;t.textContent="Frenando…"}
+ else if(t.id==="faclimp"){FACU.limpiar=!FACU.limpiar;facDraw()}
+ else if(t.id==="faclimpok")facLimpiar($("faclimpf").value);
+ else if(t.id==="faclimphoy")facLimpiar(facISO(Date.now()+864e5),true);
+ else if(t.id==="facrecok")facRecuperar($("facrecf").value);
+ else if(d.facmas){FACU.mas=FACU.mas||{};FACU.mas[d.facmas]=(FACU.mas[d.facmas]||40)+40;facDraw()}});
 $("facs").addEventListener("change",e=>{const t=e.target;
+ if(t.id==="facdesde"&&/^\d{4}-\d{2}-\d{2}$/.test(t.value)){const [y,m,d]=t.value.split("-").map(Number);try{localStorage.setItem("fac_desde",String(new Date(y,m-1,d).getTime()))}catch(x){}toast("Listo: se leen las facturas desde el "+esc(dmy(t.value))+". Las que ya entraron no cambian: para apartarlas usá “Limpiar pendientes”.","ok",5000);return}
  if(t.id==="fachora"&&/^\d{2}:\d{2}$/.test(t.value)){try{localStorage.setItem("fac_hora",t.value);localStorage.setItem("fac_ultima_lectura",String(Date.now()))}catch(x){}toast("Listo: la carpeta se va a leer todos los días a las "+esc(t.value)+".","ok",3000);return}
  if(t.dataset.fc){const s=FACU.abiertas[t.dataset.fc].reps;if(t.checked)s[t.value]="";else delete s[t.value];facDraw()}
  else if(t.dataset.fg){FACU.abiertas[t.dataset.fg].grem=t.value}});
@@ -2056,12 +2102,15 @@ async function facConectar(){try{
   pc=prompt("¿Cómo se llama esta PC? (se muestra en la pestaña Facturas)",pc||"Orquestadora");if(pc===null)return;
   const dias=prompt("La primera vez, ¿de cuántos días para atrás leo las facturas? (después lee solo las nuevas)","60");if(dias===null)return;
   facDir=await window.showDirectoryPicker({id:"facturas",mode:"read"});
-  try{await facIDB("put",facDir)}catch(e){toast("Ojo: este navegador no recuerda la carpeta; la vas a tener que conectar cada vez.","err",5000)}try{localStorage.setItem("fac_pc",pc.trim()||"PC de la oficina");localStorage.setItem("fac_desde",String(Date.now()-(Math.max(1,+dias||60))*864e5))}catch(e){}
+  try{await facIDB("put",facDir)}catch(e){toast("Ojo: este navegador no recuerda la carpeta; la vas a tener que conectar cada vez.","err",5000)}try{localStorage.setItem("fac_pc",pc.trim()||"PC de la oficina");localStorage.setItem("fac_desde",String(Date.now()-(Math.max(1,+dias||60))*864e5));localStorage.setItem("fac_conectada",String(Date.now()))}catch(e){}
   FACU.lector="ok";facLeer(true)}catch(e){if(e&&e.name!=="AbortError")facErr(e)}}
 async function facPermiso(){try{if(!facDir)facDir=await facIDB("get");if(facDir&&(await facDir.requestPermission({mode:"read"}))==="granted"){FACU.lector="ok";facLeer(true)}}catch(e){facErr(e)}}
 async function facIniciar(){if(!facPuedeLeer())return;try{facDir=await facIDB("get")}catch(e){facDir=null}if(!facDir)return;
  const p=await facDir.queryPermission({mode:"read"}).catch(()=>"prompt");FACU.lector=p==="granted"?"ok":"permiso";if(tipoF==="fac")facDraw();
- if(p==="granted"){setTimeout(facAuto,8000);setInterval(facAuto,60000)}}
+ try{if(!localStorage.getItem("fac_conectada"))localStorage.setItem("fac_conectada",String(Date.now()))}catch(e){}
+ // al abrir espera 3 minutos antes de seguir solo, así hay tiempo de limpiar o frenar
+ if(p==="granted"){FACU.arranca=Date.now()+3*60000;if(tipoF==="fac")facDraw();setTimeout(()=>{FACU.arranca=0;facAuto()},3*60000);setInterval(()=>{if(!FACU.arranca)facAuto()},60000)}}
+const facFalta=()=>{let u=0;try{u=+localStorage.getItem("fac_ultima_lectura")||0}catch(e){}return u<facUltimoCierre()};
 // Lectura automática: una vez por día, a la hora de cierre (17:00 si no se cambió). Si a esa hora la app estaba cerrada,
 // lee lo pendiente apenas se abre en esta PC. "Revisar ahora" se puede usar cuando quieran y no saltea la del cierre.
 const facHora=()=>{let h="15:00";try{h=localStorage.getItem("fac_hora")||h}catch(e){}return /^\d{2}:\d{2}$/.test(h)?h:"15:00"};
@@ -2077,29 +2126,41 @@ async function facTexto(buf){const pdfjs=await facPdfjs();const doc=await pdfjs.
 async function facArchivos(dir,pre,prof,out){for await(const [n,h] of dir.entries()){if(h.kind==="directory"){if(prof<2)await facArchivos(h,pre+n+"/",prof+1,out)}else if(/\.(pdf|jpe?g|png)$/i.test(n))out.push({ruta:pre+n,h})}return out}
 const facB64=buf=>{const u=new Uint8Array(buf);let s="";for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)};
 let facOcupado=false;
-async function facLeer(aMano){if(facOcupado||!facDir)return;facOcupado=true;
+const facISO=ms=>{if(!ms)return "";const d=new Date(+ms);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const facDesde=()=>{try{return +localStorage.getItem("fac_desde")||0}catch(e){return 0}};
+async function facLeer(aMano){if(facOcupado||!facDir)return;facOcupado=true;FACU.enLector=true;FACU.parar=false;
  const msg=t=>{FACU.lectorMsg=t;if(tipoF==="fac")facDraw()};FACU.lector="leyendo";
  try{
   if((await facDir.queryPermission({mode:"read"}))!=="granted"){FACU.lector="permiso";msg("");return}
   msg("Buscando facturas nuevas…");
   const ya=await run("facturasLeidas"),A=new Set(ya.archivos||[]),sinPdf=new Set(ya.sinPdf||[]);
   let desde=0;try{desde=+localStorage.getItem("fac_desde")||0}catch(e){}
+  let conectada=0;try{conectada=+localStorage.getItem("fac_conectada")||0}catch(e){}
+  const corte=(facD().corte&&facD().corte.ms)||0,vistos=[];
   const todos=await facArchivos(facDir,"",0,[]),pend=[];
-  for(const x of todos){const nom=x.ruta.split("/").pop();if(A.has(nom)&&!sinPdf.has(nom))continue;const file=await x.h.getFile();if(file.lastModified<desde&&!sinPdf.has(nom))continue;pend.push({nom,file})}
-  let lote=[],n=0,res={nuevas:0,servicios:0};
-  const mandar=async()=>{if(!lote.length)return;const r=await run("registrarFacturas",lote,ORQ,"lector");res.nuevas+=r.nuevas;res.servicios+=r.servicios;lote=[]};
-  for(const x of pend){n++;msg(`Leyendo ${n} de ${pend.length}: ${x.nom}`);
+  for(const x of todos){if(FACU.parar)break;const nom=x.ruta.split("/").pop();if(A.has(nom)&&!sinPdf.has(nom))continue;const file=await x.h.getFile();
+   if(!sinPdf.has(nom)&&corte&&file.lastModified<corte){vistos.push(nom);continue} // "Empezar desde hoy" hecho desde otra PC
+   const previo=!conectada||file.lastModified<conectada; // ya estaba en la carpeta cuando se conectó
+   if(previo&&file.lastModified<desde&&!sinPdf.has(nom))continue;pend.push({nom,file,previo})}
+  if(corte){msg("Completando la limpieza pedida desde otra PC…");for(let i=0;i<vistos.length||i===0;i+=500)await run("marcarVistos",vistos.slice(i,i+500),ORQ,i+500>=vistos.length);}
+  const desdeISO=facISO(desde);
+  let lote=[],n=0,res={nuevas:0,servicios:0,anteriores:0};
+  const mandar=async()=>{if(!lote.length)return;const r=await run("registrarFacturas",lote,ORQ,"lector");res.nuevas+=r.nuevas;res.servicios+=r.servicios;res.anteriores+=r.anteriores||0;lote=[]};
+  for(const x of pend){if(FACU.parar)break;n++;msg(`Leyendo ${n} de ${pend.length}: ${x.nom}`);
    const buf=await x.file.arrayBuffer(),esImg=/\.(jpe?g|png)$/i.test(x.nom);let txt="";
    if(!esImg){try{txt=await facTexto(buf)}catch(e){txt=""}}
    const f=facLeerTexto(txt,x.nom,facD().cuits);f.mime=esImg?(/png$/i.test(x.nom)?"image/png":"image/jpeg"):"application/pdf";
-   if(!f.servicio&&buf.byteLength<9e6)f.pdf=facB64(buf);
+   // el límite de días mira la fecha de la factura (si no se pudo leer, la del archivo, que ya pasó el filtro)
+   if(x.previo&&!sinPdf.has(x.nom)&&f.fecha&&desdeISO&&f.fecha<desdeISO)f.viejo=true; // solo para lo que ya estaba al conectar: lo que llega después entra con cualquier fecha
+   if(!f.servicio&&!f.viejo&&buf.byteLength<9e6)f.pdf=facB64(buf);
    lote.push(f);if(lote.length>=4)await mandar()}
-  await mandar();await run("facturasRevisadas",ORQ,localStorage.getItem("fac_pc")||"",pend.length);
+  const frenada=FACU.parar;FACU.parar=false;
+  await mandar();await run("facturasRevisadas",ORQ,localStorage.getItem("fac_pc")||"",n);
   try{localStorage.setItem("fac_ultima_lectura",String(Date.now()))}catch(e){}
-  FACU.lector="ok";msg(pend.length?`Listo: ${res.nuevas} para confirmar y ${res.servicios} servicios descartados.`:"No hay facturas nuevas.");
+  FACU.lector="ok";msg((frenada?`Frenada después de ${n} de ${pend.length}: `:pend.length?"Listo: ":"")+(pend.length?`${res.nuevas} para confirmar, ${res.servicios} servicios descartados${res.anteriores?` y ${res.anteriores} ${res.anteriores===1?"anterior":"anteriores"} al ${dmy(desdeISO)} (${res.anteriores===1?"apartada":"apartadas"})`:""}.`:"No hay facturas nuevas.")+(frenada?" Lo que falta se lee en la próxima lectura.":""));
   if(pend.length||aMano)refrescar()}
  catch(e){FACU.lector="ok";msg("No pude leer la carpeta: "+(e&&e.message||e))}
- finally{facOcupado=false;if(tipoF==="fac")facDraw()}}
+ finally{facOcupado=false;FACU.enLector=false;if(tipoF==="fac")facDraw()}}
 // Saca los datos de la factura. El nombre del archivo lo pone el programa que las descarga:
 // "consorcio - proveedor - CUIT emisor - tipo y número - nombre original". Es el dato principal; el texto del PDF lo completa y controla.
 function facLeerTexto(txt,archivo,CONS){
