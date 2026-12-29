@@ -580,6 +580,12 @@ textarea{min-height:70px}
 #facver{position:fixed;inset:0;z-index:70;background:rgba(10,12,35,.7);display:grid;place-items:center;padding:20px}#facver>div{background:var(--bg);border-radius:16px;padding:18px;max-width:440px;width:100%;display:grid;gap:10px}
 #facver h3{margin:0;font-size:17px}#facver p{margin:0;font-size:13px;word-break:break-all}#facver nav{display:flex;flex-wrap:wrap;gap:8px}#facver nav .btn{text-decoration:none;display:inline-flex;align-items:center}
 .facno small{flex-basis:100%}
+#facmano{position:fixed;inset:0;z-index:70;background:rgba(10,12,35,.7);display:grid;place-items:center;padding:16px;overflow:auto}
+#facmano form{background:var(--bg);border-radius:16px;padding:18px;max-width:560px;width:100%;display:grid;gap:10px}#facmano h3{margin:0}#facmano p{margin:0;font-size:13px;word-break:break-word}
+#facmano label{display:grid;gap:4px;font-size:13.5px;font-weight:600}#facmano label.chk{display:flex;font-weight:400}#facmano input:not([type=checkbox]),#facmano select,#facmano textarea{min-height:40px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font:inherit;font-weight:400}
+#facmano .fm2{display:grid;grid-template-columns:1fr 1fr;gap:10px}#facmano nav{display:flex;gap:8px;flex-wrap:wrap}.facdup{color:#b3261e;font-weight:700}
+@media (max-width:600px){#facmano .fm2{grid-template-columns:1fr}#facmano{padding:0}#facmano form{border-radius:0;min-height:100%}}
+
 .faccuota{font-size:14px}.faccuota input{width:52px!important;display:inline-block;min-height:32px;border:1px solid var(--line);border-radius:8px;padding:0 6px;margin:0 4px;text-align:center}.faccuota small{color:var(--mut);margin-left:8px}
 .faccuotas{font-size:13.5px}.faccuotas span{display:inline-block;border-radius:999px;padding:1px 8px;margin:1px 2px;font-size:12.5px}.faccuotas .ok{background:rgba(58,157,93,.15);color:#2a7a47}.faccuotas .no{background:rgba(224,161,0,.15);color:#9a6d00}
 #fachora{width:auto!important;display:inline-block;min-height:30px;border:1px solid var(--line);border-radius:8px;padding:0 6px;font:inherit}
@@ -787,7 +793,18 @@ const isOpen=r=>!CERR.includes(r.est);
 const isLate=r=>r.comp&&isOpen(r)&&r.est!=="Suspendida"&&r.comp<=today();
 const enEspera=r=>r.comp&&isOpen(r)&&r.comp>today();
 const isStale=r=>isOpen(r)&&!enEspera(r)&&!["Suspendida","Postergada"].includes(r.est)&&daysSince(r.mod)>=7;
-const run=(fn,...a)=>new Promise((ok,ko)=>google.script.run.withSuccessHandler(ok).withFailureHandler(ko)[fn](...a));
+// En la PC de la orquestadora se puede elegir el usuario ORQUESTADORA: lo que lee sola la carpeta queda a su nombre.
+// Si con ORQUESTADORA elegida alguien guarda algo (confirmar una factura, anotar, cargar…), la app pregunta qué operador es.
+const ORQ="ORQUESTADORA",esOrq=()=>{try{return !!localStorage.getItem("fac_pc")}catch(e){return false}};
+const SOLO_LEER=["obtenerDatos","miniaturas","buscarAlta","facturasLeidas","facturasRevisadas","pdfFactura","redactarInforme","leerActa"];
+let orqTemp={op:"",hasta:0};
+function quienDeVerdad(){if(orqTemp.op&&Date.now()<orqTemp.hasta)return Promise.resolve(orqTemp.op);
+ return new Promise((ok,ko)=>{const ops=(D.listas.operadores||DEF.operadores),d=document.createElement("div");d.id="mebox";
+  d.innerHTML=`<div role="dialog" aria-modal="true" aria-labelledby="mebt"><h2 id="mebt">¿Quién está guardando?</h2><p>Esta PC está como ORQUESTADORA. Para que quede quién lo hizo, elegí tu nombre (vale por 10 minutos).</p><nav>${ops.map(o=>`<button type="button" data-me="${esc(o)}">${esc(o)}</button>`).join("")}</nav><button type="button" data-no="1">Cancelar</button></div>`;
+  d.addEventListener("click",e=>{const b=e.target.closest("[data-me]");if(b){d.remove();orqTemp={op:b.dataset.me,hasta:Date.now()+10*60000};ok(b.dataset.me)}else if(e.target.closest("[data-no]")){d.remove();ko(new Error("No se guardó: elegí quién sos."))}});
+  document.body.appendChild(d)})}
+const run=(fn,...a)=>(me===ORQ&&!SOLO_LEER.includes(fn)&&!(fn==="registrarFacturas"&&a[2]==="lector")&&a.includes(ORQ)?quienDeVerdad().then(op=>a.map(x=>x===ORQ?op:x)):Promise.resolve(a))
+  .then(b=>new Promise((ok,ko)=>google.script.run.withSuccessHandler(ok).withFailureHandler(ko)[fn](...b)));
 
 /* Búsqueda tolerante a errores de tipeo */
 const norm=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9ñ]+/g," ").trim();
@@ -837,9 +854,9 @@ function combo(inp,hint,getOpts,o){
 }
 
 let D={items:[],bitacora:[],adjuntos:[],listas:DEF},cur=null,estF="",cola=[],ocupado=false,tipoF="Reclamo",tipoForm="Reclamo";
-const respInicial=()=>(D.listas.cargaSinSeguimiento||[]).includes(me)&&D.listas.respDefecto?D.listas.respDefecto:me;
+const respInicial=()=>me===ORQ?(D.listas.respDefecto||""):(D.listas.cargaSinSeguimiento||[]).includes(me)&&D.listas.respDefecto?D.listas.respDefecto:me;
 const esNueva=r=>r.resp===me&&r.por&&r.por!==me&&isOpen(r)&&tipoDe(r)!=="Exprés"&&r.est===(tipoDe(r)==="Mejora"?"Aprobada en asamblea":"Reclamo recibido")&&!D.bitacora.some(e=>e.id===r.id&&e.op===me);
-function pedirMe(){if($("mebox"))return;const ops=(D.listas.operadores||DEF.operadores);
+function pedirMe(){if($("mebox"))return;const ops=(D.listas.operadores||DEF.operadores).concat(esOrq()?[ORQ]:[]);
   const d=document.createElement("div");d.id="mebox";d.innerHTML=`<div role="dialog" aria-modal="true" aria-labelledby="mebt"><h2 id="mebt">¿Quién sos?</h2><p>Se elige una sola vez en este equipo. Todo lo que cargues queda a tu nombre.</p><nav>${ops.map(o=>`<button type="button" data-me="${esc(o)}">${esc(o)}</button>`).join("")}</nav></div>`;
   d.addEventListener("click",e=>{const b=e.target.closest("[data-me]");if(!b)return;d.remove();setMe(b.dataset.me);if(!cur&&$("ov").classList.contains("on")){$("f_resp").value=respInicial();if(!$("f_mivisq").value)$("f_mivisq").value=$("f_resp").value||me;pickSync()}});
   document.body.appendChild(d);d.querySelector("button").focus()}
@@ -858,8 +875,8 @@ function selects(L){
   const keep=id=>{const e=$(id),v=e.value;return ()=>{e.value=v}};
   const r=["me","fo","fp","f_rub","f_pri","f_est","f_resp","f_paga","fc","f_mivisq","f_me","f_rub_e","sc","sr","orub","t_para"].map(keep);
   // Si el operador elegido en este equipo ya no está en la lista (ej.: FLOR pasó a ANALIA), se vuelve a preguntar
-  if(me&&L.operadores.length&&!L.operadores.includes(me)){me="";try{localStorage.removeItem("rep_me")}catch(x){}setTimeout(()=>{if(!me)pedirMe()},0)}
-  $("me").innerHTML=opt("","Elegí quién sos")+L.operadores.map(o=>opt(o)).join("");
+  if(me&&L.operadores.length&&!L.operadores.includes(me)&&!(me===ORQ&&esOrq())){me="";try{localStorage.removeItem("rep_me")}catch(x){}setTimeout(()=>{if(!me)pedirMe()},0)}
+  $("me").innerHTML=opt("","Elegí quién sos")+L.operadores.map(o=>opt(o)).join("")+(esOrq()?opt(ORQ):"");
   $("fo").innerHTML=opt("","Todos los responsables")+L.operadores.map(o=>opt(o)).join("");
   $("fp").innerHTML=opt("","Toda prioridad")+L.prioridades.map(o=>opt(o)).join("");
   $("f_rub").innerHTML='<option value="">Sin definir</option>'+L.rubros.map(o=>opt(o)).join("");$("rubchips").innerHTML=(L.rubrosPrincipales||L.rubros).map(o=>`<button type="button" data-rb="${esc(o)}">${esc(o)}</button>`).join("");
@@ -1961,9 +1978,9 @@ const facPdfBtn=f=>f.pdf?`<button type="button" class="facpdf" data-pdf="${esc(f
 const facPuedeLeer=()=>typeof window.showDirectoryPicker==="function";
 function facLectorHtml(){const u=facD().ultima||{},pc=(()=>{try{return localStorage.getItem("fac_pc")||""}catch(e){return ""}})();
  const est=FACU.lector;
- return `<div class="facbar"><span>📂 Carpeta de facturas <span class="mut">(solo lectura: no mueve ni borra nada)</span></span><span class="mut">${u.cuando?`Revisada ${esc(dmyh(u.cuando))}${u.pc?" en "+esc(u.pc):""}${u.op?" ("+esc(u.op)+")":""}`:"Todavía no se revisó"}</span>
+ return `<div class="facbar"><span>📂 Carpeta de facturas <span class="mut">(solo lectura: no mueve ni borra nada)</span></span><span class="mut">${u.cuando?`Revisada ${esc(dmyh(u.cuando))}${u.pc?" en "+esc(u.pc):""}${u.op&&u.op!==ORQ?" ("+esc(u.op)+")":""}`:"Todavía no se revisó"}</span>
   ${facPuedeLeer()?(est==="ok"?`<span class="mut">Esta PC: <b>${esc(pc)}</b> · lee sola todos los días a las <input type="time" id="fachora" value="${esc(facHora())}" aria-label="Hora de lectura diaria"></span><button type="button" class="btn" id="facrev">↻ Revisar ahora</button>`:est==="permiso"?`<button type="button" class="btn pri" id="facperm">Permitir leer la carpeta</button>`:est==="leyendo"?`<span><b>${esc(FACU.lectorMsg)}</b></span>`:`<button type="button" class="btn" id="facconn">Conectar la carpeta en esta PC</button>`):""}
-  ${FACU.lectorMsg&&est!=="leyendo"?`<span class="mut">${esc(FACU.lectorMsg)}</span>`:""}</div>`}
+  ${FACU.lectorMsg&&est!=="leyendo"?`<span class="mut">${esc(FACU.lectorMsg)}</span>`:""}<button type="button" class="btn" id="facmano_b">＋ Cargar factura a mano</button></div>`}
 function facDraw(){facBadge();if(!$("facbody"))return;if(!D.facturas){$("facbody").innerHTML='<div class="empty">Falta preparar la planilla: en Apps Script ejecutá <b>configurar</b> y hacé una nueva versión.</div>';return}
  const L=facD().lista,P=facPend(),S=L.filter(f=>f.estado==="serv"||f.estado==="no").sort((a,b)=>String(b.cuando||b.leida).localeCompare(String(a.cuando||a.leida))),K=L.filter(f=>f.estado==="conf").sort((a,b)=>String(b.cuando).localeCompare(String(a.cuando)));
  $("facbody").innerHTML=facLectorHtml()+`
@@ -2018,7 +2035,8 @@ $("facs").addEventListener("click",e=>{const t=e.target,d=t.dataset||{};let k;
  else if(d.fvolver)facVolver(d.fvolver);
  else if(t.id==="facconn")facConectar();
  else if(t.id==="facperm")facPermiso();
- else if(t.id==="facrev")facLeer(true)});
+ else if(t.id==="facrev")facLeer(true);
+ else if(t.id==="facmano_b")facManoElegir()});
 $("facs").addEventListener("change",e=>{const t=e.target;
  if(t.id==="fachora"&&/^\d{2}:\d{2}$/.test(t.value)){try{localStorage.setItem("fac_hora",t.value);localStorage.setItem("fac_ultima_lectura",String(Date.now()))}catch(x){}toast("Listo: la carpeta se va a leer todos los días a las "+esc(t.value)+".","ok",3000);return}
  if(t.dataset.fc){const s=FACU.abiertas[t.dataset.fc].reps;if(t.checked)s[t.value]="";else delete s[t.value];facDraw()}
@@ -2058,7 +2076,7 @@ async function facTexto(buf){const pdfjs=await facPdfjs();const doc=await pdfjs.
 async function facArchivos(dir,pre,prof,out){for await(const [n,h] of dir.entries()){if(h.kind==="directory"){if(prof<2)await facArchivos(h,pre+n+"/",prof+1,out)}else if(/\.(pdf|jpe?g|png)$/i.test(n))out.push({ruta:pre+n,h})}return out}
 const facB64=buf=>{const u=new Uint8Array(buf);let s="";for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)};
 let facOcupado=false;
-async function facLeer(aMano){if(facOcupado||!facDir||!me&&!aMano)return;if(!me){pedirMe();return}facOcupado=true;
+async function facLeer(aMano){if(facOcupado||!facDir)return;facOcupado=true;
  const msg=t=>{FACU.lectorMsg=t;if(tipoF==="fac")facDraw()};FACU.lector="leyendo";
  try{
   if((await facDir.queryPermission({mode:"read"}))!=="granted"){FACU.lector="permiso";msg("");return}
@@ -2068,14 +2086,14 @@ async function facLeer(aMano){if(facOcupado||!facDir||!me&&!aMano)return;if(!me)
   const todos=await facArchivos(facDir,"",0,[]),pend=[];
   for(const x of todos){const nom=x.ruta.split("/").pop();if(A.has(nom)&&!sinPdf.has(nom))continue;const file=await x.h.getFile();if(file.lastModified<desde&&!sinPdf.has(nom))continue;pend.push({nom,file})}
   let lote=[],n=0,res={nuevas:0,servicios:0};
-  const mandar=async()=>{if(!lote.length)return;const r=await run("registrarFacturas",lote,me,localStorage.getItem("fac_pc")||"");res.nuevas+=r.nuevas;res.servicios+=r.servicios;lote=[]};
+  const mandar=async()=>{if(!lote.length)return;const r=await run("registrarFacturas",lote,ORQ,"lector");res.nuevas+=r.nuevas;res.servicios+=r.servicios;lote=[]};
   for(const x of pend){n++;msg(`Leyendo ${n} de ${pend.length}: ${x.nom}`);
    const buf=await x.file.arrayBuffer(),esImg=/\.(jpe?g|png)$/i.test(x.nom);let txt="";
    if(!esImg){try{txt=await facTexto(buf)}catch(e){txt=""}}
    const f=facLeerTexto(txt,x.nom,facD().cuits);f.mime=esImg?(/png$/i.test(x.nom)?"image/png":"image/jpeg"):"application/pdf";
    if(!f.servicio&&buf.byteLength<9e6)f.pdf=facB64(buf);
    lote.push(f);if(lote.length>=4)await mandar()}
-  await mandar();await run("facturasRevisadas",me,localStorage.getItem("fac_pc")||"",pend.length);
+  await mandar();await run("facturasRevisadas",ORQ,localStorage.getItem("fac_pc")||"",pend.length);
   try{localStorage.setItem("fac_ultima_lectura",String(Date.now()))}catch(e){}
   FACU.lector="ok";msg(pend.length?`Listo: ${res.nuevas} para confirmar y ${res.servicios} servicios descartados.`:"No hay facturas nuevas.");
   if(pend.length||aMano)refrescar()}
@@ -2112,9 +2130,47 @@ function facLeerTexto(txt,archivo,CONS){
  for(const [re,mo] of sv)if(re.test(T+" "+archivo)){f.servicio=true;f.motivo=mo;break}
  if(!f.servicio&&/lavandina|limpiador|bolsas (de )?resid|bolsas .*negra|escoba|rejilla|trapo piso|desodorante|perfumina/i.test(f.desc)){f.servicio=true;f.motivo="Compra de artículos de limpieza"}
  if(!txt&&!f.servicio)f.desc="";
- f.clave=f.cuit&&f.nro?[f.cuit,f.tipo.slice(-1),f.nro].join("|"):archivo;
+ f.clave=facClave(f)||archivo;
  return f}
 const soloN=v=>String(v||"").replace(/\D/g,"");
+// Clave de una factura: CUIT del emisor + letra + punto de venta y número completos. Es la misma la lea la carpeta o se cargue a mano.
+function facClave(f){const c=soloN(f.cuit),m=String(f.nro||"").match(/(\d{1,5})\D+(\d{1,8})/),l=(String(f.tipo||"").match(/\b([ABCM])$/i)||[])[1]||"";return c.length===11&&m?[c,l.toUpperCase(),m[1].padStart(5,"0")+"-"+m[2].padStart(8,"0")].join("|"):""}
+/* --- Cargar una factura a mano (PDF o foto que está en otra carpeta), desde cualquier PC o celular --- */
+function facManoElegir(){if(!me){pedirMe();return}let i=$("facmanoin");if(!i){i=document.createElement("input");i.type="file";i.id="facmanoin";i.accept=".pdf,application/pdf,image/*";i.hidden=true;document.body.appendChild(i);
+  i.addEventListener("change",()=>{const f=i.files[0];i.value="";if(f)facManoLeer(f)})}i.click()}
+async function facManoLeer(file){toast("Leyendo la factura…","",0);
+ let txt="";const buf=await file.arrayBuffer(),esImg=/^image\//.test(file.type)||/\.(jpe?g|png|webp)$/i.test(file.name);
+ if(!esImg){try{txt=await facTexto(buf)}catch(e){txt=""}}
+ const f=facLeerTexto(txt,file.name,facD().cuits);f.mime=esImg?(file.type||"image/jpeg"):"application/pdf";f._buf=buf;f._nombre=file.name;
+ if(!/^\d{2,4}$/.test(f.cons))f.cons="";$("toast").hidden=true;facManoForm(f,!txt)}
+function facManoDup(f){const k=facClave(f);if(!k)return null;return facD().lista.find(x=>x.fid===k||facClave(x)===k)||null}
+function facManoForm(f,sinTexto){const cm={};(D.listas.consorcios||[]).filter(c=>c.cod).forEach(c=>{cm[c.cod]=c.v});facD().cuits.forEach(c=>{if(!cm[c.cod])cm[c.cod]=c.cod+(c.nom?" - "+c.nom:"")});D.items.forEach(r=>{const k=facCod(r);if(/^\d{2,4}$/.test(k)&&(!cm[k]||cm[k]===k))cm[k]=r.cons});
+ const cons=Object.keys(cm).sort((a,b)=>a.localeCompare(b,"es",{numeric:true})).map(k=>({cod:k,v:cm[k]}));const d=document.createElement("div");d.id="facmano";
+ const tipos=["Factura A","Factura B","Factura C","Factura M","Recibo","Otro"];
+ d.innerHTML=`<form><h3>🧾 Cargar factura a mano</h3><p class="mut">${esc(f._nombre)}${sinTexto?" · no tiene texto para leer (foto o escaneo): completá los datos mirando la factura":" · revisá y corregí lo que haga falta"}</p>
+ <label>Consorcio<select name="cons" required><option value="">Elegí el consorcio</option>${cons.map(c=>`<option value="${esc(c.cod)}"${c.cod===f.cons?" selected":""}>${esc(c.v)}</option>`).join("")}</select></label>
+ <label>Emisor (quien factura)<input name="emisor" required value="${esc(f.emisor)}"></label>
+ <div class="fm2"><label>CUIT del emisor<input name="cuit" inputmode="numeric" value="${esc(f.cuit)}" placeholder="11 números"></label><label>Tipo<select name="tipo">${tipos.map(t=>`<option${t===(f.tipo||"Factura C")?" selected":""}>${t}</option>`).join("")}</select></label></div>
+ <div class="fm2"><label>Número (punto de venta - número)<input name="nro" required value="${esc(f.nro)}" placeholder="00002-00000145"></label><label>Fecha<input name="fecha" type="date" value="${esc(f.fecha)}"></label></div>
+ <div class="fm2"><label>Importe total ($)<input name="total" inputmode="decimal" required value="${f.total?esc(String(f.total).replace(".",",")):""}"></label><label>Cuota (opcional)<input name="cuota" value="${esc(f.cuota)}" placeholder="1 de 2"></label></div>
+ <label>Descripción<textarea name="desc" rows="3">${esc(f.desc)}</textarea></label>
+ <label class="chk"><input type="checkbox" name="serv"${f.servicio?" checked":""}> Es un servicio (no se copia ni se asocia a una reparación)</label>
+ <p class="facdup" hidden></p><small class="mut">Con el CUIT y el número, si después aparece la misma factura en la carpeta no se carga dos veces.</small>
+ <nav><button class="btn pri" type="submit">Guardar para confirmar</button><button class="btn lnk" type="button" data-x="1">Cancelar</button></nav></form>`;
+ document.body.appendChild(d);const F=d.querySelector("form");
+ const leer=()=>{const v=Object.fromEntries(new FormData(F));return Object.assign({},f,{cons:v.cons,emisor:v.emisor.trim(),cuit:soloN(v.cuit),tipo:v.tipo,nro:v.nro.trim(),fecha:v.fecha,total:+String(v.total).replace(/\./g,"").replace(",",".")||0,cuota:v.cuota.trim(),desc:v.desc.trim(),servicio:!!v.serv,motivo:v.serv?"Marcado como servicio al cargarla":""})};
+ const chk=()=>{const x=leer(),dup=facManoDup(x),p=d.querySelector(".facdup");p.hidden=!dup;if(dup)p.textContent=`⚠ Esa factura ya está cargada (${({pend:"para confirmar",conf:"asociada a "+(dup.reps||[]).map(r=>r.id).join(", "),serv:"descartada como servicio",no:"descartada"})[dup.estado]||dup.estado}).`;F.querySelector("[type=submit]").disabled=!!dup;return x};
+ F.addEventListener("input",chk);chk();
+ d.addEventListener("click",e=>{if(e.target===d||e.target.dataset.x)d.remove()});
+ F.addEventListener("submit",e=>{e.preventDefault();const x=chk();if(facManoDup(x))return;
+  if(soloN(x.cuit).length!==11&&!confirm("Sin el CUIT del emisor (11 números) la app no puede darse cuenta si después la misma factura aparece en la carpeta. ¿Guardarla igual?"))return;
+  const mm=String(x.nro).match(/(\d{1,5})\D+(\d{1,8})/);if(mm)x.nro=mm[1].padStart(5,"0")+"-"+mm[2].padStart(8,"0");
+  x.clave=facClave(x)||("a mano|"+Date.now());x.archivo="a mano · "+today()+" · "+x._nombre;if(x.cuota){const q=facCuotaN(x.cuota);x.cuota=q?q.i+" de "+q.n:x.cuota}
+  if(!x.servicio&&x._buf.byteLength<9e6)x.pdf=facB64(x._buf);delete x._buf;delete x._nombre;
+  const b=F.querySelector("[type=submit]");b.disabled=true;b.textContent="Guardando…";
+  run("registrarFacturas",[x],me,"a mano").then(r=>{d.remove();if(r.repetidas){toast("Esa factura ya estaba cargada.","err",4000);return}
+   toast(r.servicios?"Cargada como servicio (descartada).":"✓ Cargada: quedó en “Para confirmar”.","ok",3500);refrescar()}).catch(err=>{b.disabled=false;b.textContent="Guardar para confirmar";facErr(err)})})}
+
 facIniciar();
 
 
