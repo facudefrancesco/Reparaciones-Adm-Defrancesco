@@ -136,6 +136,18 @@ details.plsug summary{cursor:pointer;font-weight:600;font-size:14px}
 #plan .plxtra{font-size:.7em;background:#fde7c8;color:#8a4b00;border-radius:10px;padding:2px 8px;vertical-align:middle}
 #plan .plvinc{display:block;margin:6px 0}#plan .plvinc select{width:100%}#plan .plvincok{background:#eef5ff;border-radius:8px;padding:6px 8px;margin:6px 0}
 #plan .plexc{margin:4px 0}#plan .plexc summary{cursor:pointer;font-size:.88em;color:var(--mut);list-style:none}#plan .plexc summary::-webkit-details-marker{display:none}#plan .plexc[open] summary{margin-bottom:6px}
+
+.yabox{display:grid;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.yarow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}.yarow .ctl{font-size:13px;font-weight:700;min-width:96px}
+.yabox .seg,.pybox .seg{flex-wrap:wrap;border-radius:12px}.yabox .yachips,.pybox .yachips{border:0;gap:6px;overflow:visible}.yachips button{border:1px solid var(--line)!important;border-radius:999px}.yachips button[aria-pressed=true]{background:#1a3376}.fch button[aria-pressed=true]{background:#378add}.fch button:disabled{opacity:.35}
+.yabox .fchin,.pybox .fchin{width:auto;min-height:36px}
+.yadet{display:grid;gap:8px;padding-top:4px}.yadet[hidden],.yabox[hidden],.pybox[hidden]{display:none}
+.pybox{display:grid;gap:8px;padding:10px 12px;border:1px dashed #378add;border-radius:12px}
+.pybox .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.pybox .row .hint{flex:1 1 160px}
+.nfch{font-size:13px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}.nfch input{width:auto;min-height:32px}
+.carg{display:block;font-size:9px;color:#777}
+.t-M .solo-re{display:none!important}
+.fotose .fotos{display:flex}
 </style>
 
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -707,6 +719,7 @@ textarea{min-height:70px}
    <div class="full actaq solo-m" id="actaq"><span>¿Salió de una asamblea?</span><button type="button" class="btn" id="actabtn2">📄 Leer el acta (PDF o Word)</button><small class="mut">y se cargan solas todas las obras</small></div>
    <div class="full anulada" id="anulbanner" hidden><b>Reparación anulada.</b> <span id="anulmotivo"></span> <button type="button" class="btn" id="reactivar">Reactivar</button></div>
    <div class="full resumen" id="resumen" hidden></div>
+   <div class="full pybox" id="pybox" hidden></div>
    <nav class="full ftabs" id="ftabs" hidden><button type="button" data-ft="seg">Seguimiento</button><button type="button" data-ft="dat">Datos y fotos</button></nav>
    <div class="fld"><label for="f_cons">Consorcio (código o nombre)</label><div class="cb"><input id="f_cons" autocomplete="off" placeholder="Ej.: 262 o Belmi" role="combobox" aria-autocomplete="list"><ul hidden role="listbox"></ul></div><small class="hint" id="h_cons"></small></div>
    <label>UF / sector<input id="f_uf" placeholder="Ej.: 4° B, terraza, palier 2° piso"></label>
@@ -729,9 +742,19 @@ textarea{min-height:70px}
      <span class="pick" data-sel="f_resp">A cargo: <b class="pv"></b> <button type="button" class="pk">cambiar</button><select id="f_resp" hidden aria-label="A cargo"></select></span>
      <span class="fotos"><button type="button" class="fotobtn" id="sacarfoto">📷 Sacar foto</button><button type="button" class="fotobtn" id="grabarvid">🎥 Grabar video</button><button type="button" class="fotobtn" id="elegir">🖼️ Galería</button></span><input type="file" id="archivos" accept="image/*,video/*" multiple hidden><input type="file" id="camfoto" accept="image/*" capture="environment" hidden><input type="file" id="camvid" accept="video/*" capture="environment" hidden>
    </div>
-   <div class="gal solo-rm" id="gal"></div>
+   <div class="full solo-e fotose"><span class="fotos"><button type="button" class="fotobtn" data-fw="camfoto">📷 Sacar foto</button><button type="button" class="fotobtn" data-fw="camvid">🎥 Grabar video</button><button type="button" class="fotobtn" data-fw="archivos">🖼️ Galería</button></span><small class="mut">Fotos y videos, si hay (opcional)</small></div>
+   <div class="gal" id="gal"></div>
    <label class="solo-e">Rubro<select id="f_rub_e"></select></label>
 
+   <div class="full yabox solo-re" id="yabox">
+     <div class="yarow"><span class="ctl">Reclamo del</span><div class="seg fch" data-fch="f_alta"><button type="button" data-d="0">Hoy</button><button type="button" data-d="1">Ayer</button><button type="button" data-d="x">Otra fecha</button></div><input type="date" class="fchin" aria-label="Fecha del reclamo" hidden></div>
+     <div class="yarow solo-r"><span class="ctl">¿En qué está?</span><div class="seg yachips" id="yachips"><button type="button" data-ya="" aria-pressed="true">Recién avisan</button><button type="button" data-ya="marcha" aria-pressed="false">Ya está en marcha</button><button type="button" data-ya="resuelta" aria-pressed="false">Ya se resolvió</button></div></div>
+     <div class="yadet solo-r" id="yadet" hidden>
+       <input id="ya_que" placeholder="Qué se hizo, en una línea (ej.: cambió el flexible de la cocina)" maxlength="300">
+       <div class="yarow"><span class="ctl" id="l_yaf">Desde cuándo</span><div class="seg fch" data-fch="ya_f"><button type="button" data-d="0">Hoy</button><button type="button" data-d="1">Ayer</button><button type="button" data-d="x">Otra fecha</button></div><input type="date" class="fchin" aria-label="Fecha" hidden><input type="hidden" id="ya_f"></div>
+       <small class="hint" id="h_ya"></small>
+     </div>
+   </div>
    <h3 class="sec" id="l_gremsec">Gremio encargado</h3>
    <div class="full etapas solo-rm" id="etabox" hidden>
      <div id="etalist"></div>
@@ -785,6 +808,7 @@ textarea{min-height:70px}
      <textarea id="f_nota" rows="2" placeholder="Qué pasó (ej.: llamé a Víctor, dice que pasa el lunes)"></textarea>
      <div class="nuf" id="n_uf" hidden></div>
      <div class="row"><small class="hint" id="h_nota"></small><span class="fotos"><button type="button" class="fotobtn" id="nfoto">📷 Foto</button><button type="button" class="fotobtn" id="ngal">🖼️ Galería</button></span><button type="button" class="btn pri" id="addnota">Anotar</button></div>
+     <div class="nfch" id="nfch"><span class="mut">Pasó</span> <b id="nfchv">hoy</b> <button type="button" class="linkbtn" id="nfchb">otro día</button><input type="date" id="n_fecha" aria-label="Qué día pasó" hidden></div>
      <div class="calrow" id="calrow">
        <span class="ctl">📅 <b>Llevar al calendario</b> <small class="mut">(opcional)</small></span>
        <div class="chips" id="cdias"><button type="button" data-cd="" aria-pressed="true">No</button><button type="button" data-cd="0">Hoy</button><button type="button" data-cd="1">Mañana</button><button type="button" data-cd="2">En 2 días</button><button type="button" data-cd="7">En 1 semana</button><label class="cfch"><input id="c_fecha" type="date" aria-label="Otra fecha"></label></div>
@@ -1287,19 +1311,19 @@ function etaCtrlVis(){const box=$("ctrl_eta"),g=$("e_gremio").value.trim();if(!c
   const seraCurso=nueva?!E.some(x=>x.estado!=="Terminada"):box._est==="En curso";
   box.hidden=!(g&&seraCurso&&(nueva||g!==box._orig));box._g=g;box._para=cur.resp;box._vis=cur.visita;ctrlHint(box)}
 function mainCtrlVis(){const box=$("ctrl_main"),g=$("f_prov").value.trim();
-  box.hidden=!(g&&tipoForm!=="Exprés"&&(!cur||(g!==cur.prov&&!etapasDe(cur.id).length)));box._g=g;box._para=$("f_resp").value||D.listas.respDefecto||me;box._vis=$("f_visita").value;ctrlHint(box)}
+  box.hidden=!(g&&!(typeof yaModo!=="undefined"&&yaModo&&!cur)&&tipoForm!=="Exprés"&&(!cur||(g!==cur.prov&&!etapasDe(cur.id).length)));box._g=g;box._para=$("f_resp").value||D.listas.respDefecto||me;box._vis=$("f_visita").value;ctrlHint(box)}
 
 const SEG=["l_gremsec","etabox","recbox","novbox","tarbox","agenda","pagbox","histbox"];
 let ftab="seg";
 function setTab(t){ftab=t;const ed=!!cur&&tipoForm!=="Exprés";$("frm").classList.toggle("ed",ed);$("ftabs").hidden=!ed;$("resumen").hidden=!ed;
   $("ftabs").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.ft===t));
-  [...$("frm").children].forEach(el=>{if(["resumen","ftabs","anulbanner","anubox"].includes(el.id)||el.classList.contains("acts")){el.classList.remove("offtab");return}
+  [...$("frm").children].forEach(el=>{if(["resumen","pybox","ftabs","anulbanner","anubox"].includes(el.id)||el.classList.contains("acts")){el.classList.remove("offtab");return}
     const seg=SEG.includes(el.id);el.classList.toggle("offtab",ed&&(t==="seg"?!seg:seg))})}
 const gremioAct=r=>{if(!r)return $("f_prov").value||"";const E=etapasDe(r.id),c=E.find(e=>e.estado==="En curso")||E.find(e=>e.estado!=="Terminada");return c?c.gremio||"":r.prov||""};
 function visSync(){$("vgrem").textContent=gremioAct(cur)||"sin gremio todavía"}
 const diaH=v=>{if(!v)return "";const d=new Date(v.length>10?v:v+"T00:00");return ["dom","lun","mar","mié","jue","vie","sáb"][d.getDay()]+" "+dmy(v.slice(0,10)).slice(0,5)+(v.length>10?" "+v.slice(11,16):"")};
 const resAbierto={desc:"",rec:""};
-function showResumen(){nufSync();$("cerrar2").hidden=!(cur&&isOpen(cur)&&!anul(cur)&&tipoForm!=="Exprés");if(!cur)return;const r=cur,E=etapasDe(r.id),c=E.find(e=>e.estado==="En curso");$("frm").classList.toggle("singrem",!E.length&&!r.prov&&isOpen(r));
+function showResumen(){nufSync();pySync();$("cerrar2").hidden=!(cur&&isOpen(cur)&&!anul(cur)&&tipoForm!=="Exprés");if(!cur)return;const r=cur,E=etapasDe(r.id),c=E.find(e=>e.estado==="En curso");$("frm").classList.toggle("singrem",!E.length&&!r.prov&&isOpen(r));
   const N=novs(r.id).filter(e=>["Nota","Reclamo","Derivación","Etapa"].includes(e.tipo)),u=N[N.length-1],t=pend(r.id)[0];
   let ahora,sub="";
   if(c){ahora=`Etapa ${E.indexOf(c)+1} de ${E.length}: ${esc(c.rub||"")}${c.gremio?" · "+esc(c.gremio):""}`;sub=[c.que,c.inicio?"desde "+dmy(c.inicio):"",!c.gremio?"falta definir gremio":""].filter(Boolean).join(" · ");if(!c.gremio&&isOpen(r))ahora+=` <button type="button" class="asigbtn" data-asig="${esc(c.eid)}">+ Asignar gremio</button>`}
@@ -1561,7 +1585,7 @@ function showReg(){const r=regR;if(!r)return;const fotos=$("inffotos").checked,f
   const dias=cierre?Math.max(0,Math.round((new Date(String(cierre.t).slice(0,10))-new Date(alta))/864e5)):0;
   const carga=B.find(e=>e.tipo==="Alta");const E=etapasDe(r.id).map(e=>cerr&&e.estado!=="Terminada"?Object.assign({},e,{estado:"Terminada",fin:e.fin||today(),inicio:e.inicio||today()}):e),A=D.adjuntos.filter(a=>a.id===r.id),P=typeof pagosDe==="function"?pagosDe(r.id):[],T=tareasDe?tareasDe(r.id):[];
   const dato=(k,v)=>v!==""&&v!=null?`<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`:"";
-  const fila=e=>{const a=adjDe(e);return `<tr><td class="f">${esc(fh(e.t))}</td><td>${esc(e.op||"—")}</td><td><span class="tp">${esc(a?(a.cat||"Archivo"):e.tipo)}</span></td><td>${e.uf?`<span class="uf">${esc(e.uf)}</span>`:""}${esc(e.x)}${fotos&&a&&a.cat!=="Presupuesto"&&String(a.mime||"").indexOf("video")!==0?`<div class="fts">${imgMini(a.fileId,a.nombre,320)}</div>`:""}</td></tr>`};
+  const fila=e=>{const a=adjDe(e);return `<tr><td class="f">${esc(fh(e.t))}${e.c?`<small class="carg">cargado el ${esc(fh(e.c))}</small>`:""}</td><td>${esc(e.op||"—")}</td><td><span class="tp">${esc(a?(a.cat||"Archivo"):e.tipo)}</span></td><td>${e.uf?`<span class="uf">${esc(e.uf)}</span>`:""}${esc(e.x)}${fotos&&a&&a.cat!=="Presupuesto"&&String(a.mime||"").indexOf("video")!==0?`<div class="fts">${imgMini(a.fileId,a.nombre,320)}</div>`:""}</td></tr>`};
   $("infpage").className="infpage reg";
   $("infpage").innerHTML=`<div class="ih"><div class="il" style="background-image:${lg.replace(/"/g,"'")}"></div><div><h1>Gestión interna de la reparación <span class="rint">USO INTERNO</span></h1><small>Administración Defrancesco · Mar del Plata · emitido el ${esc(fh(ahoraISO()))}${me?" por "+esc(me):""} · todo tal cual se anotó en el sistema</small></div></div>
   <div class="ig">${dato("Nº de seguimiento",r.id)}${dato("Nº Idata",r.idata||"")}${dato("Tipo",r.tipo||"Reclamo")}
@@ -1689,7 +1713,7 @@ function openF(id,preset){
   $("f_provtel").dataset.auto="";
   $("f_me").value=me;$("f_me").parentElement.classList.remove("falta");
   if(!$("f_mivisq").value)$("f_mivisq").value=cur?(cur.resp||me):($("f_resp").value||me);
-  $("estlab").hidden=!cur;$("novbox").hidden=!cur;$("histbox").hidden=!cur;
+  $("estlab").hidden=!cur;$("novbox").hidden=!cur;yaReset();nfchReset();$("histbox").hidden=!cur;
   $("agenda").open=!!cur||!!($("f_mivis").value||$("f_comp").value||$("f_visita").value);visSync();agSync();priSync();rubSync();pickSync();
   document.querySelectorAll(".pick select").forEach(x=>{x.hidden=true;x.previousElementSibling.hidden=false});
   if(tipoForm==="Exprés")$("f_rub_e").value=$("f_rub").value;
@@ -1785,7 +1809,7 @@ async function addNota(){
   if(!me){pedirMe();return}
   ocupado=true;$("addnota").disabled=true;$("h_nota").textContent="Guardando…";$("h_nota").className="hint";
   try{
-    const sig=!$("c_siguebox").hidden&&$("c_sigue").checked;D=await run("anotar",cur.id,me,t,fe,sig,nufV());
+    const sig=!$("c_siguebox").hidden&&$("c_sigue").checked;const nf=$("n_fecha").value&&$("n_fecha").value<today()?$("n_fecha").value:"";D=await run("anotar",cur.id,me,t,fe,sig,nufV(),nf);nfchReset();
     cur=D.items.find(r=>r.id===cur.id)||cur;$("f_nota").value="";nufSel=null;nufSync();calF="";$("c_sigue").checked=true;if(fe){$("f_comp").value=cur.comp||fe;agSync()}
     $("h_nota").textContent=fe?"Anotado y en el calendario el "+diaTxt(fe)+".":"Novedad guardada.";showLog();render();
   }catch(err){$("h_nota").textContent="No se pudo guardar: "+(err&&err.message||err);$("h_nota").className="hint err"}
@@ -1841,6 +1865,8 @@ async function save(e){
   if(tipoForm==="Exprés"){$("f_rub").value=$("f_rub_e").value;}
   const v=readF(),nota=v.nota;delete v.nota;v.id=cur?cur.id:"";if(!cur&&$("frm").dataset.esp)v.espejo=JSON.parse($("frm").dataset.esp);v.uid=cur?"":($("frm").dataset.uid||("a"+Date.now().toString(36)+Math.random().toString(36).slice(2,10)));v.idata=cur?cur.idata:"";v.tipo=tipoForm;mainCtrlVis();v.control=ctrlVal($("ctrl_main"));
   if(tipoForm==="Exprés"){v.est="Cerrada";if(!v.resp)v.resp=me;v.mivis="";v.comp="";}
+  if(!cur&&tipoForm==="Reclamo"){const e=yaErr();if(e){aviso(e);$("h_ya").textContent=e;$("h_ya").className="hint err";return}
+    if(yaModo){v.ya={modo:yaModo,fecha:$("ya_f").value||today(),que:$("ya_que").value.trim(),gremio:v.prov};v.est=yaModo==="marcha"?"En ejecución":"Cerrada";v.control={dias:0};v.comp=""}}
   // Guardado en segundo plano: el formulario se cierra al instante y la planilla se actualiza atrás.
   const files=cola.slice(),nuevo=!cur,tit=v.tit||String(v.desc||"").split("\n")[0].slice(0,60);
   let tmp=null;
@@ -2003,7 +2029,7 @@ $("prichips").addEventListener("click",e=>{const b=e.target.closest("[data-p]");
 document.addEventListener("click",e=>{const k=e.target.closest(".pick .pk");if(!k)return;const s=$(k.closest(".pick").dataset.sel);k.hidden=true;s.hidden=false;s.focus()});
 document.querySelectorAll(".pick select").forEach(s=>{const fin=()=>{s.hidden=true;s.previousElementSibling.hidden=false;pickSync()};s.addEventListener("change",()=>{if(s.id==="f_resp")mainCtrlVis();fin()});s.addEventListener("blur",fin)});
 ["f_mivis","f_comp","f_visita"].forEach(i=>$(i).addEventListener("change",agSync));
-$("elegir").addEventListener("click",()=>$("archivos").click());
+$("elegir").addEventListener("click",()=>$("archivos").click());document.querySelectorAll("[data-fw]").forEach(b=>b.addEventListener("click",()=>$(b.dataset.fw).click()));
 $("archivos").addEventListener("change",e=>{agregarArchivos(e.target.files);e.target.value=""});
 $("sacarfoto").addEventListener("click",()=>$("camfoto").click());$("grabarvid").addEventListener("click",()=>$("camvid").click());
 ["camfoto","camvid"].forEach(i=>$(i).addEventListener("change",e=>{agregarArchivos(e.target.files);e.target.value=""}));
@@ -2757,6 +2783,57 @@ document.addEventListener("change",e=>{const el=e.target;if(!el.closest||!el.clo
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="plrapido"){e.preventDefault();$("plrapok").click()}if(e.key==="Enter"&&e.target.id==="plpedin"){e.preventDefault();e.target.blur()}});
 document.addEventListener("input",e=>{if(e.target.id==="plqo"){PLAN.filtroO=e.target.value;const p=e.target.selectionStart;planDraw();const q=$("plqo");q.focus();q.setSelectionRange(p,p);return}if(e.target.id==="plq"){PLAN.filtro=e.target.value;const p=e.target.selectionStart;planDraw();const q=$("plq");q.focus();q.setSelectionRange(p,p)}});
 {const _rp=render;render=function(){const s=$("plan");if($("fab"))$("fab").hidden=tipoF==="plan";if(tipoF==="plan"){["stats","lst","kpis","flow","facs"].forEach(i=>{if($(i))$(i).hidden=true});s.hidden=false;planDraw();return}if(s)s.hidden=true;_rp.apply(this,arguments)}}
+
+/* ───── ¿En qué está? Reclamos que se cargan ya en marcha o ya resueltos, y fechas reales ───── */
+let yaModo="",pyModo="";
+const ayer=k=>{const d=new Date();d.setDate(d.getDate()-k);return ymdL(d)};
+// selector de fecha con Hoy / Ayer / Otra fecha, sincronizado con un input (f_alta, ya_f o los de la reparación)
+function fchSync(box){const inp=$(box.dataset.fch),v=inp.value||today(),o=box.nextElementSibling;
+  const mn=box.dataset.fch==="ya_f"?($("f_alta").value||""):box.dataset.min||"";box.dataset.min=mn;box.querySelectorAll("button").forEach(b=>{if(b.dataset.d!=="x")b.disabled=!!mn&&ayer(+b.dataset.d)<mn});o.min=mn;o.max=today();
+  const k=v===today()?"0":v===ayer(1)?"1":"x";box.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.d===k&&(k!=="x"||!o.hidden||true))));
+  if(k==="x"){o.hidden=false;o.value=v}}
+document.addEventListener("click",e=>{const b=e.target.closest(".fch button");if(!b)return;const box=b.parentElement,inp=$(box.dataset.fch),o=box.nextElementSibling;
+  if(b.dataset.d==="x"){o.hidden=false;o.max=today();o.min=box.dataset.min||"";o.value=inp.value||ayer(2);if(o.value===today()||o.value===ayer(1))o.value=ayer(2);inp.value=o.value;if(o.showPicker)try{o.showPicker()}catch(x){}}
+  else{o.hidden=true;inp.value=ayer(+b.dataset.d)}
+  inp.dispatchEvent(new Event("change",{bubbles:true}));fchSync(box);yaChk()});
+document.addEventListener("change",e=>{if(!e.target.classList.contains("fchin"))return;const box=e.target.previousElementSibling,inp=$(box.dataset.fch);if(e.target.value){inp.value=e.target.value;inp.dispatchEvent(new Event("change",{bubbles:true}))}fchSync(box);yaChk()});
+$("f_alta").addEventListener("change",()=>{const b=document.querySelector('[data-fch="f_alta"]');if(b&&document.activeElement===$("f_alta"))fchSync(b);yaChk()});
+function yaErr(){if(!yaModo)return $("f_alta").value>today()?"La fecha del reclamo no puede ser futura.":"";const a=$("f_alta").value||today(),f=$("ya_f").value||today();
+  if(a>today())return "La fecha del reclamo no puede ser futura.";if(f>today())return (yaModo==="marcha"?"Desde cuándo":"Cuándo se resolvió")+" no puede ser futura.";
+  if(f<a)return (yaModo==="marcha"?"No puede estar en marcha desde":"No se puede haber resuelto")+" antes del reclamo ("+dmy(a)+").";return ""}
+function yaChk(){const fb=document.querySelector('[data-fch="ya_f"]');if(fb&&!$("yadet").hidden){if($("ya_f").value&&$("ya_f").value<($("f_alta").value||""))$("ya_f").value=$("f_alta").value;fchSync(fb)}const e=yaErr();$("h_ya").textContent=e||(yaModo==="resuelta"?"Se guarda ya cerrada: sin recordatorios ni avisos.":yaModo==="marcha"?"Queda En ejecución, sin preguntar si el gremio coordinó.":"");$("h_ya").className="hint"+(e?" err":"")}
+function yaSet(m){yaModo=m;$("yachips").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.ya===m)));
+  $("yadet").hidden=!m;$("ya_que").hidden=m!=="resuelta";$("l_yaf").textContent=m==="resuelta"?"Cuándo se resolvió":"Desde cuándo";
+  if(m&&(!$("ya_f").value||$("ya_f").value<($("f_alta").value||today())))$("ya_f").value=today();
+  fchSync(document.querySelector('[data-fch="ya_f"]'));
+  $("l_gremsec").textContent=cur?$("l_gremsec").textContent:m==="resuelta"?"Gremio que lo resolvió (opcional)":m==="marcha"?"Gremio que lo está haciendo (opcional)":"Gremio (opcional)";
+  $("guardar").textContent=m==="resuelta"?"Guardar ya resuelta":"Guardar";mainCtrlVis();yaChk()}
+$("yachips").addEventListener("click",e=>{const b=e.target.closest("[data-ya]");if(b)yaSet(b.dataset.ya)});
+function yaReset(){$("ya_que").value="";$("ya_f").value="";document.querySelectorAll("#yabox .fchin").forEach(i=>i.hidden=true);yaSet("");$("yabox").hidden=!!cur||tipoForm==="Mejora";fchSync(document.querySelector('[data-fch="f_alta"]'))}
+// novedad con fecha anterior: discreto, hoy por defecto
+function nfchReset(){$("n_fecha").value="";$("n_fecha").hidden=true;$("nfchv").textContent="hoy";$("nfchb").hidden=false}
+$("nfchb").addEventListener("click",()=>{const i=$("n_fecha");i.hidden=false;i.max=today();i.min=cur&&cur.alta||"";i.value=ayer(1)<i.min?i.min:ayer(1);$("nfchv").textContent=dmy(i.value);$("nfchb").hidden=true;if(i.showPicker)try{i.showPicker()}catch(x){}});
+$("n_fecha").addEventListener("change",e=>{const v=e.target.value;if(!v||v>=today()){nfchReset();return}$("nfchv").textContent=dmy(v)});
+// reparación ya cargada que sigue en "Reclamo recibido": pasarla a en marcha o resuelta con los mismos toques
+function pySync(){const b=$("pybox"),r=cur;const on=!!r&&tipoDe(r)==="Reclamo"&&r.est==="Reclamo recibido"&&!anul(r);b.hidden=!on;if(!on){pyModo="";b.innerHTML="";return}
+  const g=gremioAct(r)||"",G=[...new Set((D.listas.gremios||[]).map(x=>x.v))];
+  b.innerHTML=`<div class="yarow"><span class="ctl">¿Ya está en marcha o se resolvió?</span><div class="seg yachips" id="pychips"><button type="button" data-py="marcha" aria-pressed="${pyModo==="marcha"}">Ya está en marcha</button><button type="button" data-py="resuelta" aria-pressed="${pyModo==="resuelta"}">Ya se resolvió</button></div></div>`+
+   (pyModo?`<div class="yadet">${pyModo==="resuelta"?`<input id="py_que" placeholder="Qué se hizo, en una línea" maxlength="300">`:""}
+   <input id="py_g" list="py_gl" placeholder="Gremio (opcional)" value="${esc(g)}"><datalist id="py_gl">${G.map(x=>`<option value="${esc(x)}">`).join("")}</datalist>
+   <div class="yarow"><span class="ctl">${pyModo==="resuelta"?"Cuándo se resolvió":"Desde cuándo"}</span><div class="seg fch" data-fch="py_f" data-min="${esc(r.alta||"")}"><button type="button" data-d="0">Hoy</button><button type="button" data-d="1">Ayer</button><button type="button" data-d="x">Otra fecha</button></div><input type="date" class="fchin" aria-label="Fecha" hidden><input type="hidden" id="py_f" value="${today()}"></div>
+   <div class="row"><small class="hint" id="h_py">${pyModo==="resuelta"?"Se cierra en un paso: sin recordatorios ni avisos.":"Pasa a En ejecución, sin preguntar si el gremio coordinó."}</small><button type="button" class="btn" id="py_no">Cancelar</button><button type="button" class="btn pri" id="py_ok">${pyModo==="resuelta"?"Guardar resuelta":"Guardar en marcha"}</button></div></div>`:"");
+  const fb=b.querySelector(".fch");if(fb)fchSync(fb)}
+$("pybox").addEventListener("click",async e=>{const t=e.target.closest("[data-py]");if(t){pyModo=pyModo===t.dataset.py?"":t.dataset.py;pySync();const q=$("py_que")||$("py_g");if(q)q.focus();return}
+  if(e.target.id==="py_no"){pyModo="";pySync();return}
+  if(e.target.id!=="py_ok"||!cur||ocupado)return;if(!me){pedirMe();return}
+  const f=$("py_f").value||today(),a=cur.alta||"",h=$("h_py");
+  if(f>today()||(a&&f<a)){h.textContent=f>today()?"La fecha no puede ser futura.":"No puede ser antes del reclamo ("+dmy(a)+").";h.className="hint err";return}
+  const x={modo:pyModo,fecha:f,que:($("py_que")||{value:""}).value.trim(),gremio:$("py_g").value.trim()};
+  ocupado=true;e.target.disabled=true;h.textContent="Guardando…";h.className="hint";
+  try{const res=await run("pasarYa",cur.id,me,x);D=res.datos;cur=D.items.find(r=>r.id===cur.id)||cur;pyModo="";showLog();render();
+    toast(x.modo==="resuelta"?`✓ Nº <b>${esc(cur.id)}</b> cerrada (se resolvió el ${esc(dmy(f))})`:`✓ Nº <b>${esc(cur.id)}</b> en marcha`,"ok",4000)}
+  catch(err){h.textContent="No se pudo guardar: "+(err&&err.message||err);h.className="hint err";e.target.disabled=false}
+  ocupado=false});
 
 refrescar();
 if(!me)pedirMe();
