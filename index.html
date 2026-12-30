@@ -148,6 +148,35 @@ details.plsug summary{cursor:pointer;font-weight:600;font-size:14px}
 .carg{display:block;font-size:9px;color:#777}
 .t-M .solo-re{display:none!important}
 .fotose .fotos{display:flex}
+.pendbar{flex:1 1 100%;display:grid;gap:6px}
+.pendsum{all:unset;cursor:pointer;font-size:14px;padding:8px 12px;border-radius:10px;background:light-dark(#fff4d6,#3a3220);color:var(--ink);box-shadow:inset 0 0 0 1px #f0c060}
+.pendsum u{color:var(--acc);font-weight:700;margin-left:4px}
+.pendlist{display:grid;gap:4px;max-height:32vh;overflow:auto;padding:4px 2px}
+.pendlist .pi{display:flex;align-items:center;gap:8px;justify-content:space-between;font-size:14px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.pendlist .pi button,.pth button{border:0;background:none;color:var(--hot);font-size:16px;min-width:32px;min-height:32px;cursor:pointer}
+.pfs{flex-wrap:wrap;justify-content:flex-start!important}
+.pth{position:relative;width:64px;height:64px;border-radius:8px;overflow:hidden;background:#dde3ee;display:grid;place-items:center}.pth img{width:100%;height:100%;object-fit:cover}
+.pth button{position:absolute;top:0;right:0;background:rgba(255,255,255,.85);min-width:24px;min-height:24px;font-size:13px;border-radius:0 0 0 8px}
+.pendx{border:0;background:none;color:var(--hot);font-size:15px;min-width:32px;min-height:32px;cursor:pointer;padding:0}
+.npend{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.npend[hidden]{display:none}
+.pendtag{margin-left:6px;font-size:11px;font-weight:700;color:#8a5a00;background:#fff0c2;border-radius:6px;padding:1px 6px}
+.borr{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;border-radius:12px;background:light-dark(#fff4d6,#3a3220);box-shadow:inset 0 0 0 1px #f0c060}.borr span{flex:1 1 220px;font-size:14px}.borr[hidden]{display:none}
+#frm.lote #addnota{display:none}
+#otranov{margin-left:auto}
+.salir{position:absolute;inset:0;z-index:30;background:rgba(20,26,51,.45);display:grid;place-items:center;padding:16px}.salir[hidden]{display:none}
+.salirc{background:var(--card);color:var(--ink);border-radius:14px;padding:18px;max-width:420px;display:grid;gap:10px;box-shadow:0 10px 40px rgba(0,0,0,.3)}.salirc p{margin:0;color:var(--mut)}.salirc .row{display:flex;flex-wrap:wrap;gap:8px}
+.dlg{position:relative}
+.toast{width:max-content}.toast>span:not(.spin){flex:1 1 auto;min-width:0}.toast .mini{flex:none}
+.nrobar .nromas{display:none}.quickm{display:none!important}
+@media(max-width:700px){#frm.ed .quickm{display:flex!important;flex-wrap:wrap;gap:8px}#frm.ed .quickm .btn{flex:2 1 50%;min-height:46px;font-size:15px}#frm.ed .quickm .fotobtn{flex:1 1 20%;min-height:46px}}
+@media(max-width:700px){
+ .nrobar .mini.nromas{display:inline-flex;font-size:18px;line-height:1;padding:0 12px}
+ .nrobar:not(.abierto) .mini:not(.nromas){display:none}
+ .nrobar.abierto{flex-wrap:wrap}
+ #frm.ed #novbox{order:0!important}
+ #frm.ed.singrem #l_gremsec,#frm.ed.singrem #etabox{order:4}
+ .acts .pendbar{order:-1}
+}
 </style>
 
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -714,10 +743,12 @@ textarea{min-height:70px}
 <div class="ov" id="actaov" role="dialog" aria-modal="true" aria-labelledby="actat"><div class="dlg"><header><h2 id="actat">Mejoras del acta</h2><button class="x" id="actax" aria-label="Cerrar">×</button></header><div class="acta" id="actabody"></div></div></div>
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="dt">
  <div class="dlg">
-  <header><div class="dth"><h2 id="dt">Nueva reparación</h2><div class="nrobar" id="nrobar" hidden><span class="nro grande" id="nro"></span><button type="button" class="mini" id="copnro">Copiar Nº</button><button type="button" class="mini" id="infbtn" title="Informe para mandarle al propietario">📄 Informe Prop.</button><button type="button" class="mini" id="regbtn" title="Todo lo anotado, para guardar en la oficina (uso interno)">🗂️ Gestión interna</button><a class="mini" id="wanro" target="_blank" rel="noopener">WhatsApp</a></div></div><button class="x" id="cerrar" aria-label="Cerrar">×</button></header>
+  <header><div class="dth"><h2 id="dt">Nueva reparación</h2><div class="nrobar" id="nrobar" hidden><span class="nro grande" id="nro"></span><button type="button" class="mini nromas" id="nromas" aria-expanded="false" aria-label="Más opciones">⋯</button><button type="button" class="mini" id="copnro">Copiar Nº</button><button type="button" class="mini" id="infbtn" title="Informe para mandarle al propietario">📄 Informe Prop.</button><button type="button" class="mini" id="regbtn" title="Todo lo anotado, para guardar en la oficina (uso interno)">🗂️ Gestión interna</button><a class="mini" id="wanro" target="_blank" rel="noopener">WhatsApp</a></div></div><button class="x" id="cerrar" aria-label="Cerrar">×</button></header>
   <form id="frm" class="t-R">
    <div class="full actaq solo-m" id="actaq"><span>¿Salió de una asamblea?</span><button type="button" class="btn" id="actabtn2">📄 Leer el acta (PDF o Word)</button><small class="mut">y se cargan solas todas las obras</small></div>
    <div class="full anulada" id="anulbanner" hidden><b>Reparación anulada.</b> <span id="anulmotivo"></span> <button type="button" class="btn" id="reactivar">Reactivar</button></div>
+   <div class="full borr" id="borrbox" hidden></div>
+   <div class="full quickm" id="quickm"><button type="button" class="btn" data-qm="nota">📝 Anotar novedad</button><button type="button" class="fotobtn" data-qm="nfotoin">📷 Foto</button><button type="button" class="fotobtn" data-qm="ngalin">🖼️ Galería</button></div>
    <div class="full resumen" id="resumen" hidden></div>
    <div class="full pybox" id="pybox" hidden></div>
    <nav class="full ftabs" id="ftabs" hidden><button type="button" data-ft="seg">Seguimiento</button><button type="button" data-ft="dat">Datos y fotos</button></nav>
@@ -807,7 +838,8 @@ textarea{min-height:70px}
      <h3 class="sec" style="margin:0" id="l_nov">Anotar novedad</h3>
      <textarea id="f_nota" rows="2" placeholder="Qué pasó (ej.: llamé a Víctor, dice que pasa el lunes)"></textarea>
      <div class="nuf" id="n_uf" hidden></div>
-     <div class="row"><small class="hint" id="h_nota"></small><span class="fotos"><button type="button" class="fotobtn" id="nfoto">📷 Foto</button><button type="button" class="fotobtn" id="ngal">🖼️ Galería</button></span><button type="button" class="btn pri" id="addnota">Anotar</button></div>
+     <div class="row"><small class="hint" id="h_nota"></small><span class="fotos"><button type="button" class="fotobtn" id="nfoto">📷 Foto</button><button type="button" class="fotobtn" id="ngal">🖼️ Galería</button></span><button type="button" class="btn pri" id="addnota">Anotar</button><button type="button" class="linkbtn" id="otranov" hidden>＋ Sumar otra novedad</button></div>
+     <div class="npend" id="npend" hidden></div>
      <div class="nfch" id="nfch"><span class="mut">Pasó</span> <b id="nfchv">hoy</b> <button type="button" class="linkbtn" id="nfchb">otro día</button><input type="date" id="n_fecha" aria-label="Qué día pasó" hidden></div>
      <div class="calrow" id="calrow">
        <span class="ctl">📅 <b>Llevar al calendario</b> <small class="mut">(opcional)</small></span>
@@ -860,8 +892,9 @@ textarea{min-height:70px}
      <label>Motivo de la anulación<input id="f_motivo" placeholder="Ej.: cargada dos veces, no correspondía, era de otro consorcio"></label>
      <div class="row"><button type="button" class="btn" id="anucancel">No anular</button><button type="button" class="btn dang" id="anuok">Confirmar anulación</button></div>
    </div>
-   <div class="acts"><p class="msg" id="msg"></p><button type="button" class="btn dang" id="anular">Anular</button><span class="comotxt" id="comotxt">Guardando como <b id="comoname"></b> · <button type="button" id="comocambiar">cambiar</button></span><label class="como" id="comosel">Guardás como<select id="f_me" aria-label="Operador que guarda"></select></label><button type="button" class="cerrarbtn" id="cerrar2" hidden>✓ Cerrar reparación</button><button type="button" class="btn" id="cancel">Cancelar</button><button type="submit" class="btn pri" id="guardar">Guardar</button></div>
+   <div class="acts"><div id="pendbar" hidden><button type="button" id="pendsum" hidden></button><div id="pendlist" hidden></div></div><p class="msg" id="msg"></p><button type="button" class="btn dang" id="anular">Anular</button><span class="comotxt" id="comotxt">Guardando como <b id="comoname"></b> · <button type="button" id="comocambiar">cambiar</button></span><label class="como" id="comosel">Guardás como<select id="f_me" aria-label="Operador que guarda"></select></label><button type="button" class="cerrarbtn" id="cerrar2" hidden>✓ Cerrar reparación</button><button type="button" class="btn" id="cancel">Cancelar</button><button type="submit" class="btn pri" id="guardar">Guardar</button></div>
   </form>
+  <div class="salir" id="salirdlg" hidden><div class="salirc"><b>Tenés cambios sin guardar</b><p id="salirtxt"></p><div class="row"><button type="button" class="btn pri" id="salir_g">Guardar todo</button><button type="button" class="btn" id="salir_s">Seguir cargando</button><button type="button" class="btn dang" id="salir_d">Salir sin guardar</button></div></div></div>
  </div>
 </div>
 
@@ -1145,6 +1178,7 @@ function stats(){
     +(t==="Exprés"?barras("Por sector",cuenta("uf")):barras("Por estado",cuenta("est")));
 }
 function render(){
+  try{loteReaplicar()}catch(e){}
   const st=tipoF==="stats";$("stats").hidden=!st;$("lst").hidden=st;$("kpis").hidden=st;
   $("lsttit").textContent=tipoF==="hoy"?"Para hoy":tipoF==="Mejora"?"Mejoras":tipoF==="Exprés"?"Reclamos exprés":tipoF===""?"Todo":"Reparaciones";
   $("hoyq").hidden=tipoF!=="hoy";$("actabtn").hidden=tipoF!=="Mejora";if(tipoF!=="Mejora")$("compbox").hidden=true;$("hoyq").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.q===hoyQ));
@@ -1221,7 +1255,7 @@ function recorrido(L){
   let X=recF==="todo"?L.slice():L.filter(e=>{const t=e.tipo,x=String(e.x||"");
     if(t==="Nota"||t==="Reclamo"||t==="Adjunto"||t==="Alta"||t==="Vínculo"||t==="Pago")return true;
     if(t==="Derivación"){const g=gremDe(x).toLowerCase(),k=g+"|"+e.t.slice(0,10);if(vistos[k])return false;vistos[k]=1;return true}
-    if(t==="Etapa")return /terminada|Pasa a la etapa/.test(x);
+    if(t==="Etapa")return e.pend||/terminada|Pasa a la etapa/.test(x);
     if(t==="Estado")return /Cerrada|Terminada|Suspendida|Anulada|Reactivada|Pasó de/.test(x);
     if(t==="Visita")return /coordinó|no pasó|pasó\b/i.test(x);
     return false});
@@ -1231,7 +1265,7 @@ function recorrido(L){
   const fila=e=>{const d=esc(dmy(e.t).slice(0,5)+(e.t.slice(0,4)!==today().slice(0,4)?"/"+e.t.slice(2,4):""));
     if(e.fotos){const n=e.fotos.length,v=e.fotos.slice(0,6);return `<li class="fo"><b>${d}</b>${e.uf?`<span class="ufb">${esc(e.uf)}</span>`:""}<span class="tipo Adjunto">${n} foto${n>1?"s":""}</span><span class="mut">${esc(e.op||"")}</span><div class="minis">${v.map(thumb).join("")}${n>6?`<span class="mas6">+${n-6}</span>`:""}</div></li>`}
     const a=adjDe(e);
-    return `<li class="tx"><b>${d}</b>${e.tipo==="Nota"&&recF!=="todo"?"":`<span class="tipo ${esc(e.tipo)}">${esc(a?(a.cat||"Archivo"):e.tipo==="Derivación"?"Gremio":e.tipo)}</span>`}<span class="tt">${e.uf?`<span class="ufb">${esc(e.uf)}</span>`:""}${esc(e.x)}</span>${verBtns(e.x,e.id)} <span class="mut">· ${esc(e.op||"—")}</span></li>`};
+    return `<li class="tx"><b>${d}</b>${e.tipo==="Nota"&&recF!=="todo"?"":`<span class="tipo ${esc(e.tipo)}">${esc(a?(a.cat||"Archivo"):e.tipo==="Derivación"?"Gremio":e.tipo)}</span>`}<span class="tt">${e.uf?`<span class="ufb">${esc(e.uf)}</span>`:""}${esc(e.x)}</span>${verBtns(e.x,e.id)} <span class="mut">· ${esc(e.op||"—")}</span>${e.pend?`<span class="pendtag">sin guardar</span>${e.k?`<button type="button" class="pendx" data-px="op:${e.k}" aria-label="Quitar" title="Quitar">✕</button>`:""}`:""}</li>`};
   if(!G.length)return '<p class="mut" style="margin:0">Sin novedades todavía.</p>';
   const ult=G[G.length-1],ant=G.slice(0,-1),ab=recAb===(cur&&cur.id);
   return `<ol class="recor big">${fila(ult)}</ol>${ant.length?`<button type="button" class="recmas" id="recmas" aria-expanded="${ab}">${ab?"▾ Ocultar":"▸ Ver"} los ${ant.length} registro${ant.length>1?"s":""} anteriores</button>${ab?`<ol class="recor big">${ordenar(ant).map(fila).join("")}</ol>`:""}`:""}`}
@@ -1317,7 +1351,7 @@ const SEG=["l_gremsec","etabox","recbox","novbox","tarbox","agenda","pagbox","hi
 let ftab="seg";
 function setTab(t){ftab=t;const ed=!!cur&&tipoForm!=="Exprés";$("frm").classList.toggle("ed",ed);$("ftabs").hidden=!ed;$("resumen").hidden=!ed;
   $("ftabs").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.ft===t));
-  [...$("frm").children].forEach(el=>{if(["resumen","pybox","ftabs","anulbanner","anubox"].includes(el.id)||el.classList.contains("acts")){el.classList.remove("offtab");return}
+  [...$("frm").children].forEach(el=>{if(["resumen","pybox","borrbox","quickm","ftabs","anulbanner","anubox"].includes(el.id)||el.classList.contains("acts")){el.classList.remove("offtab");return}
     const seg=SEG.includes(el.id);el.classList.toggle("offtab",ed&&(t==="seg"?!seg:seg))})}
 const gremioAct=r=>{if(!r)return $("f_prov").value||"";const E=etapasDe(r.id),c=E.find(e=>e.estado==="En curso")||E.find(e=>e.estado!=="Terminada");return c?c.gremio||"":r.prov||""};
 function visSync(){$("vgrem").textContent=gremioAct(cur)||"sin gremio todavía"}
@@ -1713,7 +1747,7 @@ function openF(id,preset){
   $("f_provtel").dataset.auto="";
   $("f_me").value=me;$("f_me").parentElement.classList.remove("falta");
   if(!$("f_mivisq").value)$("f_mivisq").value=cur?(cur.resp||me):($("f_resp").value||me);
-  $("estlab").hidden=!cur;$("novbox").hidden=!cur;yaReset();nfchReset();$("histbox").hidden=!cur;
+  $("estlab").hidden=!cur;$("novbox").hidden=!cur;yaReset();nfchReset();loteIni();$("histbox").hidden=!cur;
   $("agenda").open=!!cur||!!($("f_mivis").value||$("f_comp").value||$("f_visita").value);visSync();agSync();priSync();rubSync();pickSync();
   document.querySelectorAll(".pick select").forEach(x=>{x.hidden=true;x.previousElementSibling.hidden=false});
   if(tipoForm==="Exprés")$("f_rub_e").value=$("f_rub").value;
@@ -1734,7 +1768,7 @@ function openF(id,preset){
   setTab(cur?"seg":"dat");pickSync();
   aviso("");pagReset();showLog();showGal();$("ov").classList.add("on");if(!cur)$("f_cons").focus();
 }
-const closeF=()=>{if(ocupado)return;cola.forEach(f=>f.url&&URL.revokeObjectURL(f.url));cola=[];$("ov").classList.remove("on");cur=null};
+const closeF=()=>{if(ocupado)return;cola.forEach(f=>f.url&&URL.revokeObjectURL(f.url));cola=[];loteFin();$("ov").classList.remove("on");cur=null};
 const aviso=(t,ok)=>{$("msg").textContent=t;$("msg").className="msg"+(ok?" ok":"")};
 
 function agregarArchivos(files,cat){
@@ -1746,6 +1780,7 @@ function agregarArchivos(files,cat){
   }
   showGal();
   if(cola.length)aviso(`${cola.length} archivo${cola.length>1?"s":""} para subir al guardar.`,true);
+  try{pendSync()}catch(e){}
 }
 function aBase64(blob){return new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(",")[1]);r.onerror=ko;r.readAsDataURL(blob)})}
 async function achicarFoto(file){
@@ -1803,7 +1838,7 @@ function calSync(){
   const b=$("addnota");if(cur)b.textContent=calF&&!txt?"Llevar al calendario":calF?"Anotar y agendar":"Anotar";
 }
 async function addNota(){
-  if(!cur||ocupado)return;
+  if(!cur||ocupado)return;if(loteOn()){loteNotaActual();return}
   const t=$("f_nota").value.trim(),fe=calF;
   if(!t&&!fe){$("h_nota").textContent="Escribí la novedad o elegí un día para el calendario.";$("h_nota").className="hint err";return}
   if(!me){pedirMe();return}
@@ -1818,6 +1853,7 @@ async function addNota(){
 
 async function subirYa(files){
   if(!cur||ocupado||!files.length)return;if(!me){pedirMe();return}
+  if(loteOn()){agregarArchivos(files);pendSync();return}
   const h=$("h_nota");h.className="hint";ocupado=true;
   try{
     const txt=$("f_nota").value.trim();
@@ -1831,6 +1867,7 @@ async function subirYa(files){
 }
 async function estRun(est,nota){
   if(!cur||ocupado)return;if(!me){pedirMe();return}
+  if(loteOn()){$("f_est").value=est;if(CERR.includes(est)){if(nota&&nota===$("f_nota").value.trim())$("f_nota").value="";loteCierre={est,nota:nota||""};$("frm").requestSubmit();return}pendSync();return}
   const prev=cur.est;$("f_est").value=est;const v=readF();delete v.nota;v.id=cur.id;v.idata=cur.idata;v.tipo=tipoForm;v.control={dias:0};
   if(CERR.includes(est)){const r=D.items.find(x=>x.id===cur.id);if(r)Object.assign(r,{est});const rr=r||cur;closeF();render();guardarFondo(v,nota||"",[],null,cur?cur.tit:v.tit);
     if(est==="Cerrada")(D.etapas||[]).forEach(e=>{if(e.rep===v.id&&e.estado!=="Terminada"){e.estado="Terminada";e.fin=e.fin||today();e.inicio=e.inicio||today()}});
@@ -1844,6 +1881,7 @@ async function estRun(est,nota){
 async function reclamar(){
   if(!cur||ocupado)return;
   if(!me){pedirMe();return}
+  if(loteOn()){const det=$("f_nota").value.trim();$("f_nota").value="";loteAdd("reclamarGremio",[cur.id,me,det]);return}
   ocupado=true;$("reclamar").disabled=true;
   try{
     const det=$("f_nota").value.trim();
@@ -1863,6 +1901,7 @@ async function save(e){
   if(!$("f_cons").value.trim()){aviso("Falta el consorcio.");$("f_cons").focus();return}
   if(!$("f_tit").value.trim()&&!$("f_desc").value.trim()){aviso("Contá qué pasa antes de guardar.");$("f_desc").focus();return}
   if(tipoForm==="Exprés"){$("f_rub").value=$("f_rub_e").value;}
+  if(loteOn()){guardarTodo();return}
   const v=readF(),nota=v.nota;delete v.nota;v.id=cur?cur.id:"";if(!cur&&$("frm").dataset.esp)v.espejo=JSON.parse($("frm").dataset.esp);v.uid=cur?"":($("frm").dataset.uid||("a"+Date.now().toString(36)+Math.random().toString(36).slice(2,10)));v.idata=cur?cur.idata:"";v.tipo=tipoForm;mainCtrlVis();v.control=ctrlVal($("ctrl_main"));
   if(tipoForm==="Exprés"){v.est="Cerrada";if(!v.resp)v.resp=me;v.mivis="";v.comp="";}
   if(!cur&&tipoForm==="Reclamo"){const e=yaErr();if(e){aviso(e);$("h_ya").textContent=e;$("h_ya").className="hint err";return}
@@ -1934,9 +1973,9 @@ $("convertir").addEventListener("click",async()=>{
   try{const res=await run("guardarReparacion",v,me,"No se resolvió en el momento: se pasa a reclamo.");D=res.datos;ocupado=false;selects(D.listas);render();openF(res.id);aviso("Ahora es un reclamo: completá prioridad, recordatorio y seguimiento.",true)}
   catch(err){ocupado=false;aviso("No se pudo: "+(err&&err.message||err))}
 });
-$("cerrar").addEventListener("click",closeF);$("cancel").addEventListener("click",closeF);
-$("ov").addEventListener("click",e=>{if(e.target.id==="ov")closeF()});
-document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;if($("repov").classList.contains("on")){cerrarRep();return}if($("ov").classList.contains("on"))closeF()});
+$("cerrar").addEventListener("click",salirF);$("cancel").addEventListener("click",salirF);
+$("ov").addEventListener("click",e=>{if(e.target.id==="ov")salirF()});
+document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;if($("repov").classList.contains("on")){cerrarRep();return}if(!$("salirdlg").hidden){$("salirdlg").hidden=true;return}if($("ov").classList.contains("on"))salirF()});
 $("frm").addEventListener("submit",save);
 $("addnota").addEventListener("click",addNota);
 $("cdias").addEventListener("click",e=>{const b=e.target.closest("[data-cd]");if(!b)return;const v=b.dataset.cd;if(v===""){calF=""}else{const d=new Date();d.setDate(d.getDate()+ +v);calF=ymdL(d)}calSync()});
@@ -1960,6 +1999,7 @@ ctrlInit($("ctrl_eta"));ctrlInit($("ctrl_main"));
 ["change"].forEach(ev=>{$("f_resp").addEventListener(ev,mainCtrlVis);$("f_visita").addEventListener(ev,mainCtrlVis)});
 async function etaRun(fn,args,okMsg){
   if(ocupado)return;if(!me){pedirMe();return}
+  if(cur&&loteOn()){loteAdd(fn,args);etaCerrar();return}
   ocupado=true;$("h_eta").textContent="Guardando…";
   try{const res=await run(fn,...args);D=res.datos;if(cur)cur=D.items.find(r=>r.id===cur.id)||cur;
     ["prov","provtel","deriv","est"].forEach(k=>{const el=$("f_"+k);if(el&&cur)el.value=cur[k]??""});
@@ -2829,11 +2869,189 @@ $("pybox").addEventListener("click",async e=>{const t=e.target.closest("[data-py
   const f=$("py_f").value||today(),a=cur.alta||"",h=$("h_py");
   if(f>today()||(a&&f<a)){h.textContent=f>today()?"La fecha no puede ser futura.":"No puede ser antes del reclamo ("+dmy(a)+").";h.className="hint err";return}
   const x={modo:pyModo,fecha:f,que:($("py_que")||{value:""}).value.trim(),gremio:$("py_g").value.trim()};
+  if(loteOn()){pyModo="";loteAdd("pasarYa",[cur.id,me,x]);return}
   ocupado=true;e.target.disabled=true;h.textContent="Guardando…";h.className="hint";
   try{const res=await run("pasarYa",cur.id,me,x);D=res.datos;cur=D.items.find(r=>r.id===cur.id)||cur;pyModo="";showLog();render();
     toast(x.modo==="resuelta"?`✓ Nº <b>${esc(cur.id)}</b> cerrada (se resolvió el ${esc(dmy(f))})`:`✓ Nº <b>${esc(cur.id)}</b> en marcha`,"ok",4000)}
   catch(err){h.textContent="No se pudo guardar: "+(err&&err.message||err);h.className="hint err";e.target.disabled=false}
   ocupado=false});
+
+/* ───── Guardado único ─────
+   Dentro de una reparación ya cargada, lo que se carga (novedades, fotos y videos, visitas, etapas, estado) queda pendiente y se ve abajo.
+   Un solo "Guardar" lo manda todo junto: la ficha se cierra al instante y se guarda atrás. Queda un borrador en el equipo
+   (también las fotos) por si se corta la señal o se cierra la app, y si algo falla avisa y no se pierde. */
+let LOTE=[],SNAP=null,BASE=null,DAP=null,loteCierre=null,loteK=0,loteLid="";
+const ENVIO=new Set();
+const loteOn=()=>!!cur&&!!SNAP&&$("ov").classList.contains("on");
+const itD=id=>D.items.find(x=>x.id===id);
+const corto2=(t,n)=>{t=String(t||"").replace(/\s+/g," ").trim();return t.length>n?t.slice(0,n-1)+"…":t};
+const APL={
+ anotar:(id,op,t,fe,sig,uf,nf)=>{if(t)D.bitacora.push({t:nf?nf+"T12:00":ahoraISO(),id,op,tipo:sig?"Reclamo":"Nota",x:t,uf:uf||"",pend:1});const r=itD(id);if(fe&&r)r.comp=fe},
+ reclamarGremio:(id,op,det)=>{const r=itD(id);D.bitacora.push({t:ahoraISO(),id,op,tipo:"Reclamo",x:"Se le volvió a reclamar a "+(gremioAct(r)||"el gremio")+(det?": "+det:""),pend:1})},
+ guardarEtapa:(id,op,e)=>{const E=D.etapas.filter(x=>x.rep===id),r=itD(id);
+   if(e.eid){const x=E.find(y=>y.eid===e.eid);if(x)Object.assign(x,{rub:e.rub,gremio:e.gremio,contacto:e.contacto,que:e.que,monto:e.monto});return}
+   const enc=!E.some(x=>x.estado==="En curso");
+   D.etapas.push({eid:e.tmp,rep:id,orden:E.reduce((m,x)=>Math.max(m,+x.orden||0),0)+1,rub:e.rub,gremio:e.gremio,contacto:e.contacto,que:e.que,monto:e.monto,para:e.para||"",estado:enc?"En curso":"Pendiente",inicio:enc?today():"",fin:"",pend:1});
+   if(enc&&e.gremio&&r)r.prov=e.gremio},
+ terminarEtapa:eid=>{const x=D.etapas.find(y=>y.eid===eid);if(!x)return;x.estado="Terminada";x.fin=today();x.inicio=x.inicio||today();
+   const sig=D.etapas.filter(y=>y.rep===x.rep&&y.estado==="Pendiente"&&(y.para||"")===(x.para||"")).sort((a,b)=>a.orden-b.orden)[0];
+   if(sig){sig.estado="En curso";sig.inicio=today();const r=itD(x.rep);if(sig.gremio&&r)r.prov=sig.gremio}},
+ quitarEtapa:eid=>{D.etapas=D.etapas.filter(y=>y.eid!==eid)},
+ pasarYa:(id,op,x)=>{const r=itD(id);if(!r)return;r.est=x.modo==="marcha"?"En ejecución":"Cerrada";r.comp="";const g=x.gremio||r.prov||"";if(g)r.prov=g;
+   const E=D.etapas.filter(e=>e.rep===id);
+   if(g&&!E.length)D.etapas.push({eid:"tmpy"+id,rep:id,orden:1,rub:r.rub,gremio:g,que:x.que||"",estado:x.modo==="marcha"?"En curso":"Terminada",inicio:x.fecha,fin:x.modo==="marcha"?"":x.fecha,pend:1});
+   if(x.modo==="resuelta")E.forEach(e=>{e.estado="Terminada";e.fin=e.fin||x.fecha});
+   if(x.que)D.bitacora.push({t:x.fecha+"T12:00",id,op,tipo:"Nota",x:"Se resolvió: "+x.que,pend:1});
+   D.bitacora.push({t:x.fecha+"T12:01",id,op,tipo:"Estado",x:"Estado: Reclamo recibido → "+r.est,pend:1})}
+};
+const LAB={
+ anotar:a=>[a[2]?"📝 "+corto2(a[2],48):"",a[3]?"📅 "+diaTxt(a[3]):"",a[6]?"pasó el "+dmy(a[6]).slice(0,5):""].filter(Boolean).join(" · "),
+ reclamarGremio:a=>"📣 Se le reclamó al gremio"+(a[2]?": "+corto2(a[2],30):""),
+ guardarEtapa:a=>(a[2].eid&&!String(a[2].eid).startsWith("tmp")?"✎ Etapa modificada: ":"➕ Etapa nueva: ")+(a[2].gremio||a[2].que||a[2].rub||""),
+ terminarEtapa:a=>{const e=(D.etapas||[]).find(x=>x.eid===a[0]);return "✓ Termina la etapa"+(e?" "+e.orden+(e.gremio?" ("+e.gremio+")":""):"")},
+ quitarEtapa:()=>"🗑 Se quita una etapa",
+ pasarYa:a=>a[2].modo==="marcha"?"▶ Pasa a en marcha":"✓ Pasa a resuelta"+(a[2].que?": "+corto2(a[2].que,30):"")
+};
+const CAMPO_LAB={est:"Estado",visita:"🔧 Visita del gremio",mivis:"🚶 Visita de la administración",mivisq:"🚶 Quién va",comp:"📅 Calendario",pri:"Prioridad",resp:"A cargo",prov:"Gremio",provtel:"Contacto del gremio",presu:"Presupuesto",final:"Monto final",paga:"Quién paga",diag:"Qué hay que hacer",hecho:"Trabajo realizado",gar:"Garantía",desc:"Descripción",tit:"Tema",uf:"UF",rub:"Rubro",cons:"Consorcio",ubic:"Ubicación",alta:"Fecha del reclamo",aviso:"Quién avisó",origen:"Viene de",deriv:"Aviso al gremio"};
+function camposDiff(){if(!SNAP)return {};const v=readF(),o={};F.forEach(k=>{if(k!=="nota"&&String(v[k]??"")!==String(SNAP[k]??""))o[k]=v[k]});return o}
+function baseTomar(){const id=cur.id,r=itD(id);BASE={id,item:JSON.stringify(r||cur),et:JSON.stringify((D.etapas||[]).filter(e=>e.rep===id))};DAP=D}
+function restaurar(){if(!BASE)return;const id=BASE.id,r=itD(id),b=JSON.parse(BASE.item);
+  if(r){Object.keys(r).forEach(k=>delete r[k]);Object.assign(r,b)}
+  D.etapas=(D.etapas||[]).filter(e=>e.rep!==id).concat(JSON.parse(BASE.et));D.bitacora=D.bitacora.filter(e=>!(e.pend&&e.id===id))}
+function aplicarTodo(){if(!BASE)return;const id=BASE.id;LOTE.forEach(o=>{const n0=D.bitacora.length,e0=(D.etapas||[]).map(x=>x.eid+"|"+x.estado);try{APL[o.fn]&&APL[o.fn](...o.args)}catch(e){}
+    D.bitacora.slice(n0).forEach(b=>{b.k=o.k});
+    if(/Etapa$/.test(o.fn)&&D.bitacora.length===n0){const E=(D.etapas||[]).filter(x=>!e0.includes(x.eid+"|"+x.estado)&&x.rep===id),q=o.fn==="quitarEtapa";D.bitacora.push({t:ahoraISO(),id,op:me,tipo:"Etapa",x:q?"Se quita una etapa":E.map(x=>"Etapa "+x.orden+(x.estado==="Terminada"?" terminada":x.estado==="En curso"?" en curso":" agregada")+(x.gremio?" · "+x.gremio:"")).join(" · ")||o.lab,pend:1,k:o.k})}});
+  const r=itD(id);if(r){const c=camposDiff();["est","pri","resp","visita","mivis","mivisq","comp"].forEach(k=>{if(k in c)r[k]=c[k]})}if(cur&&cur.id===id)cur=r||cur}
+function loteRefresh(){restaurar();aplicarTodo();if(cur){showLog();showGal()}render();pendSync()}
+function loteReaplicar(){if(!loteOn()||!BASE||D===DAP)return;const id=BASE.id;baseTomar();aplicarTodo();cur=itD(id)||cur}
+function loteIni(){if(BASE)restaurar();LOTE=[];loteCierre=null;loteLid="";BASE=null;DAP=null;SNAP=cur?readF():null;if(cur)baseTomar();
+  $("frm").classList.toggle("lote",!!cur);$("nrobar").classList.remove("abierto");$("salirdlg").hidden=true;$("pendlist").hidden=true;borrCheck();pendSync()}
+function loteFin(){if(SNAP&&BASE)restaurar();LOTE=[];SNAP=null;BASE=null;DAP=null;loteCierre=null;loteLid="";$("frm").classList.remove("lote");$("salirdlg").hidden=true}
+function loteAdd(fn,args){
+  if(fn==="guardarEtapa"){const e=args[2];
+    if(e.eid&&String(e.eid).startsWith("tmp")){const o=LOTE.find(x=>x.fn==="guardarEtapa"&&x.args[2].tmp===e.eid);if(o){o.args=[o.args[0],o.args[1],Object.assign({},e,{eid:"",tmp:e.eid})];o.lab=LAB.guardarEtapa(o.args);loteRefresh();return}}
+    if(!e.eid)args=[args[0],args[1],Object.assign({},e,{tmp:"tmp"+Date.now().toString(36)+(++loteK)})]}
+  if(fn==="quitarEtapa"&&String(args[0]).startsWith("tmp")){LOTE=LOTE.filter(o=>!(o.fn==="guardarEtapa"&&o.args[2].tmp===args[0])&&!(o.fn==="terminarEtapa"&&o.args[0]===args[0]));loteRefresh();return}
+  LOTE.push({k:++loteK,fn,args,lab:(LAB[fn]||(()=>fn))(args)});loteRefresh()}
+function loteQuitar(k){const o=LOTE.find(x=>x.k===k);if(!o)return;let fuera=[k];
+  if(o.fn==="guardarEtapa"&&o.args[2].tmp)LOTE.forEach(x=>{if(x.fn==="terminarEtapa"&&x.args[0]===o.args[2].tmp)fuera.push(x.k)});
+  LOTE=LOTE.filter(x=>!fuera.includes(x.k));loteRefresh()}
+function loteNotaActual(silencio){const t=$("f_nota").value.trim(),fe=calF;
+  if(!t&&!fe){if(!silencio){$("h_nota").textContent="Escribí la novedad o elegí un día para el calendario.";$("h_nota").className="hint err"}return}
+  const sig=!$("c_siguebox").hidden&&$("c_sigue").checked,nf=$("n_fecha").value&&$("n_fecha").value<today()?$("n_fecha").value:"";
+  LOTE.push({k:++loteK,fn:"anotar",args:[cur.id,me,t,fe,sig,nufV(),nf]});LOTE[LOTE.length-1].lab=LAB.anotar(LOTE[LOTE.length-1].args);
+  $("f_nota").value="";nufSel=null;nufSync();calF="";$("c_sigue").checked=true;nfchReset();calSync();$("h_nota").textContent="";$("h_nota").className="hint";if(!silencio)loteRefresh()}
+function pendItems(){const L=[];
+  LOTE.forEach(o=>L.push({t:o.lab,x:"op:"+o.k}));
+  const c=camposDiff();Object.keys(c).filter(k=>!(k==="provtel"&&$("f_provtel").dataset.auto==="1")).forEach(k=>{const v=c[k];L.push({t:(CAMPO_LAB[k]||k)+(k==="est"?" → "+v:["visita","mivis","comp"].includes(k)?(v?": "+diaH(v):": se quita"):""),x:"c:"+k})});
+  if(loteCierre)L.push({t:"✓ Cerrar"+(loteCierre.nota&&loteCierre.nota!=="Reparación cerrada."?": "+corto2(loteCierre.nota,30):""),x:""});
+  const tx=$("f_nota").value.trim();if(tx||calF)L.push({t:"📝 "+(tx?corto2(tx,48):"")+(calF?" · 📅 "+diaTxt(calF):"")+" (se guarda con Guardar)",x:"nota"});
+  return L}
+function pendCount(){return pendItems().length+cola.length}
+function pendResumen(){const n=LOTE.filter(o=>o.fn==="anotar"&&o.args[2]).length+($("f_nota").value.trim()?1:0),f=cola.length,c=camposDiff(),ot=LOTE.filter(o=>o.fn!=="anotar").length;
+  const p=[];if(n)p.push(n+" novedad"+(n>1?"es":""));if(f)p.push(f+" foto"+(f>1?"s":"")+(cola.some(x=>x.cat==="Video")?"/video":""));
+  if(c.visita!==undefined||c.mivis!==undefined)p.push("visita");if(c.comp!==undefined||calF||LOTE.some(o=>o.fn==="anotar"&&o.args[3]))p.push("calendario");
+  if(c.est!==undefined)p.push("estado");const e=LOTE.filter(o=>/Etapa|pasarYa/i.test(o.fn)).length;if(e)p.push(e+" cambio"+(e>1?"s":"")+" de etapa");
+  const otros=Object.keys(c).filter(k=>!["visita","mivis","mivisq","comp","est"].includes(k)&&!(k==="provtel"&&$("f_provtel").dataset.auto==="1")).length+LOTE.filter(o=>o.fn==="reclamarGremio").length;if(otros)p.push(otros+" dato"+(otros>1?"s":""));
+  return p.join(" · ")}
+function pendSync(){const on=loteOn(),n=on?pendCount():0;$("pendbar").hidden=true;$("otranov").hidden=true;
+  $("npend").hidden=!(on&&cola.length);if(on)$("npend").innerHTML=cola.map((f,i)=>`<span class="pth">${f.url?`<img src="${f.url}" alt="">`:`<span>${f.cat==="Video"?"🎥":"📄"}</span>`}<button type="button" data-px="f:${i}" aria-label="Quitar">✕</button></span>`).join("");
+  $("guardar").textContent="Guardar";
+  if(false){$("pendsum").innerHTML=`<b>Sin guardar:</b> ${esc(pendResumen())} <u>${$("pendlist").hidden?"ver":"ocultar"}</u>`;
+    const F2=cola.map((f,i)=>`<span class="pth">${f.url?`<img src="${f.url}" alt="">`:`<span>${f.cat==="Video"?"🎥":"📄"}</span>`}<button type="button" data-px="f:${i}" aria-label="Quitar">✕</button></span>`).join("");
+    $("pendlist").innerHTML=pendItems().map(i=>`<div class="pi"><span>${esc(i.t)}</span>${i.x&&i.x!=="nota"?`<button type="button" data-px="${esc(i.x)}" aria-label="Quitar">✕</button>`:""}</div>`).join("")+(F2?`<div class="pi pfs">${F2}</div>`:"")}
+  if(on)borrProg()}
+$("pendsum").addEventListener("click",()=>{const l=$("pendlist");l.hidden=!l.hidden;$("pendsum").setAttribute("aria-expanded",String(!l.hidden));pendSync()});
+const pendClick=e=>{const b=e.target.closest("[data-px]");if(!b||!cur)return;const x=b.dataset.px;
+  if(x.startsWith("op:"))loteQuitar(+x.slice(3));
+  else if(x.startsWith("c:")){const k=x.slice(2);$("f_"+k).value=SNAP[k]??"";try{agSync();visSync();priSync();pickSync();rubSync()}catch(er){}loteRefresh()}
+  else if(x.startsWith("f:")){const i=+x.slice(2),f=cola[i];if(f){if(f.url)URL.revokeObjectURL(f.url);if(f.bk)BDB.del(f.bk).catch(()=>{});cola.splice(i,1);showGal();pendSync()}}};
+["npend","log"].forEach(i=>$(i).addEventListener("click",pendClick));
+["input","change"].forEach(ev=>$("frm").addEventListener(ev,()=>setTimeout(pendSync,0)));
+$("frm").addEventListener("click",e=>{if(e.target.closest("#cdias,.pick,#prichips,#rubchips"))setTimeout(pendSync,0)});
+$("quickm").addEventListener("click",e=>{const b=e.target.closest("[data-qm]");if(!b)return;const q=b.dataset.qm;if(q!=="nota"){$(q).click();return}setTab("seg");$("novbox").scrollIntoView({block:"start",behavior:"smooth"});setTimeout(()=>$("f_nota").focus(),250)});
+$("otranov").addEventListener("click",()=>{loteNotaActual();$("f_nota").focus()});
+$("nromas").addEventListener("click",()=>{const b=$("nrobar"),o=!b.classList.contains("abierto");b.classList.toggle("abierto",o);$("nromas").setAttribute("aria-expanded",String(o))});
+
+/* salir sin guardar */
+function salirF(){if(loteOn()&&pendCount()){$("salirtxt").textContent=pendResumen()+".";$("salirdlg").hidden=false;$("salir_g").focus();return}borrBorrar(cur&&cur.id);closeF()}
+$("salir_s").addEventListener("click",()=>{$("salirdlg").hidden=true});
+$("salir_g").addEventListener("click",()=>{$("salirdlg").hidden=true;$("frm").requestSubmit()});
+$("salir_d").addEventListener("click",()=>{const id=cur&&cur.id;$("salirdlg").hidden=true;borrBorrar(id);closeF();render()});
+
+/* guardar todo junto, atrás */
+function guardarTodo(){
+  if($("f_nota").value.trim()||calF)loteNotaActual(true);
+  const id=cur.id,campos=camposDiff(),files=cola.slice(),ops=LOTE.map(o=>({fn:o.fn,args:o.args,lab:o.lab})),cierre=loteCierre,tit=cur.tit;
+  if(cierre)campos.est=cierre.est;
+  if(!ops.length&&!files.length&&!Object.keys(campos).length){borrBorrar(id);closeF();return}
+  const lid=loteLid||("L"+Date.now().toString(36)+Math.random().toString(36).slice(2,8)),resu=pendResumen()||(cierre?"cierre":"");
+  borrEscribir(id,{lid,campos,ops,files:files.map(f=>({bk:f.bk,name:f.file.name,type:f.file.type,cat:f.cat})),enviado:true});
+  const rr=itD(id),cerrada=cierre&&cierre.est==="Cerrada",prevEst=SNAP.est;
+  if(rr&&cierre)rr.est=cierre.est;
+  if(cerrada)(D.etapas||[]).forEach(e=>{if(e.rep===id&&e.estado!=="Terminada"){e.estado="Terminada";e.fin=e.fin||today();e.inicio=e.inicio||today()}});
+  BASE=null;SNAP=null;LOTE=[];cola=[];closeF();render();
+  if(cerrada&&rr)regAbrir(rr,[{t:ahoraISO(),op:me,tipo:"Estado",x:"Estado: "+prevEst+" → Cerrada"},...(cierre.nota?[{t:ahoraISO(),op:me,tipo:"Nota",x:cierre.nota}]:[])],true);
+  guardarLoteFondo({id,lid,campos,ops,nota:cierre?cierre.nota:"",control:ctrlVal($("ctrl_main")),files,tit,resu});
+}
+let loteFallo=null;
+// Por si la planilla todavía tiene el Codigo.gs anterior: se manda cada paso como antes, recordando hasta dónde llegó para no repetir
+async function loteViejo(L){L.n=L.n||0;L.map=L.map||{};const fx=v=>typeof v==="string"&&L.map[v]?L.map[v]:v;
+  for(let i=L.n;i<L.ops.length;i++){const o=L.ops[i],a=o.args.map(fx);
+    if(o.fn==="guardarEtapa"&&a[2]&&a[2].tmp){const t=a[2].tmp,e=Object.assign({},a[2]);delete e.tmp;const antes=(D.etapas||[]).filter(x=>x.rep===L.id&&!x.pend).map(x=>x.eid);
+      const r=await run("guardarEtapa",L.id,me,e);D=r.datos||r;const nu=(D.etapas||[]).find(x=>x.rep===L.id&&!antes.includes(x.eid));if(nu)L.map[t]=nu.eid}
+    else if(!(/^(terminarEtapa|quitarEtapa)$/.test(o.fn)&&String(a[0]).startsWith("tmp"))){const r=await run(o.fn,...a);D=(r&&r.datos)||r||D}
+    L.n=i+1}
+  if(Object.keys(L.campos||{}).length||L.nota){const r=D.items.find(x=>x.id===L.id)||{};const v=Object.assign({},r,L.campos,{id:L.id,tipo:r.tipo||"Reclamo",control:L.control||{dias:0}});
+    const res=await run("guardarReparacion",v,me,L.nota||"");D=res.datos}}
+function guardarLoteFondo(L){
+  enCurso++;ENVIO.add(L.id);toast(`<span class="spin"></span><span>Guardando Nº <b>${esc(L.id)}</b>: ${esc(L.resu)}…</span>`,"",0);
+  colaG=colaG.then(async()=>{
+    try{
+      if(!L.opsOk){
+        try{const res=await run("guardarLote",L.id,me,{lid:L.lid,campos:L.campos,ops:L.ops.map(o=>({fn:o.fn,args:o.args})),nota:L.nota,control:L.control});D=res.datos}
+        catch(er){if(!/no permitida: guardarLote/i.test(String(er&&er.message||er)))throw er;await loteViejo(L)}   // Codigo.gs todavía sin guardarLote: va paso por paso
+        render();L.opsOk=true;borrEscribir(L.id,{opsOk:true})}
+      const P=L.files.filter(f=>!f.ok),N=P.length;let h=0;
+      const sube=async f=>{const g=await achicarFoto(f.file);await run("subirArchivo",L.id,g.name,g.type,await aBase64(g),me,f.cat);f.ok=true;h++;borrFileOk(L.id,f.bk);
+        toast(`<span class="spin"></span><span>Nº <b>${esc(L.id)}</b>: ${h} de ${N} foto${N>1?"s":""} subida${N>1?"s":""}…</span>`,"",0)};
+      for(let i=0;i<N;i+=3)await Promise.all(P.slice(i,i+3).map(sube));   // de a 3 a la vez
+      if(N){D=await run("obtenerDatos");render()}
+      L.files.forEach(f=>f.url&&URL.revokeObjectURL(f.url));borrBorrar(L.id);loteFallo=null;
+      if(cur&&cur.id===L.id&&$("ov").classList.contains("on")&&!LOTE.length){cur=itD(L.id)||cur;showLog();showGal()}
+      toast(`<span>✓ Guardado Nº <b>${esc(L.id)}</b>: ${esc(L.resu)}</span>`,"ok",4500);$("status").textContent="Guardado "+L.id+" a las "+new Date().toLocaleTimeString("es-AR",{hour:"2-digit",minute:"2-digit"})+".";
+    }catch(err){loteFallo=L;
+      toast(`<span>No se terminó de guardar Nº <b>${esc(L.id)}</b>: ${esc(err&&err.message||err)} No se perdió nada.</span><button type="button" class="mini" id="reintlote">Reintentar</button>`,"err",0)}
+    finally{enCurso--;ENVIO.delete(L.id)}});
+}
+$("toast").addEventListener("click",e=>{if(e.target.id==="reintlote"&&loteFallo){const L=loteFallo;loteFallo=null;guardarLoteFondo(L)}});
+
+/* borrador en el equipo (texto en localStorage, fotos y videos en IndexedDB) */
+const BDB=(()=>{let p;const db=()=>p||(p=new Promise((ok,ko)=>{const r=indexedDB.open("rep_borr",1);r.onupgradeneeded=()=>r.result.createObjectStore("f");r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error)}));
+  const tx=(m,f)=>db().then(d=>new Promise((ok,ko)=>{const t=d.transaction("f",m),q=f(t.objectStore("f"));t.oncomplete=()=>ok(q&&q.result);t.onerror=()=>ko(t.error)}));
+  return {put:(k,v)=>tx("readwrite",s=>s.put(v,k)),get:k=>tx("readonly",s=>s.get(k)),del:k=>tx("readwrite",s=>s.delete(k))}})();
+const BK=id=>"rep_borr_"+id;
+const borrLeer=id=>{try{return JSON.parse(localStorage.getItem(BK(id))||"null")}catch(e){return null}};
+function borrEscribir(id,x){try{const o=Object.assign(borrLeer(id)||{},x,{t:ahoraISO(),op:me});localStorage.setItem(BK(id),JSON.stringify(o))}catch(e){}}
+function borrBorrar(id){if(!id)return;const b=borrLeer(id);if(b&&b.files)b.files.forEach(f=>f.bk&&BDB.del(f.bk).catch(()=>{}));try{localStorage.removeItem(BK(id))}catch(e){}}
+function borrFileOk(id,bk){const b=borrLeer(id);if(!b||!b.files)return;b.files.forEach(f=>{if(f.bk===bk)f.ok=true});if(bk)BDB.del(bk).catch(()=>{});try{localStorage.setItem(BK(id),JSON.stringify(b))}catch(e){}}
+let borrH=0;
+function borrProg(){clearTimeout(borrH);borrH=setTimeout(()=>{if(!loteOn()||ENVIO.has(cur.id))return;const id=cur.id;
+  cola.forEach((f,i)=>{if(!f.bk){f.bk=id+"|"+Date.now().toString(36)+i;BDB.put(f.bk,f.file).catch(()=>{})}});
+  if(!pendCount()){const b=borrLeer(id);if(b&&!b.enviado)borrBorrar(id);return}
+  borrEscribir(id,{lid:loteLid,campos:camposDiff(),ops:LOTE.map(o=>({fn:o.fn,args:o.args,lab:o.lab})),nota:{t:$("f_nota").value,calF,nf:$("n_fecha").value},files:cola.map(f=>({bk:f.bk,name:f.file.name,type:f.file.type,cat:f.cat})),enviado:false})},400)}
+function borrCheck(){const bx=$("borrbox"),id=cur&&cur.id,b=id&&!ENVIO.has(id)?borrLeer(id):null;
+  const n=b?(b.ops||[]).length+Object.keys(b.campos||{}).length+(b.files||[]).filter(f=>!f.ok).length+((b.nota||{}).t?1:0):0;
+  bx.hidden=!n;if(!n)return;
+  bx.innerHTML=`<span>${b.enviado?"⚠️ <b>No se terminó de guardar</b>":"📝 <b>Quedaron cambios sin guardar</b>"} del ${esc(dmyh(b.t))}${b.op&&b.op!==me?" ("+esc(b.op)+")":""}: ${n} cosa${n>1?"s":""}.</span><button type="button" class="btn pri" id="borr_r">Recuperar</button><button type="button" class="btn" id="borr_d">Descartar</button>`}
+$("borrbox").addEventListener("click",async e=>{if(!cur)return;const id=cur.id,b=borrLeer(id);if(!b)return;
+  if(e.target.id==="borr_d"){borrBorrar(id);$("borrbox").hidden=true;return}
+  if(e.target.id!=="borr_r")return;
+  loteLid=b.opsOk?"":b.lid||"";
+  if(!b.opsOk){LOTE=(b.ops||[]).map(o=>({k:++loteK,fn:o.fn,args:o.args,lab:o.lab||(LAB[o.fn]||(()=>o.fn))(o.args)}));Object.entries(b.campos||{}).forEach(([k,v])=>{const el=$("f_"+k);if(el)el.value=v})}
+  if(b.nota){$("f_nota").value=b.nota.t||"";calF=b.nota.calF||"";calSync()}
+  for(const f of (b.files||[]).filter(f=>!f.ok)){try{const bl=await BDB.get(f.bk);if(bl){const fl=new File([bl],f.name,{type:f.type});cola.push({file:fl,cat:f.cat,bk:f.bk,url:f.type.startsWith("image/")?URL.createObjectURL(fl):""})}}catch(x){}}
+  $("borrbox").hidden=true;try{agSync();visSync();priSync();pickSync()}catch(x){}showGal();loteRefresh();$("pendlist").hidden=false;pendSync()});
 
 refrescar();
 if(!me)pedirMe();
