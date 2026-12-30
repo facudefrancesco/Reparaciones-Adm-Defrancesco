@@ -689,6 +689,7 @@ textarea{min-height:70px}
 .faclimp{margin:-4px 0 12px}.faclimpb{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-top:8px;display:grid;gap:8px;font-size:14px}.faclimpb p{margin:0}
 .facrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.facrow input[type=date],#facdesde{min-height:32px;border:1px solid var(--line);border-radius:8px;padding:0 6px;font:inherit;width:auto!important;display:inline-block}.facsub{margin:4px 0 8px;font-weight:700}.facesp{flex-basis:100%;background:rgba(224,161,0,.12);border-radius:8px;padding:6px 10px;font-size:13.5px}
 
+#facexp{display:grid;gap:8px;justify-items:start}#facexp[hidden]{display:none}
 #facmano{position:fixed;inset:0;z-index:70;background:rgba(10,12,35,.7);display:grid;place-items:center;padding:16px;overflow:auto}
 #facmano form{background:var(--bg);border-radius:16px;padding:18px;max-width:560px;width:100%;display:grid;gap:10px}#facmano h3{margin:0}#facmano p{margin:0;font-size:13px;word-break:break-word}
 #facmano label{display:grid;gap:4px;font-size:13.5px;font-weight:600}#facmano label.chk{display:flex;font-weight:400}#facmano input:not([type=checkbox]),#facmano select,#facmano textarea{min-height:40px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font:inherit;font-weight:400}
@@ -1074,7 +1075,9 @@ const etapaTxt=r=>{const E=etapasDe(r.id);if(!E.length)return "";if(r.espejo&&E.
   if(c)return `Etapa ${E.indexOf(c)+1} de ${n} · ${c.rub?c.rub+" ":""}${c.gremio?"("+c.gremio+")":""}`.replace(" ()","");
   if(E.every(e=>e.estado==="Terminada"))return `${n} etapa${n>1?"s":""} terminada${n>1?"s":""}`;return `${n} etapa${n>1?"s":""}`};
 const tareasDe=id=>(D.tareas||[]).filter(t=>t.rep===id);
-const pend=id=>tareasDe(id).filter(t=>t.estado!=="Hecha").sort((a,b)=>(a.fecha+(a.hora||"99")).localeCompare(b.fecha+(b.hora||"99")));
+const repAb=id=>{const r=D.items.find(x=>x.id===id);return !!r&&isOpen(r)};   // una reparación cerrada, rechazada o anulada no recuerda nada
+const tViva=t=>t.estado!=="Hecha"&&repAb(t.rep);
+const pend=id=>tareasDe(id).filter(tViva).sort((a,b)=>(a.fecha+(a.hora||"99")).localeCompare(b.fecha+(b.hora||"99")));
 let hoyQ="todos";try{hoyQ=localStorage.getItem("rep_hoyq")||"todos"}catch(e){}
 const mio=x=>hoyQ==="todos"||x===me;
 const tareaHoy=r=>pend(r.id).some(t=>mio(t.para)&&t.fecha<=today());
@@ -1086,7 +1089,7 @@ const delTipo=()=>tipoF==="hoy"?D.items.filter(esHoy):tipoF&&tipoF!=="stats"?viv
 function kpis(){
   if(tipoF==="hoy"){
     const H=D.items.filter(esHoy),m=D.items.filter(r=>mio(r.resp));
-    const tHoy=(D.tareas||[]).filter(t=>t.estado!=="Hecha"&&mio(t.para)&&t.fecha<=today()).length;
+    const tHoy=(D.tareas||[]).filter(t=>tViva(t)&&mio(t.para)&&t.fecha<=today()).length;
     const K=[["Tareas para hoy",tHoy,"alert"],["Nuevas para vos",H.filter(esNueva).length,"alert"],["Visitas hoy",H.filter(r=>String(r.mivis||"").slice(0,10)===today()).length,""],["Recordatorios",m.filter(isLate).length,"alert"],["Urgentes",m.filter(r=>isOpen(r)&&tipoDe(r)!=="Exprés"&&r.pri==="Urgente").length,"alert"],["Sin novedad +7 días",m.filter(r=>tipoDe(r)!=="Exprés"&&isStale(r)).length,""],[hoyQ==="todos"?"Abiertas en total":"A tu cargo abiertas",m.filter(r=>isOpen(r)&&tipoDe(r)!=="Exprés").length,""]];
     $("kpis").innerHTML=K.map(k=>`<div class="k ${k[2]}"><b>${esc(k[1])}</b><span>${esc(k[0])}</span></div>`).join("");return;
   }
@@ -1239,7 +1242,7 @@ function tarDo(now,c){const tid=now.dataset.t;
 function tarChange(e){const i=e.target.closest("[data-cf]"),now=e.target.closest(".ctrlnow");if(i&&now&&now.dataset.t&&i.value)tarDo(now,{fecha:i.value})}
 function showHoyTar(){const box=$("hoytar");
   if(tipoF!=="hoy"||(!me&&hoyQ!=="todos")){box.hidden=true;box.innerHTML="";return}
-  const T=(D.tareas||[]).filter(t=>t.estado!=="Hecha"&&mio(t.para)&&t.fecha<=today()).filter(t=>{const r=D.items.find(x=>x.id===t.rep);return r&&!anul(r)})
+  const T=(D.tareas||[]).filter(t=>tViva(t)&&mio(t.para)&&t.fecha<=today())
     .sort((a,b)=>(a.fecha+(a.hora||"99")).localeCompare(b.fecha+(b.hora||"99")));
   box.hidden=!T.length;
   box.innerHTML=T.length?`<h3>Controles y tareas de hoy (${T.length})</h3>`+T.map(t=>{const r=D.items.find(x=>x.id===t.rep),late=t.fecha<today();
@@ -1351,7 +1354,7 @@ const SEG=["l_gremsec","etabox","recbox","novbox","tarbox","agenda","pagbox","hi
 let ftab="seg";
 function setTab(t){ftab=t;const ed=!!cur&&tipoForm!=="Exprés";$("frm").classList.toggle("ed",ed);$("ftabs").hidden=!ed;$("resumen").hidden=!ed;
   $("ftabs").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.ft===t));
-  [...$("frm").children].forEach(el=>{if(["resumen","pybox","borrbox","quickm","ftabs","anulbanner","anubox"].includes(el.id)||el.classList.contains("acts")){el.classList.remove("offtab");return}
+  [...$("frm").children].forEach(el=>{if(["resumen","facexp","pybox","borrbox","quickm","ftabs","anulbanner","anubox"].includes(el.id)||el.classList.contains("acts")){el.classList.remove("offtab");return}
     const seg=SEG.includes(el.id);el.classList.toggle("offtab",ed&&(t==="seg"?!seg:seg))})}
 const gremioAct=r=>{if(!r)return $("f_prov").value||"";const E=etapasDe(r.id),c=E.find(e=>e.estado==="En curso")||E.find(e=>e.estado!=="Terminada");return c?c.gremio||"":r.prov||""};
 function visSync(){$("vgrem").textContent=gremioAct(cur)||"sin gremio todavía"}
@@ -2091,11 +2094,14 @@ const facUF=s=>{const o=new Set();facN(s).replace(/(\d{1,2})\s*[°º]?\s*([a-h])
 const facGremDe=r=>[...new Set([r.prov,...etapasDe(r.id).map(e=>e.gremio)].filter(Boolean))];
 const facFact=f=>facD().facturadores.find(x=>(f.cuit&&x.cuit===f.cuit)||(!f.cuit&&facN(x.nombre)===facN(f.emisor)));
 const facPal=s=>new Set(facN(s).split(/[^a-z0-9ñ]+/).filter(w=>w.length>=4&&!["dpto","depto","cambio","reparacion","segun","para","entre","lado","unidades","total","trabajo","trabajos"].includes(w)).map(w=>w.slice(0,5)));
+const facSoc=x=>facN(x).replace(/\b(s\.?r\.?l|s\.?a|s\.?a\.?s|srl|sa|sas|y cia|hnos)\.?\b/g,"").replace(/\s+/g," ").trim();
 function facCands(f){const ft=facFact(f),G=[...(ft?ft.gremios:[]),f.emisor||""].filter(Boolean).map(facN),U=new Set((f.deptos||[]).map(x=>facN(x).replace(/\s/g,""))),P=facPal(f.desc),lim=new Date();lim.setDate(lim.getDate()-150);const L=lim.toISOString().slice(0,10);
  const cq=facCuotaN(f.cuota),prevC=cq?facD().lista.filter(x=>x.estado==="conf"&&x.fid!==f.fid&&x.cuit===f.cuit&&x.cons===f.cons&&facCuotaN(x.cuota)&&facCuotaN(x.cuota).n===cq.n):[],yaTiene=new Set(prevC.filter(x=>facCuotaN(x.cuota).i===cq.i).flatMap(x=>x.reps.map(y=>y.id))),repC=new Set(prevC.filter(x=>facCuotaN(x.cuota).i<cq.i).flatMap(x=>x.reps.map(y=>y.id)).filter(id=>!yaTiene.has(id)));
- return D.items.filter(r=>!anul(r)&&tipoDe(r)!=="Exprés"&&facCod(r)===f.cons&&(repC.has(r.id)||isOpen(r)||String(r.mod||r.alta||"").slice(0,10)>=L)).map(r=>{let p=0;const why=[];
+ const pre=facPre()[facClave(f)||f.fid]||facPre()[f.fid];
+ return D.items.filter(r=>!anul(r)&&(r.id===pre||facCod(r)===f.cons&&(repC.has(r.id)||isOpen(r)||String(r.mod||r.alta||"").slice(0,10)>=L))).map(r=>{let p=0;const why=[];
+  if(r.id===pre){p+=20;why.push("la cargaste desde esta ficha")}
   if(repC.has(r.id)){p+=10;why.push("ahí se confirmó la cuota "+prevC.filter(x=>facCuotaN(x.cuota).i<cq.i&&x.reps.some(y=>y.id===r.id)).map(x=>facCuotaN(x.cuota).i).sort((a,b)=>a-b).join(", ")+" de "+cq.n)}
-  const gr=facGremDe(r).map(facN);if(G.some(g=>gr.includes(g))){p+=4;why.push("gremio")}
+  const gr=facGremDe(r).map(facSoc);if(G.map(facSoc).some(g=>g&&gr.some(x=>x&&(x===g||(Math.min(x.length,g.length)>=5&&(x.includes(g)||g.includes(x))))))){p+=4;why.push(tipoDe(r)==="Exprés"?"empresa":"gremio")}
   const ru=facUF(r.uf);const du=[...U].filter(u=>ru.has(u));if(du.length){p+=4;why.push("depto "+du.map(x=>x.toUpperCase()).join(" y "))}
   const W=facPal([r.tit,r.desc,r.rub,...etapasDe(r.id).map(e=>e.que)].join(" "));let w=0;P.forEach(x=>{if(W.has(x))w++});if(w){p+=Math.min(w,4);why.push(w+" palabra"+(w>1?"s":"")+" en común")}
   return {r,p,why,du:du.length}}).sort((a,b)=>b.p-a.p||String(b.r.alta).localeCompare(String(a.r.alta)))}
@@ -2118,7 +2124,7 @@ function facCard(f){const ft=facFact(f),C=facCands(f),sel=FACU.abiertas[f.fid]||
   <div class="facmeta">${ft?`<span class="ok">Ya conocido: factura por <b>${esc(ft.gremios.join(", "))}</b></span>`:`<span class="nv">Primera factura de ${esc(f.emisor||"este emisor")}</span>`}${f.deptos&&f.deptos.length?`<span>Menciona: ${esc(f.deptos.join(", "))}</span>`:""}<span class="mut facarch">${esc(f.archivo)}</span></div>
   <div class="facq">${facSug(C).length?"¿Es de esta reparación?":"No encontré una clara. Tildá la que corresponda o buscá otra:"}${ids.length>1?` <span class="mut">(factura compartida: podés anotar la parte de cada una)</span>`:""}</div>
   <div class="faccands">${opts.concat(extra).map(fila).join("")||'<p class="mut">No hay reparaciones de ese consorcio en los últimos meses. Usá “Buscar otra”.</p>'}</div>
-  ${q!==undefined?`<div class="facbus"><input type="search" placeholder="Buscar por Nº, consorcio, UF, gremio…" data-fb="${F}" value="${esc(q)}"><div>${q.length>1?D.items.filter(r=>!anul(r)&&tipoDe(r)!=="Exprés"&&!ids.includes(r.id)&&facN([r.id,r.cons,r.uf,r.tit,r.prov,...facGremDe(r)].join(" ")).includes(facN(q))).slice(0,8).map(r=>`<button type="button" data-fadd="${F}" data-id="${esc(r.id)}">＋ ${facRepLbl(r)}</button>`).join("")||'<p class="mut">Nada con eso.</p>':'<p class="mut">Escribí al menos 2 letras.</p>'}</div></div>`:""}
+  ${q!==undefined?`<div class="facbus"><input type="search" placeholder="Buscar por Nº, consorcio, UF, gremio…" data-fb="${F}" value="${esc(q)}"><div>${q.length>1?D.items.filter(r=>!anul(r)&&!ids.includes(r.id)&&facN([r.id,r.cons,r.uf,r.tit,r.prov,...facGremDe(r)].join(" ")).includes(facN(q))).slice(0,8).map(r=>`<button type="button" data-fadd="${F}" data-id="${esc(r.id)}">＋ ${facRepLbl(r)}</button>`).join("")||'<p class="mut">Nada con eso.</p>':'<p class="mut">Escribí al menos 2 letras.</p>'}</div></div>`:""}
   ${!ft&&ids.length?`<div class="facgrem"><label>¿${esc(f.emisor||"Este emisor")} factura por qué gremio? <select data-fg="${F}">${[...new Set([...grems,...(D.listas.gremios||[]).map(g=>g.v)])].map(g=>`<option${(sel.grem||grems[0])===g?" selected":""}>${esc(g)}</option>`).join("")}</select></label><small>La app lo recuerda: la próxima factura de ${esc(f.emisor||"este emisor")} ya va a sugerir ese gremio.</small></div>`:""}
   ${ids.length?`<div class="faccuota"><label>Cuota <input inputmode="numeric" data-fqi="${F}" value="${esc(sel.ci??(facCuotaN(f.cuota)||{}).i??"")}" aria-label="Número de cuota"> de <input inputmode="numeric" data-fqn="${F}" value="${esc(sel.cn??(facCuotaN(f.cuota)||{}).n??"")}" aria-label="Total de cuotas"></label><small>${f.cuota?"La factura dice “cuota "+esc(f.cuota)+"”.":"Si es en cuotas y la factura no lo dice, anotalo acá (opcional)."}</small></div>`:""}
   ${FACU.nuevo[f.fid]?`<div class="facno"><span>¿Por qué no es de una reparación?</span><button type="button" class="btn" data-fno1="${F}">Solo esta factura</button><button type="button" class="btn" data-fnoserv="${F}">Es un servicio: descartar siempre las de ${esc(f.emisor||"este emisor")}</button><button type="button" class="btn lnk" data-fnocan="${F}">Volver</button><small class="mut">Si es de un gremio, elegí “Solo esta factura”: las próximas que mande van a volver a aparecer.</small></div>`:""}
@@ -2176,9 +2182,15 @@ function facConfirmar(fid){const f=facD().lista.find(x=>x.fid===fid),sel=FACU.ab
 function facDescartar(fid,serv){if(!me){pedirMe();return}run("descartarFactura",fid,me,!!serv,"").then(res=>{delete FACU.nuevo[fid];facListo(res);toast(serv?"Listo: es un servicio y las próximas de ese emisor se descartan solas.":"Listo, descarté solo esta factura.","ok",3000)}).catch(facErr)}
 function facVolver(fid){if(!me){pedirMe();return}run("volverFactura",fid,me).then(res=>{delete FACU.abiertas[fid];facListo(res);toast("Volvió a “Para confirmar”.","ok",2500)}).catch(facErr)}
 // Ver, descargar o compartir la factura (la copia de Drive pasa por la clave de la app: no hay links públicos)
+const PDFLIB="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.esm.min.js";let pdflibP=null;
+const facPdflib=()=>pdflibP||(pdflibP=import(PDFLIB).catch(e=>{pdflibP=null;throw e}));
+/** Deja solo la primera hoja de un PDF. Si algo falla, devuelve el PDF entero tal cual. */
+async function facHoja1(u8){try{const L=await facPdflib(),src=await L.PDFDocument.load(u8,{ignoreEncryption:true});if(src.getPageCount()<2)return u8;
+  const out=await L.PDFDocument.create(),[pg]=await out.copyPages(src,[0]);out.addPage(pg);const b=await out.save();return b&&b.length>200?b:u8}catch(e){return u8}}
 function facPdf(fid){const f=facD().lista.find(x=>x.fid===fid)||{};toast("Trayendo la factura…","",0);
- run("pdfFactura",fid).then(p=>{if(!p||p.falta){toast("Esa factura todavía no está copiada en Drive.","err",4000);return}$("toast").hidden=true;
-  const bin=atob(p.base64),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
+ run("pdfFactura",fid).then(async p=>{if(!p||p.falta){toast("Esa factura todavía no está copiada en Drive.","err",4000);return}
+  const bin=atob(p.base64);let u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
+  if(!/^image\//.test(p.mime||""))u8=await facHoja1(u8);$("toast").hidden=true;
   const mime=p.mime||"application/pdf",nom=/\.\w{3,4}$/.test(p.nombre||"")?p.nombre:(p.nombre||"factura")+".pdf",blob=new Blob([u8],{type:mime}),url=URL.createObjectURL(blob);
   let file=null;try{file=new File([blob],nom,{type:mime})}catch(e){}
   const share=file&&navigator.canShare&&navigator.canShare({files:[file]});
@@ -2208,9 +2220,9 @@ async function regFacUna(f){const c=REGFAC[f.fid];if(c&&c.html)return c.html;let
   else if(String(p.mime||"").indexOf("image/")===0)html=`<img class="regfimg" src="data:${esc(p.mime)};base64,${p.base64}" alt="Factura">`;
   else{const lib=await facPdfjs(),bin=atob(p.base64),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
    const doc=await lib.getDocument({data:u8}).promise,I=[];
-   for(let n=1;n<=Math.min(doc.numPages,10);n++){const pg=await doc.getPage(n),vp=pg.getViewport({scale:2}),cv=document.createElement("canvas");cv.width=vp.width;cv.height=vp.height;
+   for(let n=1;n<=Math.min(doc.numPages,1);n++){const pg=await doc.getPage(n),vp=pg.getViewport({scale:2}),cv=document.createElement("canvas");cv.width=vp.width;cv.height=vp.height;
     await pg.render({canvasContext:cv.getContext("2d"),viewport:vp}).promise;I.push(`<img class="regfimg" src="${cv.toDataURL("image/jpeg",.85)}" alt="Factura, hoja ${n}">`)}
-   html=I.join("")+(doc.numPages>10?`<p class="regfalta">La factura tiene ${doc.numPages} hojas: acá van las primeras 10.</p>`:"")}
+   html=I.join("")}
   REGFAC[f.fid]={html};return html}
  catch(err){return `<p class="regfalta">No se pudo traer esta factura (${esc(String(err&&err.message||err).slice(0,120))}). Volvé a abrir 🗂️ Gestión interna con internet para incluirla.</p>`}}
 function regFacCargar(){const r=regR;if(!r)return;const L=regFacL(r.id);if(!L.length){regFacP=null;return}
@@ -2227,10 +2239,13 @@ function facDeRep(id){const L=facD().lista.filter(f=>f.estado==="conf"&&f.reps.s
  const grupos=Object.values(G).map(g=>{const tiene=new Set(g.F.map(f=>facCuotaN(f.cuota).i)),suma=g.F.reduce((s,f)=>{const x=f.reps.find(y=>y.id===id);return s+(x.monto||f.total)},0),faltan=[...Array(g.n).keys()].map(i=>i+1).filter(i=>!tiene.has(i));
   return `<div class="faccuotas"><b>Cuotas de ${esc(g.emisor)}</b>: ${[...Array(g.n).keys()].map(i=>tiene.has(i+1)?`<span class="ok">${i+1} ✓</span>`:`<span class="no">${i+1} falta</span>`).join(" ")} · facturado ${esc(money(suma))}${faltan.length?"":" · completas"}</div>`}).join("");
  return `<div class="facrep"><span class="pq">🧾 Facturas</span>${grupos}${L.slice().sort((a,b)=>String(a.emisor).localeCompare(String(b.emisor))||((facCuotaN(a.cuota)||{}).i||0)-((facCuotaN(b.cuota)||{}).i||0)).map(f=>{const x=f.reps.find(y=>y.id===id);return `<div class="facrl"><div>${esc(f.tipo)} ${esc(f.nro)} · <b>${esc(money(x.monto||f.total))}</b>${x.monto?` <span class="mut">(de ${esc(money(f.total))}, compartida)</span>`:f.reps.length>1?` <span class="mut">(compartida con ${esc(f.reps.filter(y=>y.id!==id).map(y=>y.id).join(", "))})</span>`:""} · ${esc(dmy(f.fecha).slice(0,5))}${f.cuota?" · cuota "+esc(f.cuota):""}<br><span class="mut">Gremio: <b>${esc(f.gremio||"?")}</b> · Facturó: <b>${esc(f.emisor)}</b> · confirmó ${esc(f.por)} ${esc(dmy(f.cuando).slice(0,5))}</span></div>${facPdfBtn(f)}</div>`}).join("")}${L.length>1&&tot?`<div class="mut">Total facturado a esta reparación: <b>${esc(money(tot))}</b></div>`:""}</div>`}
-{const _sr=showResumen;showResumen=function(){_sr.apply(this,arguments);if(cur&&$("resumen")&&!$("resumen").hidden){const h=facDeRep(cur.id);if(h)$("resumen").insertAdjacentHTML("beforeend",h)}};
+{const _sr=showResumen;showResumen=function(){_sr.apply(this,arguments);
+  let fx=$("facexp");if(!fx&&$("resumen")){fx=document.createElement("div");fx.id="facexp";$("resumen").insertAdjacentElement("afterend",fx)}
+  if(fx){const ex=!!cur&&tipoForm==="Exprés";fx.hidden=!ex;fx.innerHTML=ex?(facDeRep(cur.id)||"")+`<button type="button" class="btn" data-facde="${esc(cur.id)}">🧾 ＋ Cargar factura de este exprés</button>`:""}if(cur&&$("resumen")&&!$("resumen").hidden){const h=facDeRep(cur.id);if(h)$("resumen").insertAdjacentHTML("beforeend",h)}};
  const _vr=verRep;verRep=function(id){_vr.apply(this,arguments);const h=facDeRep(id);if(h)$("repovb").insertAdjacentHTML("beforeend",h)};
  const _rd=render;render=function(){if(tipoF==="fac"){$("stats").hidden=true;$("lst").hidden=true;$("kpis").hidden=true;$("flow").hidden=true;$("facs").hidden=false;facDraw();return}$("facs").hidden=true;_rd.apply(this,arguments);facBadge()};}
-document.addEventListener("click",e=>{const k=e.target.closest&&e.target.closest("[data-pdf]");if(k&&(k.closest("#resumen")||k.closest("#repovb"))){e.preventDefault();e.stopPropagation();facPdf(k.dataset.pdf)}},true);
+document.addEventListener("click",e=>{const fd=e.target.closest&&e.target.closest("[data-facde]");if(fd){e.preventDefault();facManoElegir(fd.dataset.facde);return}
+ const k=e.target.closest&&e.target.closest("[data-pdf]");if(k&&(k.closest("#resumen")||k.closest("#repovb")||k.closest("#facexp"))){e.preventDefault();e.stopPropagation();facPdf(k.dataset.pdf)}},true);
 $("facs").addEventListener("click",e=>{const t=e.target,d=t.dataset||{};let k;
  if(t.closest("summary")){const x=t.closest("details");setTimeout(()=>{FACU[x.dataset.fd]=x.open;if(x.dataset.fd==="verSin")facDraw()},0);return}
  if((k=t.closest("[data-ver]"))){verRep(k.dataset.ver);return}
@@ -2290,7 +2305,7 @@ function facAuto(){if(FACU.lector!=="ok"||facOcupado)return;let u=0;try{u=+local
 let pdfjsP=null;
 const facPdfjs=()=>pdfjsP||(pdfjsP=import(PDFJS+"pdf.min.mjs").then(m=>{m.GlobalWorkerOptions.workerSrc=PDFJS+"pdf.worker.min.mjs";return m}));
 async function facTexto(buf){const pdfjs=await facPdfjs();const doc=await pdfjs.getDocument({data:new Uint8Array(buf.slice(0)),isEvalSupported:false}).promise;const out=[];
- for(let p=1;p<=Math.min(doc.numPages,3);p++){const pg=await doc.getPage(p),tc=await pg.getTextContent(),L={};
+ for(let p=1;p<=Math.min(doc.numPages,1);p++){const pg=await doc.getPage(p),tc=await pg.getTextContent(),L={};   // facturas: solo la primera hoja (las de ARCA traen original, duplicado y triplicado)
   tc.items.forEach(it=>{if(!it.str.trim())return;const y=Math.round(it.transform[5]/3)*3;(L[y]=L[y]||[]).push([it.transform[4],it.str])});
   Object.keys(L).map(Number).sort((a,b)=>b-a).forEach(y=>out.push(L[y].sort((a,b)=>a[0]-b[0]).map(x=>x[1]).join(" ").replace(/\s+/g," ").trim()))}
  doc.destroy();return out.join("\n")}
@@ -2369,7 +2384,9 @@ const soloN=v=>String(v||"").replace(/\D/g,"");
 // Clave de una factura: CUIT del emisor + letra + punto de venta y número completos. Es la misma la lea la carpeta o se cargue a mano.
 function facClave(f){const c=soloN(f.cuit),m=String(f.nro||"").match(/(\d{1,5})\D+(\d{1,8})/),l=(String(f.tipo||"").match(/\b([ABCM])$/i)||[])[1]||"";return c.length===11&&m?[c,l.toUpperCase(),m[1].padStart(5,"0")+"-"+m[2].padStart(8,"0")].join("|"):""}
 /* --- Cargar una factura a mano (PDF o foto que está en otra carpeta), desde cualquier PC o celular --- */
-function facManoElegir(){if(!me){pedirMe();return}let i=$("facmanoin");if(!i){i=document.createElement("input");i.type="file";i.id="facmanoin";i.accept=".pdf,application/pdf,image/*";i.hidden=true;document.body.appendChild(i);
+function facPre(){try{return JSON.parse(localStorage.getItem("fac_pre")||"{}")}catch(e){return {}}}
+let FAC_DESDE="";   // reparación (o exprés) desde cuya ficha se está cargando la factura
+function facManoElegir(desde){FAC_DESDE=typeof desde==="string"?desde:"";if(!me){pedirMe();return}let i=$("facmanoin");if(!i){i=document.createElement("input");i.type="file";i.id="facmanoin";i.accept=".pdf,application/pdf,image/*";i.hidden=true;document.body.appendChild(i);
   i.addEventListener("change",()=>{const f=i.files[0];i.value="";if(f)facManoLeer(f)})}i.click()}
 async function facManoLeer(file){toast("Leyendo la factura…","",0);
  let txt="";const buf=await file.arrayBuffer(),esImg=/^image\//.test(file.type)||/\.(jpe?g|png|webp)$/i.test(file.name);
@@ -2402,7 +2419,8 @@ function facManoForm(f,sinTexto){const cm={};(D.listas.consorcios||[]).filter(c=
   if(!x.servicio&&x._buf.byteLength<9e6)x.pdf=facB64(x._buf);delete x._buf;delete x._nombre;
   const b=F.querySelector("[type=submit]");b.disabled=true;b.textContent="Guardando…";
   run("registrarFacturas",[x],me,"a mano").then(r=>{d.remove();if(r.repetidas){toast("Esa factura ya estaba cargada.","err",4000);return}
-   toast(r.servicios?"Cargada como servicio (descartada).":"✓ Cargada: quedó en “Para confirmar”.","ok",3500);refrescar()}).catch(err=>{b.disabled=false;b.textContent="Guardar para confirmar";facErr(err)})})}
+   if(FAC_DESDE&&!r.servicios){try{const P=facPre();P[x.clave]=FAC_DESDE;localStorage.setItem("fac_pre",JSON.stringify(P))}catch(e){}}
+   toast(r.servicios?"Cargada como servicio (descartada).":FAC_DESDE?"✓ Cargada. Falta tocar Confirmar en 🧾 Facturas: ya viene tildado el Nº "+FAC_DESDE+".":"✓ Cargada: quedó en “Para confirmar”.","ok",FAC_DESDE?6000:3500);FAC_DESDE="";refrescar()}).catch(err=>{b.disabled=false;b.textContent="Guardar para confirmar";facErr(err)})})}
 
 facIniciar();
 
