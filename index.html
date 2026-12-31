@@ -689,6 +689,10 @@ textarea{min-height:70px}
 .faclimp{margin:-4px 0 12px}.faclimpb{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-top:8px;display:grid;gap:8px;font-size:14px}.faclimpb p{margin:0}
 .facrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.facrow input[type=date],#facdesde{min-height:32px;border:1px solid var(--line);border-radius:8px;padding:0 6px;font:inherit;width:auto!important;display:inline-block}.facsub{margin:4px 0 8px;font-weight:700}.facesp{flex-basis:100%;background:rgba(224,161,0,.12);border-radius:8px;padding:6px 10px;font-size:13.5px}
 
+.costo{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0}.cst{display:grid;border:1px solid var(--line,#dfe4ee);border-radius:10px;padding:6px 10px;min-width:120px}.cst span{font-size:12px;color:#5a6378}.cst b{font-size:16px}.cst small{font-size:11px;color:#5a6378}.cst.fac{border-color:#2d7a3e;background:#eef7f0}
+.cstav{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:6px 0;padding:6px 10px;border-radius:8px;background:#fff4e0;font-size:13.5px}
+.cgrs{display:grid;gap:2px;margin:6px 0}.cgr{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:1px dashed #e3e8f2;padding:3px 0;font-size:14px}.cgr .no{color:#b3261e;font-weight:600}
+.gtit{grid-column:1/-1;margin:14px 0 0}.brow .m{white-space:nowrap;text-align:right}.brow.bm{grid-template-columns:minmax(0,1fr) minmax(40px,1fr) auto}
 #facexp{display:grid;gap:8px;justify-items:start}#facexp[hidden]{display:none}
 #facmano{position:fixed;inset:0;z-index:70;background:rgba(10,12,35,.7);display:grid;place-items:center;padding:16px;overflow:auto}
 #facmano form{background:var(--bg);border-radius:16px;padding:18px;max-width:560px;width:100%;display:grid;gap:10px}#facmano h3{margin:0}#facmano p{margin:0;font-size:13px;word-break:break-word}
@@ -1178,8 +1182,22 @@ function stats(){
   $("sgrid").innerHTML=`<div class="sbox"><h3>Total de ${nombre} en el período</h3><div class="big">${X.length}</div></div>`
     +`<div class="sbox"><h3>Mes a mes (últimos 12)</h3><div class="meses">${pm.map((n,i)=>`<div><b>${n||""}</b><i style="height:${n/mx*90}%"></i>${MN[+meses[i].slice(5)-1]}</div>`).join("")}</div></div>`
     +barras("Por consorcio",cuenta("cons"))+barras("Por rubro",cuenta("rub"))+barras(t==="Exprés"?"Empresa a la que se llamó":"Por gremio (cuenta cada etapa)",t==="Exprés"?cuenta("prov"):cuentaGrem())
-    +(t==="Exprés"?barras("Por sector",cuenta("uf")):barras("Por estado",cuenta("est")));
+    +(t==="Exprés"?barras("Por sector",cuenta("uf")):barras("Por estado",cuenta("est")))
+    +gastosHtml({desde,t,c,rb});
 }
+/** Gastos según las facturas confirmadas. Cada factura cuenta una sola vez: la compartida, por la parte de cada una; si no se repartió, entera aparte. */
+function gastosHtml(o){const L=(D.gastos||[]).filter(g=>!o.desde||String(g.fecha||"")>=o.desde);const P=[];let sinRep=0,sinRepN=0,nf=0;
+ L.forEach(g=>{const R=(g.reps||[]).map(x=>({x,r:D.items.find(i=>i.id===x.id)})).filter(y=>y.r&&!anul(y.r));
+  const ok=y=>(!o.t||tipoDe(y.r)===o.t)&&(!o.c||y.r.cons===o.c)&&(!o.rb||y.r.rub===o.rb);
+  if(R.length===1){if(ok(R[0])){P.push({v:g.total,r:R[0].r,g});nf++}}
+  else if(R.length>1&&R.every(y=>y.x.monto)){const S=R.filter(ok);S.forEach(y=>P.push({v:y.x.monto,r:y.r,g}));if(S.length)nf++}
+  else if(R.length>1&&R.some(ok)&&!o.rb){sinRep+=g.total;sinRepN++;nf++}});
+ const tot=P.reduce((s,p)=>s+p.v,0)+sinRep;
+ const suma=k=>{const m={};P.forEach(p=>{const v=k(p)||"Sin dato";m[v]=(m[v]||0)+p.v});return Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,10)};
+ const barrasM=(tit,rows)=>{const mx=Math.max(1,...rows.map(x=>Math.abs(x[1])));return `<div class="sbox"><h3>${esc(tit)}</h3>${rows.length?rows.map(([k,n])=>`<div class="brow bm"><span>${esc(k)}</span><span class="b"><i style="width:${Math.abs(n)/mx*100}%"></i></span><span class="m">${esc(money(n))}</span></div>`).join(""):'<p class="mut">Sin facturas confirmadas en este período.</p>'}</div>`};
+ const presu=[...new Set(P.map(p=>p.r))].reduce((s,r)=>s+(+r.presu||0),0);
+ return `<h3 class="gtit">💲 Gastos según facturas</h3><div class="sbox"><h3>Total facturado en el período</h3><div class="big">${esc(money(tot))}</div><p class="mut">${nf} factura${nf===1?"":"s"} confirmada${nf===1?"":"s"}${presu?` · presupuestado de esas mismas reparaciones: ${esc(money(presu))}`:""}${sinRepN?`<br>Incluye ${esc(money(sinRep))} de ${sinRepN} factura${sinRepN>1?"s":""} compartida${sinRepN>1?"s":""} sin repartir (no van en los cuadros de abajo).`:""}</p></div>`
+  +barrasM("Facturado por consorcio",suma(p=>corto(p.r.cons)))+barrasM("Facturado por gremio",suma(p=>p.g.gremio||p.g.emisor))+barrasM("Facturado por rubro",suma(p=>p.r.rub))}
 function render(){
   try{loteReaplicar()}catch(e){}
   const st=tipoF==="stats";$("stats").hidden=!st;$("lst").hidden=st;$("kpis").hidden=st;
@@ -2203,14 +2221,16 @@ function facPdf(fid){const f=facD().lista.find(x=>x.fid===fid)||{};toast("Trayen
 const regFacL=id=>facD().lista.filter(f=>f.estado==="conf"&&(f.reps||[]).some(x=>x.id===id)).sort((a,b)=>String(a.emisor).localeCompare(String(b.emisor))||((facCuotaN(a.cuota)||{}).i||0)-((facCuotaN(b.cuota)||{}).i||0)||String(a.fecha).localeCompare(String(b.fecha)));
 function regFacHtml(id){const L=regFacL(id);if(!L.length)return "";let tot=0,sinRep=0;
  const filas=L.map(f=>{const x=f.reps.find(y=>y.id===id),otras=f.reps.filter(y=>y.id!==id).map(y=>y.id);let imp,nota="";
-  if(x.monto){imp=+x.monto;tot+=imp;nota=`de ${money(f.total)}, compartida con ${otras.join(", ")}`}
+  const sg=facSg(f);
+  if(x.monto){imp=sg*x.monto;tot+=imp;nota=`de ${money(f.total)}, compartida con ${otras.join(", ")}`}
   else if(otras.length){imp=null;sinRep+=1;nota=`compartida con ${otras.join(", ")}, sin repartir: no se suma al total`}
-  else{imp=+f.total||0;tot+=imp}
+  else{imp=sg*(+f.total||0);tot+=imp}
+  if(sg<0)nota=(nota?nota+" · ":"")+"nota de crédito: resta";
   return `<tr><td class="f">${esc(dmy(f.fecha||""))}</td><td>${esc(f.tipo||"")} ${esc(f.nro||"")}</td><td>${esc(f.emisor||"")}<br><small>Gremio: ${esc(f.gremio||"?")}</small></td><td>${esc(f.cuota||"")}</td><td>${imp!=null?esc(money(imp)):`<small>${esc(money(f.total))} total</small>`}${nota?`<br><small>${esc(nota)}</small>`:""}</td><td>${esc(f.por||"")}${f.cuando?"<br><small>"+esc(dmy(String(f.cuando).slice(0,10)))+"</small>":""}</td></tr>`}).join("");
  const G={};L.forEach(f=>{const q=facCuotaN(f.cuota);if(q){const k=(f.cuit||f.emisor)+"|"+q.n;(G[k]=G[k]||{emisor:f.emisor,n:q.n,I:new Set()}).I.add(q.i)}});
  const cuo=Object.values(G).map(g=>{const fal=[...Array(g.n).keys()].map(i=>i+1).filter(i=>!g.I.has(i));return `Cuotas de ${esc(g.emisor)}: ${g.I.size} de ${g.n}${fal.length?" (falta"+(fal.length>1?"n":"")+" la "+fal.join(", ")+")":" · completas"}`}).join("<br>");
  return `<h2>Facturas (${L.length})</h2><table class="rt"><tr><th>Fecha</th><th>Comprobante</th><th>Facturó</th><th>Cuota</th><th>Importe</th><th>Confirmó</th></tr>${filas}
-  <tr><td colspan="4"><b>Total facturado a esta reparación</b>${sinRep?`<br><small>No incluye ${sinRep} factura${sinRep>1?"s":""} compartida${sinRep>1?"s":""} sin repartir entre las reparaciones.</small>`:""}</td><td colspan="2"><b>${esc(money(tot))}</b></td></tr></table>${cuo?`<p class="rnota">${cuo}</p>`:""}`}
+  <tr><td colspan="4"><b>Total facturado a esta reparación</b>${sinRep?`<br><small>No incluye ${sinRep} factura${sinRep>1?"s":""} compartida${sinRep>1?"s":""} sin repartir entre las reparaciones.</small>`:""}</td><td colspan="2"><b>${esc(money(tot))}</b></td></tr>${(()=>{const r=D.items.find(x=>x.id===id);return r&&r.presu&&+r.presu?`<tr><td colspan="4">Presupuestado (para comparar)</td><td colspan="2">${esc(money(r.presu))}</td></tr>`:""})()}</table>${cuo?`<p class="rnota">${cuo}</p>`:""}${(()=>{const r=D.items.find(x=>x.id===id);return r?costoGremios(r).replace(/<p class="cstav">/,'<p class="rnota">'):""})()}`}
 function regFacAnexo(id){const L=regFacL(id);if(!L.length)return "";
  return L.map((f,i)=>`<div class="regfac"><h2>Factura ${i+1} de ${L.length}: ${esc(f.tipo||"")} ${esc(f.nro||"")} · ${esc(f.emisor||"")} · ${esc(money(f.total))}</h2><div class="regfacc" data-regfac="${esc(f.fid)}">${REGFAC[f.fid]&&REGFAC[f.fid].html?REGFAC[f.fid].html:'<p class="mut">Trayendo la factura…</p>'}</div></div>`).join("")}
 const REGFAC={};let regFacP=null;
@@ -2233,12 +2253,53 @@ function facAvisoCerrada(ids){const C=ids.map(id=>D.items.find(x=>x.id===id)).fi
   <nav>${C.map(r=>`<button type="button" class="btn pri" data-regde="${esc(r.id)}">Guardar PDF de ${esc(r.id)}</button>`).join("")}<button type="button" class="btn lnk" id="facverx">Después</button></nav></div>`;
  document.body.appendChild(d);d.addEventListener("click",e=>{const b=e.target.closest("[data-regde]");if(b){d.remove();const r=D.items.find(x=>x.id===b.dataset.regde);if(r)regAbrir(r)}else if(e.target===d||e.target.id==="facverx")d.remove()})}
 // En la reparación: qué facturas tiene
-function facDeRep(id){const L=facD().lista.filter(f=>f.estado==="conf"&&f.reps.some(x=>x.id===id));if(!L.length)return "";
- const tot=L.reduce((s,f)=>{const x=f.reps.find(y=>y.id===id);return s+(x.monto||(f.reps.length===1?f.total:0))},0);
+// Costo: presupuestado (lo que se cargó como presupuesto) y facturado (suma de las facturas confirmadas; nota de crédito resta)
+const esNC=f=>/cr[eé]dito/i.test(String(f&&f.tipo||""));
+const facSg=f=>esNC(f)?-1:1;
+const r2=n=>Math.round((+n||0)*100)/100;
+function finDifiere(r){const F=r&&r.fac;if(!F||F.n-F.sr<=0)return false;const fin=r.final===""||r.final==null?null:r2(r.final);return fin!==null&&fin!==r2(F.t)&&r2(r.finOk)!==r2(F.t)}
+function costoHtml(r){if(!r)return "";const F=r.fac,P=r.presu!==""&&r.presu!=null&&+r.presu?+r.presu:null;if(!F&&P==null)return "";
+ const fac=F&&F.n-F.sr>0?F.t:null;
+ return `<div class="costo"><div class="cst"><span>Presupuestado</span><b>${P!=null?esc(money(P)):"—"}</b></div><div class="cst fac"><span>${(()=>{const L=facD().lista.filter(f=>f.estado==="conf"&&(f.reps||[]).some(x=>x.id===r.id)),G={};L.forEach(f=>{const q=facCuotaN(f.cuota);if(q){const k=(f.cuit||f.emisor)+"|"+q.n;(G[k]=G[k]||{n:q.n,I:new Set()}).I.add(q.i)}});return Object.values(G).some(g=>g.I.size<g.n)?"Facturado hasta ahora":"Facturado"})()}</span><b>${fac!=null?esc(money(fac)):"—"}</b></div>${r.final!==""&&r.final!=null?`<div class="cst"><span>Monto final</span><b>${esc(money(r.final))}</b><small>${fac!=null&&r2(r.final)===r2(fac)?"según facturas":"cargado a mano"}</small></div>`:""}</div>
+ ${costoGremios(r)}${F&&F.sr?`<p class="cstav">⚠ ${F.sr} factura${F.sr>1?"s":""} compartida${F.sr>1?"s":""} sin repartir: no se suma${F.sr>1?"n":""} hasta anotar la parte de cada reparación (tocá “Repartir” en la factura).</p>`:""}
+ ${finDifiere(r)?`<div class="cstav"><span>⚠ El monto final cargado a mano (<b>${esc(money(r.final))}</b>) no coincide con lo facturado (<b>${esc(money(F.t))}</b>).</span><span><button type="button" class="btn" data-finusar="${esc(r.id)}">Usar lo facturado</button> <button type="button" class="btn lnk" data-findejar="${esc(r.id)}">Dejar el mío</button></span></div>`:""}`}
+/** Detalle del costo por gremio (de todas las etapas). Se agrupa por gremio: si un gremio tiene dos etapas, no se adivina de cuál es cada factura. */
+function costoGremios(r){const E=etapasDe(r.id),gs=[];const add=(g,est)=>{if(!g)return;const k=facSoc(g);let o=gs.find(x=>x.k===k);if(!o)gs.push(o={k,g,est:[]});o.est.push(est)};
+ E.forEach(e=>add(e.gremio,e.estado));if(!E.length&&r.prov)add(r.prov,isOpen(r)?"En curso":"Terminada");
+ const fx=[];(D.gastos||[]).forEach(f=>{const x=(f.reps||[]).find(y=>y.id===r.id);if(!x)return;const k=facSoc(f.gremio||f.emisor);const v=x.monto?x.monto:(f.reps.length===1?f.total:null);fx.push({k,g:f.gremio||f.emisor,v})});
+ fx.forEach(x=>{if(!gs.some(o=>o.k===x.k))gs.push({k:x.k,g:x.g,est:[]})});
+ if(gs.length<2&&!(gs.length===1&&!fx.some(x=>x.k===gs[0].k)&&gs[0].est.some(e=>e!=="Pendiente")))return "";
+ let falta=0;const filas=gs.map(o=>{const F=fx.filter(x=>x.k===o.k),sum=F.filter(x=>x.v!=null).reduce((s,x)=>s+x.v,0),sr=F.some(x=>x.v==null),ne=o.est.length;
+  let txt;if(F.length)txt=`<b>${esc(money(sum))}</b>${sr?' <span class="mut">+ compartida sin repartir</span>':""}${F.length>1?` <span class="mut">(${F.length} facturas)</span>`:""}`;
+  else if(o.est.length&&o.est.every(e=>e==="Pendiente"))txt='<span class="mut">todavía no empezó</span>';
+  else{falta++;txt=`<span class="no">${o.est.includes("En curso")?"en curso, sin factura":"falta la factura"}</span>`}
+  return `<div class="cgr"><span>${esc(o.g)}${ne>1?` <span class="mut">(${ne} etapas)</span>`:""}</span><span>${txt}</span></div>`}).join("");
+ return `<div class="cgrs"><div class="mut">Por gremio (todas las etapas)</div>${filas}${falta?`<p class="cstav">⚠ Falta${falta>1?"n":""} la factura de ${falta} gremio${falta>1?"s":""}: el facturado todavía no es el costo total.</p>`:""}</div>`}
+function repartirDlg(fid){const g=(D.gastos||[]).find(x=>x.fid===fid)||facD().lista.find(x=>x.fid===fid);if(!g)return;const tot=Math.abs(g.total||0);
+ const d=document.createElement("div");d.id="facmano";
+ d.innerHTML=`<form><h3>Repartir la factura entre las reparaciones</h3><p class="mut">${esc(g.emisor||"")} · ${esc(g.tipo||"")} · total ${esc(money(tot))}. No se deshace la confirmación.</p>
+  ${g.reps.map(x=>{const r=D.items.find(i=>i.id===x.id)||{};return `<label>${esc(x.id)} · ${esc(r.uf||"común")} · ${esc(r.tit||"")}<input inputmode="numeric" data-rp="${esc(x.id)}" value="${x.monto?Math.abs(x.monto):""}" placeholder="$ parte"></label>`}).join("")}
+  <p class="mut" id="rpsum"></p><nav><button class="btn pri" type="submit">Guardar partes</button><button class="btn lnk" type="button" data-x="1">Cancelar</button></nav></form>`;
+ document.body.appendChild(d);const F=d.querySelector("form"),val=()=>[...F.querySelectorAll("[data-rp]")].map(i=>({id:i.dataset.rp,monto:+String(i.value).replace(/\./g,"").replace(",",".")||0}));
+ const chk=()=>{const v=val(),s=v.reduce((a,b)=>a+b.monto,0);$("rpsum").innerHTML=`Suma: <b>${esc(money(s))}</b>${s&&Math.round(s)!==Math.round(tot)?` · <span class="facdup">no da el total (${esc(money(tot))})</span>`:""}`};F.addEventListener("input",chk);chk();
+ d.addEventListener("click",e=>{if(e.target===d||e.target.dataset.x)d.remove()});
+ F.addEventListener("submit",async e=>{e.preventDefault();if(!me){pedirMe();return}const b=F.querySelector("[type=submit]");b.disabled=true;b.textContent="Guardando…";
+  try{const res=await run("repartirFactura",fid,me,val());D=res.datos;if(cur)cur=D.items.find(x=>x.id===cur.id)||cur;if(cur&&$("f_final")){$("f_final").value=cur.final??"";try{if(SNAP)SNAP.final=$("f_final").value}catch(x){}}
+   d.remove();toast("✓ Partes guardadas.","ok",2500);render();if(cur)showResumen()}catch(err){b.disabled=false;b.textContent="Guardar partes";toast(err.message,"err",5000)}})}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-repartir]");if(!b)return;e.preventDefault();e.stopPropagation();repartirDlg(b.dataset.repartir)},true);
+async function finElegir(id,usar){if(!me){pedirMe();return}try{toast(usar?"Poniendo lo facturado…":"Listo, queda el tuyo.","",0);const res=await run("finalFacturado",id,me,usar);D=res.datos;if(cur)cur=D.items.find(x=>x.id===cur.id)||cur;
+  if(cur&&usar&&$("f_final")){$("f_final").value=cur.final;try{if(SNAP)SNAP.final=$("f_final").value}catch(x){}}toast(usar?"✓ Monto final según facturas.":"✓ Queda tu monto final.","ok",2500);render();if(cur)showResumen()}catch(e){toast(e.message,"err",5000)}}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-finusar],[data-findejar]");if(!b)return;e.preventDefault();e.stopPropagation();finElegir(b.dataset.finusar||b.dataset.findejar,!!b.dataset.finusar)},true);
+/** Cuotas que faltan: el total y lo que resta solo si hay con qué compararlo (monto de la etapa de ese gremio o presupuesto); si no, no se estima. */
+function cuotaResta(r,F,suma){if(!r)return "";const gr=facSoc((F[0]&&(F[0].gremio||F[0].emisor))||"");const E=etapasDe(r.id).filter(e=>facSoc(e.gremio)===gr&&+e.monto);
+ const tot=E.length?E.reduce((s,e)=>s+(+e.monto),0):(etapasDe(r.id).length<=1&&+r.presu?+r.presu:0);const de=E.length?"monto de la etapa":"presupuesto";
+ return tot?` · ${de} ${esc(money(tot))}, resta ${esc(money(Math.max(0,tot-suma)))}`:` · <span class="mut">sin monto para calcular lo que falta</span>`}
+function facDeRep(id){const L=facD().lista.filter(f=>f.estado==="conf"&&f.reps.some(x=>x.id===id)),rr=D.items.find(x=>x.id===id);if(!L.length&&!(rr&&rr.fac))return rr&&rr.presu?`<div class="facrep"><span class="pq">💲 Costo</span>${costoHtml(rr)}</div>`:"";
+ const tot=L.reduce((s,f)=>{const x=f.reps.find(y=>y.id===id);return s+facSg(f)*(x.monto||(f.reps.length===1?f.total:0))},0);
  const G={};L.forEach(f=>{const q=facCuotaN(f.cuota);if(q){const k=(f.cuit||f.emisor)+"|"+q.n;(G[k]=G[k]||{emisor:f.emisor,n:q.n,F:[]}).F.push(f)}});
  const grupos=Object.values(G).map(g=>{const tiene=new Set(g.F.map(f=>facCuotaN(f.cuota).i)),suma=g.F.reduce((s,f)=>{const x=f.reps.find(y=>y.id===id);return s+(x.monto||f.total)},0),faltan=[...Array(g.n).keys()].map(i=>i+1).filter(i=>!tiene.has(i));
-  return `<div class="faccuotas"><b>Cuotas de ${esc(g.emisor)}</b>: ${[...Array(g.n).keys()].map(i=>tiene.has(i+1)?`<span class="ok">${i+1} ✓</span>`:`<span class="no">${i+1} falta</span>`).join(" ")} · facturado ${esc(money(suma))}${faltan.length?"":" · completas"}</div>`}).join("");
- return `<div class="facrep"><span class="pq">🧾 Facturas</span>${grupos}${L.slice().sort((a,b)=>String(a.emisor).localeCompare(String(b.emisor))||((facCuotaN(a.cuota)||{}).i||0)-((facCuotaN(b.cuota)||{}).i||0)).map(f=>{const x=f.reps.find(y=>y.id===id);return `<div class="facrl"><div>${esc(f.tipo)} ${esc(f.nro)} · <b>${esc(money(x.monto||f.total))}</b>${x.monto?` <span class="mut">(de ${esc(money(f.total))}, compartida)</span>`:f.reps.length>1?` <span class="mut">(compartida con ${esc(f.reps.filter(y=>y.id!==id).map(y=>y.id).join(", "))})</span>`:""} · ${esc(dmy(f.fecha).slice(0,5))}${f.cuota?" · cuota "+esc(f.cuota):""}<br><span class="mut">Gremio: <b>${esc(f.gremio||"?")}</b> · Facturó: <b>${esc(f.emisor)}</b> · confirmó ${esc(f.por)} ${esc(dmy(f.cuando).slice(0,5))}</span></div>${facPdfBtn(f)}</div>`}).join("")}${L.length>1&&tot?`<div class="mut">Total facturado a esta reparación: <b>${esc(money(tot))}</b></div>`:""}</div>`}
+  return `<div class="faccuotas"><b>Cuotas de ${esc(g.emisor)}</b>: ${[...Array(g.n).keys()].map(i=>tiene.has(i+1)?`<span class="ok">${i+1} ✓</span>`:`<span class="no">${i+1} falta</span>`).join(" ")} · ${faltan.length?"facturado hasta ahora":"facturado"} ${esc(money(suma))}${faltan.length?cuotaResta(rr,g.F,suma):" · completas: es el costo total"}</div>`}).join("");
+ return `<div class="facrep"><span class="pq">🧾 Facturas y costo</span>${costoHtml(rr)}${grupos}${L.slice().sort((a,b)=>String(a.emisor).localeCompare(String(b.emisor))||((facCuotaN(a.cuota)||{}).i||0)-((facCuotaN(b.cuota)||{}).i||0)).map(f=>{const x=f.reps.find(y=>y.id===id);return `<div class="facrl"><div>${esc(f.tipo)} ${esc(f.nro)} · <b>${esNC(f)?"− ":""}${esc(money(x.monto||f.total))}</b>${x.monto?` <span class="mut">(de ${esc(money(f.total))}, compartida)</span>`:f.reps.length>1?` <span class="mut">(compartida con ${esc(f.reps.filter(y=>y.id!==id).map(y=>y.id).join(", "))}, sin repartir)</span>`:""}${f.reps.length>1?` <button type="button" class="btn lnk" data-repartir="${esc(f.fid)}">${x.monto?"Cambiar partes":"Repartir"}</button>`:""} · ${esc(dmy(f.fecha).slice(0,5))}${f.cuota?" · cuota "+esc(f.cuota):""}<br><span class="mut">Gremio: <b>${esc(f.gremio||"?")}</b> · Facturó: <b>${esc(f.emisor)}</b> · confirmó ${esc(f.por)} ${esc(dmy(f.cuando).slice(0,5))}</span></div>${facPdfBtn(f)}</div>`}).join("")}</div>`}
 {const _sr=showResumen;showResumen=function(){_sr.apply(this,arguments);
   let fx=$("facexp");if(!fx&&$("resumen")){fx=document.createElement("div");fx.id="facexp";$("resumen").insertAdjacentElement("afterend",fx)}
   if(fx){const ex=!!cur&&tipoForm==="Exprés";fx.hidden=!ex;fx.innerHTML=ex?(facDeRep(cur.id)||"")+`<button type="button" class="btn" data-facde="${esc(cur.id)}">🧾 ＋ Cargar factura de este exprés</button>`:""}if(cur&&$("resumen")&&!$("resumen").hidden){const h=facDeRep(cur.id);if(h)$("resumen").insertAdjacentHTML("beforeend",h)}};
@@ -2363,6 +2424,7 @@ function facLeerTexto(txt,archivo,CONS){
  if(!f.emisor)f.emisor=(fn[4]||fn[1]||"").trim();
  m=fTN.match(/^F?([ABCM])\s*-?\s*(\d{4,5})\s*-\s*(\d{6,8})/);
  if(m){f.tipo="Factura "+m[1];f.nro=m[2]+"-"+m[3]}else{m=T.match(/^([ABCM])$/m);const pv=T.match(/(\d{4,5})\s+(\d{8})/);if(m)f.tipo="Factura "+m[1];if(pv)f.nro=pv[1]+"-"+pv[2]}
+ if(/NOTA DE CR[ÉE]DITO/i.test(T)||/^N\s*C\s*-?\s*[ABCM]?\s*-?\s*\d{4,5}/i.test(fTN)){const l=(f.tipo.match(/[ABCM]$/)||[])[0]||(fTN.match(/^N\s*C\s*-?\s*([ABCM])/i)||[])[1]||"";f.tipo="Nota de crédito"+(l?" "+l.toUpperCase():"")}
  m=T.match(/Fecha de Emisi[oó]n:\s*(\d{2})\/(\d{2})\/(\d{4})/)||T.match(/^(\d{2})\/(\d{2})\/(\d{2,4})$/m);if(m)f.fecha=(m[3].length===2?"20"+m[3]:m[3])+"-"+m[2]+"-"+m[1];
  m=T.match(/Importe Total:\s*\$?\s*([\d.,]+)/)||T.match(/TOTAL A PAGAR:?\s*\n?\$\s*([\d.,]+)/)||T.match(/TOTAL\n[\d.,]+\s+[\d.,]+\s+([\d.,]+)/);if(m)f.total=num(m[1]);
  const i0=L.findIndex(x=>/Producto \/ Servicio|Descripci[oó]n P\. Unit/.test(x)),i1=L.findIndex((x,i)=>i>i0&&/^Subtotal|^FIRMA:|^Importe Otros/.test(x));
@@ -2396,7 +2458,7 @@ async function facManoLeer(file){toast("Leyendo la factura…","",0);
 function facManoDup(f){const k=facClave(f);if(!k)return null;return facD().lista.find(x=>x.fid===k||facClave(x)===k)||null}
 function facManoForm(f,sinTexto){const cm={};(D.listas.consorcios||[]).filter(c=>c.cod).forEach(c=>{cm[c.cod]=c.v});facD().cuits.forEach(c=>{if(!cm[c.cod])cm[c.cod]=c.cod+(c.nom?" - "+c.nom:"")});D.items.forEach(r=>{const k=facCod(r);if(/^\d{2,4}$/.test(k)&&(!cm[k]||cm[k]===k))cm[k]=r.cons});
  const cons=Object.keys(cm).sort((a,b)=>a.localeCompare(b,"es",{numeric:true})).map(k=>({cod:k,v:cm[k]}));const d=document.createElement("div");d.id="facmano";
- const tipos=["Factura A","Factura B","Factura C","Factura M","Recibo","Otro"];
+ const tipos=["Factura A","Factura B","Factura C","Factura M","Nota de crédito A","Nota de crédito B","Nota de crédito C","Recibo","Otro"];
  d.innerHTML=`<form><h3>🧾 Cargar factura a mano</h3><p class="mut">${esc(f._nombre)}${sinTexto?" · no tiene texto para leer (foto o escaneo): completá los datos mirando la factura":" · revisá y corregí lo que haga falta"}</p>
  <label>Consorcio<select name="cons" required><option value="">Elegí el consorcio</option>${cons.map(c=>`<option value="${esc(c.cod)}"${c.cod===f.cons?" selected":""}>${esc(c.v)}</option>`).join("")}</select></label>
  <label>Emisor (quien factura)<input name="emisor" required value="${esc(f.emisor)}"></label>
