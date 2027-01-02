@@ -79,6 +79,10 @@ window.FIREBASE_CFG=window.FIREBASE_CFG||{apiKey:"AIzaSyAoNHEm5iTkUXU0CUvY78HNvx
       S.entro=true;let primero=null;const pri=new Promise(r=>primero=r);
       const escuchar=(q)=>FB.onSnapshot(q,{includeMetadataChanges:false},sn=>{sn.docChanges().forEach(c=>poner(c.doc));if(!sn.metadata.fromCache)primero();avisar()},e=>{console.log("Firestore:",e.code||e.message);S.caido=true;S.ok=false});
       escuchar(max?FB.query(FB.collection(db,"reps"),FB.where("m",">",desde)):FB.collection(db,"reps"));
+      // bandeja de entrada: lo que cargaron otros equipos y todavía no pasó a la planilla (se ve enseguida, con ☁️)
+      FB.onSnapshot(FB.collection(db,"entrada"),sn=>{const L=[];sn.forEach(d=>{try{const x=d.data(),e=JSON.parse(x.j);e.k=d.id;e.nube=true;e.remoto=true;e.files=[];e.error=x.h==="error"?(x.r||"error"):"";L.push(e)}catch(er){}});
+        S.entrada=L.sort((a,b)=>a.k<b.k?-1:1);S.entradaV=(S.entradaV||0)+1;dispatchEvent(new CustomEvent("fs-cambio"))},er=>console.log("entrada:",er.code||er.message));
+      S.subir=async e=>{await FB.setDoc(FB.doc(db,"entrada",e.k),{j:JSON.stringify(e),m:FB.serverTimestamp()})};S.hay=async k=>(await FB.getDoc(FB.doc(db,"entrada",k))).exists();
       for(const fin=Date.now()+12000;!S.completo()&&Date.now()<fin;)await Promise.race([pri,new Promise(r=>setTimeout(r,150))]);
       S.ok=S.completo();return S.ok}catch(e){console.log("Firestore no disponible:",e.message||e);S.ok=false;return false}})();
     S.iniciar();
@@ -1237,7 +1241,7 @@ function filaC(r){
   if(r.mivis&&isOpen(r)&&r.mivis.slice(0,10)>=today())tg.push(["t","Visita "+dmyh(r.mivis).slice(0,5)+(r.mivis.length>10?" "+r.mivis.slice(11,16):"")+(r.mivisq&&r.mivisq!==me?" ("+r.mivisq+")":"")]);
   const sub=ex?(r.prov?"Se llamó a "+r.prov:r.rub):etapaTxt(r)||(r.prov?r.prov:"");
   const quienR=ex?(r.por||""):(r.resp&&r.resp!==me?r.resp:(r.resp?"":"Sin asignar"));
-  return `<button class="rw${anul(r)?" anul":""}" data-id="${esc(r.id)}"><span class="pr" style="background:${c}"></span><span class="cn${r.guardando?"":" pc"+(["#f0a020","#8fa0c8"].includes(c)?" osc":"")}" style="${r.guardando?"":"background:"+c}">${r.envPend&&r.guardando?"⏳ Sin enviar":r.guardando?"Guardando…":esc(r.id)+(r.envPend?" ⏳":"")}</span>
+  return `<button class="rw${anul(r)?" anul":""}" data-id="${esc(r.id)}"><span class="pr" style="background:${c}"></span><span class="cn${r.guardando?"":" pc"+(["#f0a020","#8fa0c8"].includes(c)?" osc":"")}" style="${r.guardando?"":"background:"+c}">${r.envPend&&r.guardando?(r.envNube?"☁️ Sin número aún":"⏳ Sin enviar"):r.guardando?"Guardando…":esc(r.id)+(r.envPend?(r.envNube?" ☁️":" ⏳"):"")}</span>
   <span class="cm"><b>${esc(corto(r.cons))}${r.uf?" · "+esc(r.uf):""}</b> ${tipoF===""&&tipoDe(r)!=="Reclamo"?`<span class="tg">${esc(tipoDe(r))}</span> `:""}${esc(r.tit)}${sub?` <span class="cs">· ${esc(sub)}</span>`:""}</span>
   <span class="ct">${tg.map(([k,x])=>`<span class="tg ${k}">${esc(x)}</span>`).join("")}</span>
   <span class="ce"><b>${esc(ex?dmy(String(r.creado).slice(0,10)):r.est)}</b>${esc(quienR)}</span></button>`}
@@ -3186,7 +3190,7 @@ function guardarLoteFondo(L){
 }
 /* bandeja del equipo: lo cargado se guarda acá y se envía solo cuando hay señal (en Android, también con la app cerrada) */
 let OUTC=[],outEst="";
-async function outRefresh(){try{OUTC=await ENVIOS.lista()}catch(e){OUTC=[]}outChip()}
+async function outRefresh(){try{OUTC=await ENVIOS.lista()}catch(e){OUTC=[]}if(typeof NUBE!=="undefined"&&OUTC.length===0&&NUBE.size){NUBE.clear();nubeGuardar()}outChip()}
 async function encolar(tipo,L){
   if(!window.ENVIOS)throw new Error("sin bandeja");
   const files=[];for(const f of L.files||[]){const g=await achicarFoto(f.file);files.push({blob:g,name:g.name||f.file.name,type:g.type||f.file.type,cat:f.cat})}
@@ -3195,6 +3199,7 @@ async function encolar(tipo,L){
     datos:tipo==="lote"?{lid:L.lid,campos:L.campos,ops:L.ops.map(o=>({fn:o.fn,args:o.args})),nota:L.nota,control:L.control}:{v:L.v,nota:L.nota||""}};
   await ENVIOS.poner(e,files);
   if(tipo==="lote")borrBorrar(L.id);
+  aNube(e,files.length);
   (L.files||[]).forEach(f=>f.url&&URL.revokeObjectURL(f.url));
   await outRefresh();
   try{D=JSON.parse(JSON.stringify(D));D.items=D.items.filter(x=>!String(x.id).startsWith("…E"));D.bitacora=(D.bitacora||[]).filter(x=>!x.pend);__pend(D)}catch(x){}
@@ -3203,27 +3208,37 @@ async function encolar(tipo,L){
   else toast(`<span>⏳ Sin señal: <b>${esc(L.tit||pid||"")}</b> quedó guardado en el equipo. Se envía solo cuando vuelva la señal.</span>`,"warn",6000);
   outMandar();
 }
+// lo cargado se deja también en Firebase ("entrada"): queda a salvo y los demás lo ven al instante; la planilla se completa atrás
+var NUBE=new Set((()=>{try{return JSON.parse(localStorage.getItem("rep_nube")||"[]")}catch(e){return []}})());
+const nubeGuardar=()=>{try{localStorage.setItem("rep_nube",JSON.stringify([...NUBE].slice(-200)))}catch(e){}};
+async function aNube(e,nf){const F=window.__FS;if(!F||!F.subir||!F.entro||F.caido||NUBE.has(e.k)||e.hecho)return;
+  const dep=e.dep?OUTC.find(o=>o.k===e.dep):null;
+  const x={tipo:e.tipo,id:e.id||"",dep:e.dep||"",depuid:dep&&dep.datos&&dep.datos.v?dep.datos.v.uid||"":"",op:e.op,tit:e.tit||"",resu:e.resu||"",datos:e.datos,nf:nf!=null?nf:(e.files||[]).filter(f=>!f.ok).length,t:e.t||Date.now(),k:e.k};
+  try{await F.subir(x);NUBE.add(e.k);nubeGuardar();outChip();fsSucio=true;fsRef()}
+  catch(er){console.log("nube:",er.code||er.message||er);try{if(/permission/i.test(er.code||er.message||"")&&await F.hay(e.k)){NUBE.add(e.k);nubeGuardar();outChip()}}catch(x){}}}
 async function outMandar(){if(!window.ENVIOS||!OUTC.length)return;
   let r;try{r=await ENVIOS.enviar()}catch(e){r={quedan:1}}
   if(r&&(r.quedan||r.ocupado)&&navigator.serviceWorker)navigator.serviceWorker.ready.then(g=>g.sync&&g.sync.register("envios")).catch(()=>{})}
 // lo pendiente se muestra como si ya estuviera (con ⏳), sobre lo que llega de Google o de Firebase
 window.__pend=d=>{
   const ahora=x=>new Date(x-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,16);
-  for(const e of OUTC){
-    const nf=e.files.filter(f=>!f.ok).length;
+  const REM=((window.__FS&&__FS.entrada)||[]).filter(e=>!OUTC.some(o=>o.k===e.k));
+  for(const e0 of OUTC.concat(REM)){const e=e0,nube=e.remoto||NUBE.has(e.k),ic=e.error&&e.remoto?"⚠️":nube?"☁️":"⏳";
+    const nf=e.remoto?(e.nf||0):e.files.filter(f=>!f.ok).length;
     if(e.tipo==="rep"&&!e.datos.v.id&&!e.hecho){const v=e.datos.v;
-      d.items.push(Object.assign({},v,{id:"…"+e.k,tit:e.tit||v.tit||"",creado:ahora(e.t),mod:ahora(e.t),por:e.op,guardando:true,envPend:true,pfotos:nf}));
-      d.bitacora.push({t:ahora(e.t),id:"…"+e.k,op:e.op,tipo:"Alta",x:"⏳ Alta sin enviar todavía"+(e.datos.nota?": "+e.datos.nota:""),pend:true});continue}
+      d.items.push(Object.assign({},v,{id:"…"+e.k,tit:e.tit||v.tit||"",creado:ahora(e.t),mod:ahora(e.t),por:e.op,guardando:true,envPend:true,envNube:nube,envRem:!!e.remoto,pfotos:nf}));
+      d.bitacora.push({t:ahora(e.t),id:"…"+e.k,op:e.op,tipo:"Alta",x:ic+" "+(e.error&&e.remoto?"No pasó a la planilla: "+e.error:nube?"Alta guardada, falta que la planilla le dé número":"Alta sin enviar todavía")+(e.datos.nota?": "+e.datos.nota:""),pend:true});continue}
     const id=e.dep?"…"+e.dep:e.id,it=d.items.find(x=>x.id===id);if(!it)continue;
-    it.envPend=true;it.pfotos=(it.pfotos||0)+nf;
+    it.envPend=true;it.envNube=nube&&it.envNube!==false;it.pfotos=(it.pfotos||0)+nf;
     if(e.hecho)continue;
     if(e.tipo==="rep")Object.assign(it,e.datos.v,{id:it.id,guardando:it.guardando});
     else{Object.assign(it,e.datos.campos||{});
       (e.datos.ops||[]).forEach(o=>{const a=o.args||[];
-        if(o.fn==="anotar"&&a[2])d.bitacora.push({t:a[6]?a[6]+"T12:00":ahora(e.t),id,op:e.op,tipo:a[4]?"Reclamo":"Nota",x:"⏳ "+a[2],uf:a[5]||"",pend:true});
-        if(o.fn==="reclamarGremio")d.bitacora.push({t:ahora(e.t),id,op:e.op,tipo:"Reclamo",x:"⏳ 📣 "+(a[2]||"Se le reclamó al gremio"),pend:true})});
-      if(e.datos.nota)d.bitacora.push({t:ahora(e.t),id,op:e.op,tipo:"Nota",x:"⏳ "+e.datos.nota,pend:true})}
-    if(nf)d.bitacora.push({t:ahora(e.t),id,op:e.op,tipo:"Adjunto",x:"⏳ "+nf+" foto"+(nf>1?"s":"")+"/video"+(nf>1?"s":"")+" sin enviar todavía",pend:true});
+        if(o.fn==="anotar"&&a[2])d.bitacora.push({t:a[6]?a[6]+"T12:00":ahora(e.t),id,op:e.op,tipo:a[4]?"Reclamo":"Nota",x:ic+" "+a[2],uf:a[5]||"",pend:true});
+        if(o.fn==="reclamarGremio")d.bitacora.push({t:ahora(e.t),id,op:e.op,tipo:"Reclamo",x:ic+" 📣 "+(a[2]||"Se le reclamó al gremio"),pend:true})});
+      if(e.datos.nota)d.bitacora.push({t:ahora(e.t),id,op:e.op,tipo:"Nota",x:ic+" "+e.datos.nota,pend:true})}
+    if(nf)d.bitacora.push({t:ahora(e.t),id,op:e.op,tipo:"Adjunto",x:"⏳ "+nf+" foto"+(nf>1?"s":"")+"/video"+(nf>1?"s":"")+(e.remoto?" subiéndose desde el equipo de "+(e.op||"otro operador"):" sin enviar todavía"),pend:true});
+    if(e.error&&e.remoto)d.bitacora.push({t:ahora(e.t),id,op:e.op,tipo:"Nota",x:"⚠️ No pasó a la planilla: "+e.error,pend:true});
   }
   d.bitacora.sort((a,b)=>a.t<b.t?-1:a.t>b.t?1:0);return d};
 function outChip(){let c=$("envchip");
@@ -3233,7 +3248,8 @@ function outChip(){let c=$("envchip");
       if(!navigator.onLine){toast("⏳ Sin señal. Lo cargado está guardado en el equipo y se envía solo cuando vuelva.","warn",5000);return}
       outMandar()})}
   const n=OUTC.length,er=OUTC.filter(e=>e.error).length;c.hidden=!n;
-  c.textContent=er?`⚠️ ${er} sin poder enviar`:outEst||(`⏳ ${n} por enviar`+(navigator.onLine?"":" · sin señal"));c.className=er?"err":""}
+  const nn=OUTC.filter(e=>NUBE.has(e.k)&&!e.files.some(f=>!f.ok)).length;
+  c.textContent=er?`⚠️ ${er} sin poder enviar`:nn===n?`☁️ ${n} guardado${n>1?"s":""} · pasando a la planilla`:outEst||(`⏳ ${n} por enviar`+(navigator.onLine?"":" · sin señal"));c.className=er?"err":""}
 $("toast").addEventListener("click",async e=>{const r=e.target.dataset.envr,d=e.target.dataset.envd;
   if(r){const x=OUTC.find(o=>o.k===r);if(x){x.reintentar=true;await ENVIOS.guardar(x)}$("toast").hidden=true;outMandar()}
   if(d&&confirm("¿Descartar lo que no se pudo enviar? No se puede deshacer.")){await ENVIOS.quitar(d);$("toast").hidden=true;await outRefresh();refrescar()}});
@@ -3252,7 +3268,7 @@ try{new BroadcastChannel("rep_envios").onmessage=m=>outEv(m.data)}catch(e){}
 addEventListener("online",()=>{outChip();outMandar()});addEventListener("offline",outChip);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)outMandar()});
 setInterval(()=>{if(OUTC.length&&navigator.onLine&&!ENVIOS.enviando)outMandar()},30000);
-if(window.ENVIOS)outRefresh().then(()=>{if(OUTC.length){refrescar();outMandar()}});
+if(window.ENVIOS)outRefresh().then(async()=>{if(OUTC.length){try{await (window.__FS&&__FS.listo)}catch(e){}for(const e of OUTC)if(!e.hecho)await aNube(e);refrescar();outMandar()}});
 $("toast").addEventListener("click",e=>{if(e.target.id==="reintlote"&&loteFallo){const L=loteFallo;loteFallo=null;guardarLoteFondo(L)}});
 
 /* borrador en el equipo (texto en localStorage, fotos y videos en IndexedDB) */

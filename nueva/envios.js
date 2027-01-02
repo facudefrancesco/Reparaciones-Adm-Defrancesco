@@ -55,11 +55,11 @@
   // errores pasajeros de Google (planilla ocupada, demasiados pedidos, tiempo agotado): se reintenta solo, no se marca como error
   const PASAJERO = /bloqueo|lock|tiempo de espera|timed? ?out|too many times|demasiad|service (is )?unavailable|servicio no disponible|try again|intent[aá] de nuevo|internal error|error interno|límite de tiempo|exceeded maximum execution/i;
   E.pasajero = m => PASAJERO.test(String(m || ''));
-  async function llamar(fn, args) {
+  async function llamar(fn, args, nopub, ek) {
     const api = await E.cfg.get("api"), clave = await E.cfg.get("clave");
     if (!api || !clave) throw new SinRed("falta la conexión configurada");
     let r;
-    try { r = await fetch(api, { method: "POST", body: JSON.stringify({ fn, args, clave, sin: true }) }); }
+    try { r = await fetch(api, { method: "POST", body: JSON.stringify(Object.assign({ fn, args, clave, sin: true }, nopub ? { nopub: true } : {}, ek ? { ek } : {})) }); }
     catch (e) { throw new SinRed("sin conexión"); }
     let j;
     try { j = await r.json(); } catch (e) { throw new SinRed("respuesta cortada"); }
@@ -84,11 +84,13 @@
             e.datos = fijar(e.datos, "…" + e.dep, id); e.id = id; e.dep = ""; await E.guardar(e);
           }
           try {
+            // si vienen fotos, solo el último paso relee la planilla y sube a Firebase (una vez por envío, no una por foto)
+            const faltan = e.files.filter(f => !f.ok).length;
             if (!e.hecho) {
               avisar({ t: "paso", k: e.k, que: "datos" });
               let j;
-              if (e.tipo === "rep") j = await llamar("guardarReparacion", [e.datos.v, e.op, e.datos.nota || ""]);
-              else j = await llamar("guardarLote", [e.id, e.op, e.datos]);
+              if (e.tipo === "rep") j = await llamar("guardarReparacion", [e.datos.v, e.op, e.datos.nota || ""], faltan > 0, e.k);
+              else j = await llamar("guardarLote", [e.id, e.op, e.datos], faltan > 0, e.k);
               const d = j.data || {};
               if (e.tipo === "rep" && d.id) { e.id = d.id; if (!e.datos.v.id) await E.cfg.set("alta_" + e.k, d.id); }
               e.hecho = true; e.aviso = d.aviso || ""; e.error = ""; e.reintentar = false; fsv = j.fsv || fsv; await E.guardar(e);
@@ -98,7 +100,7 @@
               const f = P[i], bl = await E.blob(f.fk);
               if (bl) {
                 avisar({ t: "paso", k: e.k, que: "foto", i: i + 1, n: P.length });
-                const j = await llamar("subirArchivo", [e.id, f.name, f.type, await b64(bl), e.op, f.cat, "", f.fk]);
+                const j = await llamar("subirArchivo", [e.id, f.name, f.type, await b64(bl), e.op, f.cat, "", f.fk], i < P.length - 1, e.k);
                 fsv = j.fsv || fsv;
               }
               f.ok = true; await E.guardar(e);
