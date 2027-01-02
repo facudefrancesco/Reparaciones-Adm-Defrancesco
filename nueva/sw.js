@@ -1,6 +1,6 @@
 // Guarda la pantalla para que abra rápido. Los datos vienen de Firebase (copia en vivo) o de Google.
 // Versión NUEVA (carpeta nueva/): su propia caché; nunca borra la de la app instalada.
-const CACHE = 'reparaciones-nueva-v65';
+const CACHE = 'reparaciones-nueva-v66';
 // Bandeja de envíos: en Android, cuando vuelve la señal Chrome despierta esto y manda lo pendiente aunque la app esté cerrada.
 try { importScripts('envios.js'); } catch (e) { }
 self.addEventListener('sync', e => {

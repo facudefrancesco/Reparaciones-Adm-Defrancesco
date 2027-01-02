@@ -80,9 +80,9 @@ window.FIREBASE_CFG=window.FIREBASE_CFG||{apiKey:"AIzaSyAoNHEm5iTkUXU0CUvY78HNvx
       const escuchar=(q)=>FB.onSnapshot(q,{includeMetadataChanges:false},sn=>{sn.docChanges().forEach(c=>poner(c.doc));if(!sn.metadata.fromCache)primero();avisar()},e=>{console.log("Firestore:",e.code||e.message);S.caido=true;S.ok=false});
       escuchar(max?FB.query(FB.collection(db,"reps"),FB.where("m",">",desde)):FB.collection(db,"reps"));
       // bandeja de entrada: lo que cargaron otros equipos y todavía no pasó a la planilla (se ve enseguida, con ☁️)
-      FB.onSnapshot(FB.collection(db,"entrada"),sn=>{const L=[];sn.forEach(d=>{try{const x=d.data(),e=JSON.parse(x.j);e.k=d.id;e.nube=true;e.remoto=true;e.files=[];e.error=x.h==="error"?(x.r||"error"):"";L.push(e)}catch(er){}});
+      FB.onSnapshot(FB.collection(db,"entrada"),sn=>{const L=[];sn.forEach(d=>{try{const x=d.data();if(x.h==="descartado")return;const e=JSON.parse(x.j);e.k=d.id;e.nube=true;e.remoto=true;e.files=[];e.error=x.h==="error"?(x.r||"error"):"";L.push(e)}catch(er){}});
         S.entrada=L.sort((a,b)=>a.k<b.k?-1:1);S.entradaV=(S.entradaV||0)+1;dispatchEvent(new CustomEvent("fs-cambio"))},er=>console.log("entrada:",er.code||er.message));
-      S.subir=async e=>{await FB.setDoc(FB.doc(db,"entrada",e.k),{j:JSON.stringify(e),m:FB.serverTimestamp()})};S.hay=async k=>(await FB.getDoc(FB.doc(db,"entrada",k))).exists();
+      S.subir=async e=>{await FB.setDoc(FB.doc(db,"entrada",e.k),{j:JSON.stringify(e),m:FB.serverTimestamp()})};S.descartar=async k=>{const r=FB.doc(db,"entrada",k),g=await FB.getDoc(r);if(g.exists()&&!g.data().h)await FB.setDoc(r,{j:g.data().j,m:FB.serverTimestamp(),h:"descartado"})};S.hay=async k=>(await FB.getDoc(FB.doc(db,"entrada",k))).exists();
       for(const fin=Date.now()+12000;!S.completo()&&Date.now()<fin;)await Promise.race([pri,new Promise(r=>setTimeout(r,150))]);
       S.ok=S.completo();return S.ok}catch(e){console.log("Firestore no disponible:",e.message||e);S.ok=false;return false}})();
     S.iniciar();
@@ -896,7 +896,7 @@ textarea{min-height:70px}
      <label class="gviejo">Fecha de aviso al gremio <small>(se pone sola)</small><input id="f_deriv" type="date"></label>
     </div>
    </details>
-   <div class="full rec solo-rm" id="recbox"><span id="reccount" class="hint"></span><button type="button" class="btn" id="reclamar">Volvimos a reclamarle</button></div>
+   <div class="full rec solo-rm" id="recbox"><span id="reccount" class="hint"></span><button type="button" class="btn" id="reclamar" hidden>Volvimos a reclamarle</button></div>
    <div class="log solo-rm" id="derivs"></div>
    <div class="full conv solo-e" id="convbox"><button type="button" class="btn" id="convertir">No se resolvió → pasar a reclamo</button></div>
 
@@ -1378,7 +1378,7 @@ function showLog(){showPagos();visSync();
   $("derivs").innerHTML=Dv.length?`<small style="color:var(--mut);font-weight:600;font-size:13px">Historial con el gremio</small><ol>${ordenar(Dv).map(li).join("")}</ol>`:"";
   const Rc=L.filter(e=>e.tipo==="Reclamo");
   $("reccount").textContent=Rc.length?`Reclamado ${Rc.length} ${Rc.length>1?"veces":"vez"} · último ${dmy(Rc[Rc.length-1].t)}`:"";
-  $("reclamar").hidden=!cur;cargarMinis();
+  $("reclamar").hidden=true;cargarMinis();   // sin "Volvimos a reclamarle": se anota como novedad y se reagenda
 }
 function showGal(){
   const A=cur?D.adjuntos.filter(a=>a.id===cur.id&&a.cat!=="Presupuesto"):[];
@@ -1847,7 +1847,7 @@ function openF(id,preset){
   $("f_me").value=me;$("f_me").parentElement.classList.remove("falta");
   if(!$("f_mivisq").value)$("f_mivisq").value=cur?(cur.resp||me):($("f_resp").value||me);
   $("estlab").hidden=!cur;$("novbox").hidden=!cur;yaReset();nfchReset();loteIni();$("histbox").hidden=!cur;
-  $("agenda").open=!!cur||!!($("f_mivis").value||$("f_comp").value||$("f_visita").value);visSync();agSync();priSync();rubSync();pickSync();
+  $("agenda").open=matchMedia("(max-width:700px)").matches?false:(!!cur||!!($("f_mivis").value||$("f_comp").value||$("f_visita").value));visSync();agSync();priSync();rubSync();pickSync();
   document.querySelectorAll(".pick select").forEach(x=>{x.hidden=true;x.previousElementSibling.hidden=false});
   if(tipoForm==="Exprés")$("f_rub_e").value=$("f_rub").value;
   $("nrobar").hidden=!cur;
@@ -2144,7 +2144,10 @@ async function especial(fn,args,okTxt){
   try{const res=await run(fn,cur.id,me,...args);D=res.datos;ocupado=false;selects(D.listas);render();closeF();$("status").textContent=res.aviso||okTxt+" "+res.id+"."}
   catch(err){ocupado=false;aviso("No se pudo: "+(err&&err.message||err))}
 }
-$("anuok").addEventListener("click",()=>{const m=$("f_motivo").value.trim();if(!m){aviso("Escribí el motivo de la anulación.");$("f_motivo").focus();return}especial("anularReparacion",[m],"Anulada")});
+$("anuok").addEventListener("click",async()=>{const m=$("f_motivo").value.trim();if(!m){aviso("Escribí el motivo de la anulación.");$("f_motivo").focus();return}
+  if(bandejaOk()&&cur&&!ocupado){if(!me){pedirMe();return}const r=cur,op=await opReal();closeF();
+    await encolar("fn",{fn:"anularReparacion",args:[r.id,op,m],id:r.id,op,tit:"Anular "+r.id,callado:true});toast(`Anulada ${esc(r.id)}. Se guarda atrás.`,"ok",3000);return}
+  especial("anularReparacion",[m],"Anulada")});
 $("reactivar").addEventListener("click",()=>especial("reactivarReparacion",[],"Reactivada"));
 $("veranul").addEventListener("input",list);
 $("orden").addEventListener("click",()=>{try{localStorage.setItem(ordenKey(),nuevasPrimero()?"crono":"nuevas")}catch(x){}showLog()});
@@ -2277,10 +2280,15 @@ const facErr=err=>{toast("No se pudo: "+esc(err&&err.message||err),"err",5000)};
 function facConfirmar(fid){const f=facD().lista.find(x=>x.fid===fid),sel=FACU.abiertas[fid],ids=Object.keys(sel.reps);if(!ids.length)return;if(!me){pedirMe();return}
  const ft=facFact(f),reps=ids.map(id=>({id,monto:+String(sel.reps[id]).replace(/\D/g,"")||0})),r0=D.items.find(x=>x.id===ids[0])||{id:ids[0]};
  const g=ft?(facGremDe(r0).find(x=>ft.gremios.includes(x))||ft.gremios[0]):(sel.grem||facGremDe(r0)[0]||"");
- toast("Guardando…","",0);
  const qi=+(sel.ci??(facCuotaN(f.cuota)||{}).i??0),qn=+(sel.cn??(facCuotaN(f.cuota)||{}).n??0),cuota=qi&&qn>1&&qi<=qn?qi+" de "+qn:"";
+ if(bandejaOk()&&!ids.some(i=>String(i).startsWith("…E"))){   // sin esperar: queda en la bandeja y se manda atrás
+  opReal().then(op=>encolar("fn",{fn:"confirmarFactura",args:[fid,op,reps,g,cuota],id:ids[0],op,tit:"Factura "+(f.emisor||"")+" "+(f.nro||""),callado:true})).then(()=>{delete FACU.abiertas[fid];facDraw();setTimeout(()=>facAvisoCerrada(ids),300);
+   toast(`✓ Factura asociada a ${esc(ids.join(" y "))}${!ft&&g?`. Desde ahora ${esc(f.emisor)} queda como facturador de ${esc(g)}.`:""}`,"ok",3500)}).catch(facErr);return}
+ toast("Guardando…","",0);
  run("confirmarFactura",fid,me,reps,g,cuota).then(res=>{delete FACU.abiertas[fid];facListo(res);setTimeout(()=>facAvisoCerrada(ids),300);toast(`✓ Factura asociada a ${esc(ids.join(" y "))}${!ft&&g?`. Desde ahora ${esc(f.emisor)} queda como facturador de ${esc(g)}.`:""}`,"ok",4500)}).catch(facErr)}
-function facDescartar(fid,serv){if(!me){pedirMe();return}run("descartarFactura",fid,me,!!serv,"").then(res=>{delete FACU.nuevo[fid];facListo(res);toast(serv?"Listo: es un servicio y las próximas de ese emisor se descartan solas.":"Listo, descarté solo esta factura.","ok",3000)}).catch(facErr)}
+function facDescartar(fid,serv){if(!me){pedirMe();return}
+ if(bandejaOk()){const f=facD().lista.find(x=>x.fid===fid)||{};opReal().then(op=>encolar("fn",{fn:"descartarFactura",args:[fid,op,!!serv,""],op,tit:"Descartar factura "+(f.emisor||"")+" "+(f.nro||""),callado:true})).then(()=>{delete FACU.nuevo[fid];facDraw();toast(serv?"Listo: es un servicio y las próximas de ese emisor se descartan solas.":"Listo, descarté solo esta factura.","ok",2500)}).catch(facErr);return}
+ run("descartarFactura",fid,me,!!serv,"").then(res=>{delete FACU.nuevo[fid];facListo(res);toast(serv?"Listo: es un servicio y las próximas de ese emisor se descartan solas.":"Listo, descarté solo esta factura.","ok",3000)}).catch(facErr)}
 function facVolver(fid){if(!me){pedirMe();return}run("volverFactura",fid,me).then(res=>{delete FACU.abiertas[fid];facListo(res);toast("Volvió a “Para confirmar”.","ok",2500)}).catch(facErr)}
 // Ver, descargar o compartir la factura (la copia de Drive pasa por la clave de la app: no hay links públicos)
 const PDFLIB="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.esm.min.js";let pdflibP=null;
@@ -3191,12 +3199,14 @@ function guardarLoteFondo(L){
 /* bandeja del equipo: lo cargado se guarda acá y se envía solo cuando hay señal (en Android, también con la app cerrada) */
 let OUTC=[],outEst="";
 async function outRefresh(){try{OUTC=await ENVIOS.lista()}catch(e){OUTC=[]}if(typeof NUBE!=="undefined"&&OUTC.length===0&&NUBE.size){NUBE.clear();nubeGuardar()}outChip()}
+const bandejaOk=()=>!!window.ENVIOS&&typeof ENVIOS.poner==="function";
+const opReal=async()=>me===ORQ?await quienDeVerdad():me;
 async function encolar(tipo,L){
   if(!window.ENVIOS)throw new Error("sin bandeja");
   const files=[];for(const f of L.files||[]){const g=await achicarFoto(f.file);files.push({blob:g,name:g.name||f.file.name,type:g.type||f.file.type,cat:f.cat})}
-  const pid=tipo==="lote"?L.id:(L.v&&L.v.id)||"",dep=String(pid).startsWith("…E")?pid.slice(1):"";
-  const e={tipo,id:dep?"":pid,dep,op:me,tit:L.tit||"",resu:L.resu||"",
-    datos:tipo==="lote"?{lid:L.lid,campos:L.campos,ops:L.ops.map(o=>({fn:o.fn,args:o.args})),nota:L.nota,control:L.control}:{v:L.v,nota:L.nota||""}};
+  const pid=tipo==="lote"||tipo==="fn"?L.id||"":(L.v&&L.v.id)||"",dep=String(pid).startsWith("…E")?pid.slice(1):"";
+  const e={tipo,id:dep?"":pid,dep,op:L.op||me,tit:L.tit||"",resu:L.resu||"",
+    datos:tipo==="lote"?{lid:L.lid,campos:L.campos,ops:L.ops.map(o=>({fn:o.fn,args:o.args})),nota:L.nota,control:L.control}:tipo==="fn"?{fn:L.fn,args:L.args}:{v:L.v,nota:L.nota||""}};
   await ENVIOS.poner(e,files);
   if(tipo==="lote")borrBorrar(L.id);
   aNube(e,files.length);
@@ -3204,7 +3214,7 @@ async function encolar(tipo,L){
   await outRefresh();
   try{D=JSON.parse(JSON.stringify(D));D.items=D.items.filter(x=>!String(x.id).startsWith("…E"));D.bitacora=(D.bitacora||[]).filter(x=>!x.pend);__pend(D)}catch(x){}
   render();
-  if(navigator.onLine)toast(`<span class="spin"></span><span>Enviando ${esc(L.tit||L.resu||"")}…</span>`,"",0);
+  if(L.callado){}else if(navigator.onLine)toast(`<span class="spin"></span><span>Enviando ${esc(L.tit||L.resu||"")}…</span>`,"",0);
   else toast(`<span>⏳ Sin señal: <b>${esc(L.tit||pid||"")}</b> quedó guardado en el equipo. Se envía solo cuando vuelva la señal.</span>`,"warn",6000);
   outMandar();
 }
@@ -3228,10 +3238,14 @@ window.__pend=d=>{
     if(e.tipo==="rep"&&!e.datos.v.id&&!e.hecho){const v=e.datos.v;
       d.items.push(Object.assign({},v,{id:"…"+e.k,tit:e.tit||v.tit||"",creado:ahora(e.t),mod:ahora(e.t),por:e.op,guardando:true,envPend:true,envNube:nube,envRem:!!e.remoto,pfotos:nf}));
       d.bitacora.push({t:ahora(e.t),id:"…"+e.k,op:e.op,tipo:"Alta",x:ic+" "+(e.error&&e.remoto?"No pasó a la planilla: "+e.error:nube?"Alta guardada, falta que la planilla le dé número":"Alta sin enviar todavía")+(e.datos.nota?": "+e.datos.nota:""),pend:true});continue}
+    if(e.tipo==="fn"&&!e.hecho){const a=(e.datos&&e.datos.args)||[],F=d.facturas&&d.facturas.lista||[];
+      if(e.datos.fn==="confirmarFactura"){const f=F.find(x=>x.fid===a[0]);if(f){Object.assign(f,{estado:"conf",reps:a[2]||[],gremio:a[3]||"",por:e.op,cuando:ahora(e.t),pend:true});(a[2]||[]).forEach(r=>d.bitacora.push({t:ahora(e.t),id:r.id,op:e.op,tipo:"Factura",x:ic+" Factura asociada: "+(f.tipo||"")+" "+(f.nro||"")+" de "+(f.emisor||""),pend:true}))}continue}
+      if(e.datos.fn==="descartarFactura"||e.datos.fn==="descartarFacturas"){const L=e.datos.fn==="descartarFactura"?[a[0]]:(a[0]||[]);L.forEach(fid=>{const f=F.find(x=>x.fid===fid);if(f&&f.estado==="pend")Object.assign(f,{estado:e.datos.fn==="descartarFactura"&&a[2]?"serv":"no",por:e.op,cuando:ahora(e.t),motivo:ic+" "+(e.datos.fn==="descartarFactura"&&a[2]?"Servicio":"No es de una reparación"),pend:true})});continue}}
     const id=e.dep?"…"+e.dep:e.id,it=d.items.find(x=>x.id===id);if(!it)continue;
     it.envPend=true;it.envNube=nube&&it.envNube!==false;it.pfotos=(it.pfotos||0)+nf;
     if(e.hecho)continue;
-    if(e.tipo==="rep")Object.assign(it,e.datos.v,{id:it.id,guardando:it.guardando});
+    if(e.tipo==="fn"){if(e.datos.fn==="anularReparacion"){const a=e.datos.args||[];it.est="Anulada";d.bitacora.push({t:ahora(e.t),id,op:e.op,tipo:"Estado",x:ic+" Anulada: "+(a[2]||""),pend:true})}}
+    else if(e.tipo==="rep")Object.assign(it,e.datos.v,{id:it.id,guardando:it.guardando});
     else{Object.assign(it,e.datos.campos||{});
       (e.datos.ops||[]).forEach(o=>{const a=o.args||[];
         if(o.fn==="anotar"&&a[2])d.bitacora.push({t:a[6]?a[6]+"T12:00":ahora(e.t),id,op:e.op,tipo:a[4]?"Reclamo":"Nota",x:ic+" "+a[2],uf:a[5]||"",pend:true});
@@ -3245,14 +3259,18 @@ function outChip(){let c=$("envchip");
   if(!c){c=document.createElement("button");c.type="button";c.id="envchip";document.body.appendChild(c);
     c.addEventListener("click",()=>{const er=OUTC.filter(e=>e.error);
       if(er.length){const e=er[0];toast(`<span>⚠️ No se pudo enviar <b>${esc(e.tit||e.id||"")}</b>: ${esc(e.error)}</span><button type="button" class="mini" data-envr="${esc(e.k)}">Reintentar</button><button type="button" class="mini" data-envd="${esc(e.k)}">Descartar</button>`,"err",0);return}
-      if(!navigator.onLine){toast("⏳ Sin señal. Lo cargado está guardado en el equipo y se envía solo cuando vuelva.","warn",5000);return}
-      outMandar()})}
+      const li=OUTC.slice(0,6).map(e=>`<div class="envli">${NUBE.has(e.k)?"☁️":"⏳"} <b>${esc(e.tit||e.resu||e.id||"")}</b>${e.dep&&!OUTC.some(o=>o.k===e.dep)?' <span class="mut">(espera un alta que ya no está)</span>':""} <button type="button" class="mini" data-envd="${esc(e.k)}">Descartar</button></div>`).join("");
+      toast(`<div><span>${navigator.onLine?"Se está mandando solo.":"⏳ Sin señal: se manda solo cuando vuelva."}</span>${li}${OUTC.length>6?`<div class="mut">y ${OUTC.length-6} más</div>`:""}</div>`+(navigator.onLine?'<button type="button" class="mini" id="envya">Enviar ahora</button>':""),"",12000)})}
   const n=OUTC.length,er=OUTC.filter(e=>e.error).length;c.hidden=!n;
   const nn=OUTC.filter(e=>NUBE.has(e.k)&&!e.files.some(f=>!f.ok)).length;
   c.textContent=er?`⚠️ ${er} sin poder enviar`:nn===n?`☁️ ${n} guardado${n>1?"s":""} · pasando a la planilla`:outEst||(`⏳ ${n} por enviar`+(navigator.onLine?"":" · sin señal"));c.className=er?"err":""}
 $("toast").addEventListener("click",async e=>{const r=e.target.dataset.envr,d=e.target.dataset.envd;
   if(r){const x=OUTC.find(o=>o.k===r);if(x){x.reintentar=true;await ENVIOS.guardar(x)}$("toast").hidden=true;outMandar()}
-  if(d&&confirm("¿Descartar lo que no se pudo enviar? No se puede deshacer.")){await ENVIOS.quitar(d);$("toast").hidden=true;await outRefresh();refrescar()}});
+  if(e.target.id==="envya"){$("toast").hidden=true;outMandar()}
+  if(d){const deps=OUTC.filter(o=>o.dep===d);
+    if(!confirm("¿Descartar esto"+(deps.length?` y ${deps.length} cosa${deps.length>1?"s":""} cargada${deps.length>1?"s":""} sobre esa alta`:"")+"? Lo que ya llegó a la planilla no se deshace."))return;
+    for(const k of [d,...deps.map(o=>o.k)]){await ENVIOS.quitar(k);NUBE.delete(k);try{if(window.__FS&&__FS.descartar)await __FS.descartar(k)}catch(x){console.log("descartar:",x.code||x.message)}}
+    nubeGuardar();$("toast").hidden=true;await outRefresh();refrescar()}});
 const outEv=async x=>{
   if(x.t==="paso")outEst=x.que==="foto"?`⏳ Enviando foto ${x.i} de ${x.n}…`:"⏳ Enviando…";
   if(x.t==="fin"||x.t==="sinred")outEst="";
@@ -3299,7 +3317,7 @@ $("borrbox").addEventListener("click",async e=>{if(!cur)return;const id=cur.id,b
   $("borrbox").hidden=true;try{agSync();visSync();priSync();pickSync()}catch(x){}showGal();loteRefresh();$("pendlist").hidden=false;pendSync()});
 
 // para las pruebas automáticas (no cambia nada de la app)
-window.__t={get D(){return D},get cola(){return cola},get OUTC(){return OUTC}};
+window.__t={get D(){return D},get cola(){return cola},get OUTC(){return OUTC},FACU,facConfirmar:(...a)=>facConfirmar(...a),facDescartar:(...a)=>facDescartar(...a)};
 refrescar();
 if(!me)pedirMe();
 setInterval(()=>{if(!document.hidden&&!$("ov").classList.contains("on"))refrescar()},60000);

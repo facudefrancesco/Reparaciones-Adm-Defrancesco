@@ -1,6 +1,7 @@
 /* Bandeja de envíos — lo que se carga queda guardado en el equipo y se manda a Google cuando hay señal.
  * La usan la app y el service worker (en Android, Chrome la despierta al volver la señal aunque la app esté cerrada).
  * Un envío: {k, tipo:"lote"|"rep", id, dep, op, tit, resu, datos, files:[{fk,name,type,cat,ok}], hecho, t, error}
+ *  - "fn": una función suelta {fn, args} (confirmarFactura, descartarFactura(s), anularReparacion)
  *  - "rep": guardarReparacion(datos.v, op, datos.nota)  (alta o edición desde el formulario; el alta lleva uid)
  *  - "lote": guardarLote(id, op, {lid, campos, ops, nota, control})
  *  - dep: si se cargó sobre un alta que todavía no tenía número, la k de esa alta (se espera a que llegue).
@@ -90,6 +91,7 @@
               avisar({ t: "paso", k: e.k, que: "datos" });
               let j;
               if (e.tipo === "rep") j = await llamar("guardarReparacion", [e.datos.v, e.op, e.datos.nota || ""], faltan > 0, e.k);
+              else if (e.tipo === "fn") j = await llamar(e.datos.fn, e.datos.args, faltan > 0, e.k);   // confirmar/descartar factura, anular
               else j = await llamar("guardarLote", [e.id, e.op, e.datos], faltan > 0, e.k);
               const d = j.data || {};
               if (e.tipo === "rep" && d.id) { e.id = d.id; if (!e.datos.v.id) await E.cfg.set("alta_" + e.k, d.id); }
