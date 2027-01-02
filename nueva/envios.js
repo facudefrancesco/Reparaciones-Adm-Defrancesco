@@ -52,6 +52,9 @@
     return btoa(s);
   }
   class SinRed extends Error { }
+  // errores pasajeros de Google (planilla ocupada, demasiados pedidos, tiempo agotado): se reintenta solo, no se marca como error
+  const PASAJERO = /bloqueo|lock|tiempo de espera|timed? ?out|too many times|demasiad|service (is )?unavailable|servicio no disponible|try again|intent[aá] de nuevo|internal error|error interno|límite de tiempo|exceeded maximum execution/i;
+  E.pasajero = m => PASAJERO.test(String(m || ''));
   async function llamar(fn, args) {
     const api = await E.cfg.get("api"), clave = await E.cfg.get("clave");
     if (!api || !clave) throw new SinRed("falta la conexión configurada");
@@ -60,7 +63,7 @@
     catch (e) { throw new SinRed("sin conexión"); }
     let j;
     try { j = await r.json(); } catch (e) { throw new SinRed("respuesta cortada"); }
-    if (!j.ok) { if (j.error === "CLAVE") throw new SinRed("clave"); throw new Error(j.error || "error de Google"); }
+    if (!j.ok) { if (j.error === "CLAVE") throw new SinRed("clave"); if (E.pasajero(j.error)) throw new SinRed("ocupado: " + j.error); throw new Error(j.error || "error de Google"); }
     return j;
   }
   // reemplaza el Nº provisorio "…k" por el definitivo en lo que se manda
@@ -73,6 +76,7 @@
       E.enviando = true; avisar({ t: "enviando", n: L.length });
       try {
         for (let e of L) {
+          if (e.error && E.pasajero(e.error)) { e.error = ""; await E.guardar(e); }   // los que quedaron trabados por un error pasajero se reintentan
           if (e.error && !e.reintentar) { quedan++; continue; }   // con error: espera que alguien toque Reintentar o Descartar
           if (e.dep) {
             const id = await E.cfg.get("alta_" + e.dep);

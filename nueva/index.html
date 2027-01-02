@@ -101,7 +101,7 @@ window.FIREBASE_CFG=window.FIREBASE_CFG||{apiKey:"AIzaSyAoNHEm5iTkUXU0CUvY78HNvx
     FS.sinRed=false;
     if(FS.iniciar&&!FS.entro&&!FS.caido&&!FS.probando){FS.probando=true;FS.iniciar()}   // primera vez: entra a Firebase con la clave recién puesta
     let d=j.data;
-    if(vivo&&!j.fsv&&!["obtenerDatos","miniaturas","buscarAlta","facturasLeidas","pdfFactura","redactarInforme","leerActa"].includes(fn)){FS.ok=false;FS.caido=true}   // Google no pudo actualizar la copia: se sigue leyendo de Google
+    if(vivo&&!["obtenerDatos","miniaturas","buscarAlta","facturasLeidas","pdfFactura","redactarInforme","leerActa"].includes(fn)){FS.sinFsv=j.fsv?0:(FS.sinFsv||0)+1;if(FS.sinFsv>=3){FS.ok=false;FS.caido=true}}   // Google no pudo actualizar la copia: se sigue leyendo de Google
     const corto=d&&(d.fs||(d.datos&&d.datos.fs));
     if(corto){const llego=j.fsv?await FS.esperar(j.fsv,6000):false;
       const lleno=llego?FS.armar():(await servidor("obtenerDatos",[],false)).data;
@@ -134,6 +134,8 @@ window.FIREBASE_CFG=window.FIREBASE_CFG||{apiKey:"AIzaSyAoNHEm5iTkUXU0CUvY78HNvx
 </script>
 <style>
 .top{padding-top:calc(22px + env(safe-area-inset-top))}
+.nuevalogo{display:none}@media (max-width:700px){h1 .nuevatag{display:none}.nuevalogo{display:block;position:absolute;left:-6px;bottom:-9px;margin:0;font-size:10px!important;padding:1px 6px;z-index:2}}
+.nuevatag{display:inline-block;vertical-align:middle;margin-inline-start:8px;padding:2px 9px;border-radius:999px;background:#ffd84d;color:#1e224d;font-size:.5em;font-weight:800;letter-spacing:.06em;line-height:1.6}
 #envchip{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;border:0;border-radius:999px;padding:9px 14px;background:#fff3cd;color:#5a4500;font-weight:700;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.25)}#envchip.err{background:#ffd9d2;color:#7a1c0c}#envchip[hidden]{display:none}
 #clavebox{position:fixed;inset:0;z-index:50;background:#1e224d;display:grid;place-items:center;padding:20px}
 #clavebox form{width:min(360px,100%);display:grid;gap:10px;color:#fff;text-align:center}
@@ -782,7 +784,7 @@ textarea{min-height:70px}
 
 
 <header class="top"><div class="wrap">
-  <div class="mark"><div class="logo" role="img" aria-label="Administración Defrancesco"></div><div><h1>Seguimiento<span class="hm"> de reparaciones</span></h1><small>Administración Defrancesco · Mar del Plata</small></div></div>
+  <div class="mark" style="position:relative"><div class="logo" role="img" aria-label="Administración Defrancesco"></div><span class="nuevatag nuevalogo" aria-hidden="true">NUEVA</span><div><h1>Seguimiento<span class="hm"> de reparaciones</span> <span class="nuevatag" title="Versión nueva en prueba (Firebase y carga sin señal)">NUEVA</span></h1><small>Administración Defrancesco · Mar del Plata</small></div></div>
   <div class="who"><label class="mesel" title="Quién está usando la app en este equipo">👤<select id="me" aria-label="Quién sos"><option value="">Elegí quién sos</option></select></label><button class="btn pri" id="nuevo">+ Nueva reparación</button><button class="btn osc" id="nuevomej">+ Mejora</button><button class="btn osc" id="nuevoexp">Reclamo exprés</button></div>
 </div></header>
 
